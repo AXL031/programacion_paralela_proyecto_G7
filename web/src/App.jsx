@@ -3,6 +3,17 @@ import {createRoot} from "react-dom/client";
 
 const format=(value,decimals=0)=>value==null?"—":new Intl.NumberFormat("es-PE",{minimumFractionDigits:decimals,maximumFractionDigits:decimals}).format(value);
 const runLabels={queued:"En cola",preparing:"Preparando datos",running:"Entrenando",completed:"Entrenamiento completado",failed:"Entrenamiento interrumpido"};
+const topologyLabels={sequential:"Secuencial · 1 PC",local:"3 workers · 1 PC",remote:"2 workers remotos · 3 PCs"};
+const batchChoices=[8192,16384,32768,65536];
+const resultsKey="g7.training-comparison";
+
+function comparisonKey(datasetId,config,topology){
+ return JSON.stringify([datasetId,config.epochs,config.batch_size,config.learning_rate,config.l2,config.seed,topology]);
+}
+
+function readResults(){
+ try{return JSON.parse(sessionStorage.getItem(resultsKey))||{}}catch{return {}}
+}
 async function api(path,body){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
  try{
@@ -26,11 +37,17 @@ function Login({onLogin}){
 function Project({session,onLogout}){
  const [dataset,setDataset]=useState(null),[model,setModel]=useState(null),[config,setConfig]=useState(null),[cluster,setCluster]=useState(null),[run,setRun]=useState(null),[impact,setImpact]=useState(null);
  const [zone,setZone]=useState("161"),[origin,setOrigin]=useState(""),[workers,setWorkers]=useState(2),[prediction,setPrediction]=useState(null),[observations,setObservations]=useState([]),[losses,setLosses]=useState([]);
+ const [topology,setTopology]=useState("sequential"),[batchSize,setBatchSize]=useState(null),[results,setResults]=useState(readResults);
+ const [trainingError,setTrainingError]=useState("");
  const [error,setError]=useState(""),[predicting,setPredicting]=useState(false),[starting,setStarting]=useState(false),[connection,setConnection]=useState("Conectando");
  const socket=useRef(null),pending=useRef(new Map()),selectedRun=useRef(null),mounted=useRef(true),modelRef=useRef(null),datasetRef=useRef(null);
  const date=(value,day=true)=>new Intl.DateTimeFormat("es-PE",{timeZone:dataset?.timezone||"America/New_York",...(day?{day:"2-digit",month:"short"}:{}),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(value));
  function receiveRun(next){
   if(!next)return;setRun(next);selectedRun.current=next.run_id;
+  if(next.status==="completed"&&next.topology){
+   const key=comparisonKey(next.dataset_id,next.config,next.topology);
+   setResults(previous=>previous[key]?.run_id===next.run_id?previous:{...previous,[key]:next});
+  }
   const loss=next.progress?.objective_loss,step=next.progress?.step;
   if(step>0&&Number.isFinite(loss))setLosses(previous=>{
    const same=previous[0]?.run===next.run_id?previous:[];
@@ -38,6 +55,7 @@ function Project({session,onLogout}){
    return [...same,{run:next.run_id,step,value:loss}].slice(-240);
   });
  }
+ useEffect(()=>{try{sessionStorage.setItem(resultsKey,JSON.stringify(results))}catch{}},[results]);
  async function loadDataset(){const next=await api("/datasets/current");if(!mounted.current)return;datasetRef.current=next;setDataset(next);setZone(previous=>next.zones.some(z=>String(z.id)===previous)?previous:String(next.zones[0].id));setOrigin(previous=>{const time=Date.parse(previous);return time>=Date.parse(next.period_start)+next.window_minutes*60000&&time<Date.parse(next.period_end_exclusive)?previous:new Date(Date.parse(next.period_end_exclusive)-13*next.window_minutes*60000).toISOString()})}
  useEffect(()=>{
   mounted.current=true;
@@ -88,12 +106,28 @@ function Project({session,onLogout}){
   }catch(e){if(e.status===401)onLogout();else setError(e.message)}finally{if(mounted.current)setPredicting(false)}
  }
  async function train(){
-  setStarting(true);setError("");setLosses([]);
-  try{const next=await api("/training-runs",{...config,workers});receiveRun(next);if(socket.current?.readyState===WebSocket.OPEN)socket.current.send(JSON.stringify({type:"watch",run_id:next.run_id}))}catch(e){setError(e.message)}finally{setStarting(false)}
+  setStarting(true);setTrainingError("");setLosses([]);
+  const request=selectedTopology
+   ?{...comparisonConfig,topology,workers:Math.max(1,selectedTopology.worker_ids.length)}
+   :{...config,workers};
+  try{
+   const next=await api("/training-runs",request);
+   receiveRun(next);
+   if(socket.current?.readyState===WebSocket.OPEN)socket.current.send(JSON.stringify({type:"watch",run_id:next.run_id}));
+  }catch(e){setTrainingError(e.message)}finally{setStarting(false)}
  }
  async function logout(){try{await api("/auth/logout",{})}finally{onLogout()}}
  const ready=model?.ready&&model.dataset_id===dataset?.dataset_id;
  const active=run&&!["completed","failed"].includes(run.status)||!!cluster?.active_run;
+ const topologies=cluster?.training_topologies;
+ const selectedTopology=topologies?.find(option=>option.id===topology);
+ const comparisonConfig=config&&{...config,batch_size:batchSize??config.batch_size};
+ const trainingReady=selectedTopology?selectedTopology.available:(cluster?.workers.length||0)>=workers;
+ const missingWorkers=selectedTopology?.worker_ids.filter(id=>!cluster?.workers.some(worker=>worker.worker_id===id))||[];
+ const trainRows=dataset?.snapshot?.splits?.train;
+ const largestBatch=Math.min(trainRows??0,comparisonConfig?.batch_size??0);
+ const examplesPerWorker=selectedTopology?.worker_ids.length?Math.ceil(largestBatch/selectedTopology.worker_ids.length):largestBatch;
+ const steps=comparisonConfig&&trainRows?Math.ceil(trainRows/comparisonConfig.batch_size)*comparisonConfig.epochs:null;
  const percent=run?.status==="completed"?100:run?.progress?.total_steps?Math.round(100*run.progress.step/run.progress.total_steps):0;
  const origins=[];
  if(dataset)for(let time=Date.parse(dataset.period_start)+dataset.window_minutes*60000;time<Date.parse(dataset.period_end_exclusive);time+=dataset.window_minutes*60000)origins.push(new Date(time).toISOString());
@@ -108,13 +142,64 @@ function Project({session,onLogout}){
  <div className="workspace" id="explorar"><section className="panel query-panel"><SectionHeading number="01" label="EXPLORAR" title="Consulta una zona"/><p className="muted">Selecciona un momento del histórico para estimar los siguientes 15 minutos.</p><form onSubmit={consult}><label htmlFor="zone">Zona de recogida</label><select id="zone" disabled={!ready||predicting} value={zone} onChange={e=>setZone(e.target.value)}>{dataset?.zones.map(z=><option key={z.id} value={z.id}>{z.name} · {z.borough}</option>)}</select><label htmlFor="origin">Inicio del intervalo <span className="label-note">Nueva York</span></label><select id="origin" disabled={!ready||predicting} value={origin} onChange={e=>setOrigin(e.target.value)}>{origins.map(time=><option key={time} value={time}>{date(time)}</option>)}</select><button className="primary" disabled={!ready||predicting}>{predicting?"Calculando…":"Consultar actividad ↗"}</button></form><div className="scope-note"><p>Se estiman <strong>viajes registrados</strong>. Estos datos no miden solicitudes rechazadas ni demanda no atendida.</p></div></section>
  <section className="panel result-panel" aria-live="polite"><div className="result-top"><div><p className="eyebrow">SIGUIENTES 15 MINUTOS</p><h2>{resultZone?.name||"Selecciona una consulta"}</h2></div>{prediction&&<span className="tag">{{train:"Entrenamiento",validation:"Validación",test:"Prueba"}[prediction.evaluation_period]}</span>}</div><div className="prediction-value"><strong>{format(prediction?.predicted_observed_trips,1)}</strong><span>viajes estimados</span></div><div className="result-comparison"><div><span>Intervalo anterior</span><strong>{format(prediction?.previous_observed_trips)}</strong></div><div><span>Registro observado</span><strong>{format(prediction?.actual_observed_trips)}</strong></div><div><span>Respuesta</span><strong>{prediction?format(prediction.latency_ms,1)+" ms":"—"}</strong></div></div><div className="result-footer"><span>{prediction?date(prediction.forecast_origin)+" → "+date(Date.parse(prediction.forecast_origin)+prediction.horizon_minutes*60000,false):"La estimación usa información previa al intervalo."}</span><span>{prediction&&"Versión "+prediction.model_version.slice(-8)+(prediction.cache_hit?" · caché":" · memoria")}</span></div></section></div>
  <section className="panel chart-panel"><div className="chart-heading"><div><p className="eyebrow">CONTEXTO DE LA CONSULTA</p><h2>Actividad registrada</h2></div><div className="legend"><span><i className="legend-history"/> Histórico</span><span><i className="legend-prediction"/> Estimación</span></div></div><ActivityChart rows={observations} prediction={prediction} date={date}/><p className="chart-note">El registro observado del intervalo consultado se muestra para comparar; no se utiliza como entrada de la predicción.</p></section>
- <div className="training-layout" id="entrenamiento"><section className="panel training-panel"><SectionHeading number="02" label="ENTRENAMIENTO DISTRIBUIDO" title="El clúster, en acción"/><p className="muted">Entrena una nueva versión mientras consultas el modelo publicado.</p><div className="training-controls"><label htmlFor="workers">Trabajadores<select id="workers" disabled={active||starting} value={workers} onChange={e=>setWorkers(Number(e.target.value))}><option value="1">1 trabajador</option><option value="2">2 trabajadores</option></select></label><button className="secondary" disabled={!config||!dataset||(cluster?.workers.length||0)<workers||active||starting} onClick={train}>{starting?"Iniciando…":"Entrenar modelo →"}</button></div><div className="run-header"><strong>{run?runLabels[run.status]:"Sin entrenamiento activo"}</strong><span>{run?percent+"%":"—"}</span></div><div className="progress-track" role="progressbar" aria-label="Progreso de entrenamiento" aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent}><div style={{width:percent+"%"}}/></div><p className="run-detail">{run?.status==="completed"?"La versión "+run.artifact_version.slice(-8)+" está publicada.":run?.status==="failed"?"El entrenamiento se interrumpió; se conserva el modelo anterior.":run?.progress?.step?`Época ${run.progress.epoch} · ${format(run.progress.step)} de ${format(run.progress.total_steps)} pasos`:"La nueva versión se publica después de su validación."}</p><div className="worker-list">{cluster?.workers.map(w=><span className="worker-chip" key={w.worker_id}><span className={"dot"+(w.busy?" busy":"")}/>{w.worker_id.slice(0,8)} · {w.busy?"calculando":"listo"}</span>)}</div>{run&&<p className="run-id">{run.run_id}</p>}</section>
+ <div className="training-layout" id="entrenamiento">
+ <section className="panel training-panel">
+  <SectionHeading number="02" label="ENTRENAMIENTO" title="El clúster, en acción"/>
+  <div className={topologies?"training-controls training-controls-comparison":"training-controls"}>
+   {topologies?<>
+    <label htmlFor="topology">Modalidad
+     <select id="topology" disabled={active||starting} value={topology} onChange={e=>setTopology(e.target.value)}>
+      {topologies.map(option=><option key={option.id} value={option.id}>{topologyLabels[option.id]}</option>)}
+     </select>
+    </label>
+    <label htmlFor="batch-size">Ejemplos por lote
+     <select id="batch-size" disabled={active||starting||!config} value={comparisonConfig?.batch_size??""} onChange={e=>setBatchSize(Number(e.target.value))}>
+      {[...new Set([...batchChoices,...(config?[config.batch_size]:[])])].sort((a,b)=>a-b).map(size=><option key={size} value={size}>{format(size)}</option>)}
+     </select>
+    </label>
+   </>:<label htmlFor="workers">Trabajadores
+    <select id="workers" disabled={active||starting} value={workers} onChange={e=>setWorkers(Number(e.target.value))}>
+     <option value="1">1 trabajador</option><option value="2">2 trabajadores</option>
+    </select>
+   </label>}
+   <button className="secondary" disabled={!config||!dataset||!trainingReady||active||starting} onClick={train}>{starting?"Iniciando…":"Entrenar modelo →"}</button>
+  </div>
+  {selectedTopology&&steps&&<p className="training-plan">Hasta {format(examplesPerWorker)} ejemplos por {topology==="sequential"?"lote en el maestro":"worker por lote"} · {format(steps)} pasos</p>}
+  {missingWorkers.length>0&&<p className="training-plan" role="status">Falta conectar {missingWorkers.join(", ")}.</p>}
+  {trainingError&&<p className="alert" role="alert">{trainingError}</p>}
+  <div className="run-header"><strong>{run?runLabels[run.status]:"Sin entrenamiento activo"}{run?.topology&&` · ${topologyLabels[run.topology]}`}</strong><span>{run?percent+"%":"—"}</span></div>
+  <div className="progress-track" role="progressbar" aria-label="Progreso de entrenamiento" aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent}><div style={{width:percent+"%"}}/></div>
+  <p className="run-detail">{run?.status==="completed"?`Modelo ${run.artifact_version.slice(-8)} publicado · ${format(run.total_seconds,2)} s`:run?.status==="failed"?run.error||"El entrenamiento se interrumpió.":run?.progress?.step?`Época ${run.progress.epoch} · ${format(run.progress.step)} de ${format(run.progress.total_steps)} pasos`:"La nueva versión se publica después de su validación."}</p>
+  <div className="worker-list">{cluster?.workers.map(w=><span className="worker-chip" key={w.worker_id}><span className={"dot"+(w.busy?" busy":"")}/>{w.worker_id.slice(0,8)} · {w.busy?"calculando":"listo"}{Object.hasOwn(run?.tasks_by_worker??{},w.worker_id)&&` · ${format(run.tasks_by_worker[w.worker_id])} tareas`}</span>)}</div>
+  {run&&<p className="run-id">{run.run_id}</p>}
+ </section>
  <section className="panel quality-panel"><p className="eyebrow">CALIDAD DEL MODELO</p><h2>Comparar antes de publicar</h2><p className="muted">La elección usa validación. La tabla muestra el período de prueba.</p><table><thead><tr><th>Indicador</th><th>Publicado</th><th>Referencia</th></tr></thead><tbody><tr><th>MAE (viajes)</th><td>{format(quality?.model.mae,3)}</td><td>{format(quality?.persistence_baseline.mae,3)}</td></tr><tr><th>RMSE (viajes)</th><td>{format(quality?.model.rmse,3)}</td><td>{format(quality?.persistence_baseline.rmse,3)}</td></tr></tbody></table><p className="quality-note">{model?.method==="persistence"?"Validación eligió repetir el intervalo anterior. No hubo mejora válida de SGD.":"La versión se selecciona con validación. Referencia: repetir el intervalo anterior."}</p></section></div>
- <section className="panel telemetry-panel" id="telemetria"><div className="chart-heading"><div><p className="eyebrow">03 TELEMETRÍA</p><h2>Recursos del clúster</h2></div><span className="tag">{connection}</span></div><p className="muted">Mediciones del proceso Go. CPU: 100% equivale a un núcleo. RAM: memoria residente, en MiB.</p><div className="table-scroll"><table className="telemetry-table"><thead><tr><th>Nodo</th><th>Estado</th><th>CPU</th><th>RAM</th><th>Última muestra</th></tr></thead><tbody><ResourceRow name="Maestro" state={cluster?.active_run?"Coordinando":"Listo"} sample={cluster?.master}/>{cluster?.workers.map(w=><ResourceRow key={w.worker_id} name={"Worker "+w.worker_id.slice(0,8)} state={w.busy?"Calculando":"Listo"} sample={w.telemetry}/>)}</tbody></table></div><div className="loss-heading"><span>Pérdida del lote · objetivo normalizado</span><strong>{format(run?.progress?.objective_loss,6)}</strong></div><LossChart points={losses}/><p className="chart-note">Se muestra la pérdida reportada por el entrenamiento, sin mezclarla con MAE/RMSE. Los eventos llegan por WebSocket; las muestras de recursos se toman cada segundo y los workers las envían cada dos segundos.</p></section>
+ {topologies&&dataset&&comparisonConfig&&<TrainingComparison topologies={topologies} dataset={dataset} config={comparisonConfig} results={results}/>}
+ <section className="panel telemetry-panel" id="telemetria"><div className="chart-heading"><div><p className="eyebrow">03 TELEMETRÍA</p><h2>Recursos del clúster</h2></div><span className="tag">{connection}</span></div><p className="muted">Mediciones del proceso Go. CPU: 100% equivale a un núcleo. RAM: memoria residente, en MiB.</p><div className="table-scroll"><table className="telemetry-table"><thead><tr><th>Nodo</th><th>Estado</th><th>CPU</th><th>RAM</th><th>Última muestra</th></tr></thead><tbody><ResourceRow name="Maestro" state={cluster?.active_run?(run?.mode==="sequential"?"Entrenando":"Coordinando"):"Listo"} sample={cluster?.master}/>{cluster?.workers.map(w=><ResourceRow key={w.worker_id} name={"Worker "+w.worker_id.slice(0,8)} state={w.busy?"Calculando":"Listo"} sample={w.telemetry}/>)}</tbody></table></div><div className="loss-heading"><span>Pérdida del lote · objetivo normalizado</span><strong>{format(run?.progress?.objective_loss,6)}</strong></div><LossChart points={losses}/><p className="chart-note">Se muestra la pérdida reportada por el entrenamiento, sin mezclarla con MAE/RMSE. Los eventos llegan por WebSocket; las muestras de recursos se toman cada segundo y los workers las envían cada dos segundos.</p></section>
  <section className="panel impact-panel" id="impacto"><p className="eyebrow">04 IMPACTO Y ALCANCE</p><h2>Datos para planificar el transporte</h2><p>{impact?.question||"¿Cómo anticipar la actividad registrada por zona e intervalo para apoyar la planificación del transporte?"}</p><p className="muted">Comparar zonas y horarios permite explorar dónde y cuándo se concentra la actividad registrada. Los pronósticos se evalúan frente a una referencia temporal antes de usarse.</p><h3>Actividad observada por distrito</h3><div className="boroughs">{impact?.boroughs.map(b=><div className="borough" key={b.borough}><div><span>{b.borough}</span><strong>{format(b.observed_trips)} <small>viajes · {format(100*b.share,1)}%</small></strong></div><div className="borough-track"><span style={{width:100*b.share+"%"}}/></div></div>)}</div><p className="scope-note">{impact?.limitation||"Yellow Taxi registra viajes completados. No mide demanda no atendida, disponibilidad de vehículos ni desigualdad de acceso."} El impacto operativo es una propuesta de uso; requiere validación con responsables de transporte.</p></section>
  <footer><span><strong>Pulso</strong> · Programación concurrente y paralela</span><span>Fuente: NYC Taxi &amp; Limousine Commission</span></footer></main></>;
 }
 function Stat({title,value,note}){return <div className="stat"><span>{title}</span><strong className={title==="Modelo publicado"?"model-status":""}>{value}</strong><small>{note}</small></div>}
+function TrainingComparison({topologies,dataset,config,results}){
+ return <section className="panel comparison-panel" aria-labelledby="comparison-title">
+  <h2 id="comparison-title">Comparación de las tres modalidades</h2>
+  <p className="muted">Últimas ejecuciones con {format(config.batch_size)} ejemplos por lote, {format(config.epochs)} épocas y el mismo dataset.</p>
+  <div className="table-scroll"><table className="telemetry-table">
+   <thead><tr><th scope="col">Modalidad</th><th scope="col">Entrenamiento</th><th scope="col">Tiempo total</th><th scope="col">Tareas aceptadas</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead>
+   <tbody>{topologies.map(({id})=>{
+    const result=results[comparisonKey(dataset.dataset_id,config,id)];
+    const tasks=Object.entries(result?.tasks_by_worker??{});
+    return <tr key={id}>
+     <th scope="row">{topologyLabels[id]}</th>
+     <td>{result?`${format(result.training_seconds,2)} s`:"—"}</td>
+     <td>{result?`${format(result.total_seconds,2)} s`:"—"}</td>
+     <td>{tasks.length?tasks.map(([worker,count])=>`${worker} ${format(count)}`).join(" · "):"—"}</td>
+     <td>{format(result?.test_metrics?.mae,5)}</td><td>{format(result?.test_metrics?.rmse,5)}</td>
+    </tr>;
+   })}</tbody>
+  </table></div>
+ </section>;
+}
 function SectionHeading({number,label,title}){return <div className="panel-heading"><span className="section-number">{number}</span><div><p className="eyebrow">{label}</p><h2>{title}</h2></div></div>}
 function ResourceRow({name,state,sample}){const stale=!sample?.available||Date.now()-Date.parse(sample.sampled_at)>7000;return <tr><th>{name}</th><td>{stale?"Sin muestra reciente":state}</td><td>{stale?"—":format(sample.cpu_percent,1)+"%"}</td><td>{stale?"—":format(sample.rss_bytes/1048576,1)+" MiB"}</td><td>{sample?.sampled_at?new Intl.DateTimeFormat("es-PE",{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(new Date(sample.sampled_at)):"—"}</td></tr>}
 function ActivityChart({rows,prediction,date}){

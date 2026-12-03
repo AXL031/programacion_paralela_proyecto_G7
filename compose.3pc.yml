@@ -1,0 +1,51 @@
+x-local-worker-environment: &local-worker-environment
+  MASTER_ADDR: master:9000
+  DATA_ROOT: data
+
+x-local-worker: &local-worker
+  image: g7-worker:3pc
+  build:
+    context: .
+    dockerfile: deploy/go.Dockerfile
+    args:
+      COMMAND: worker
+  restart: unless-stopped
+  volumes:
+    - ./data:/app/data:ro
+  depends_on:
+    master:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "/usr/local/bin/service", "-check-ready"]
+    interval: 5s
+    timeout: 4s
+    retries: 10
+
+services:
+  master:
+    environment:
+      DEMO_COMPARISON: 'true'
+    ports:
+      - "${MASTER_TAILSCALE_IP:?Define la IP Tailscale de la PC maestra}:9000:9000"
+  local-worker-1:
+    <<: *local-worker
+    environment:
+      <<: *local-worker-environment
+      WORKER_ID: local-1
+  local-worker-2:
+    <<: *local-worker
+    environment:
+      <<: *local-worker-environment
+      WORKER_ID: local-2
+  local-worker-3:
+    <<: *local-worker
+    environment:
+      <<: *local-worker-environment
+      WORKER_ID: local-3
+  api:
+    ports: !reset []
+    environment:
+      WEB_ORIGIN: http://127.0.0.1:3001
+  web:
+    ports: !override
+      - '127.0.0.1:3001:3000'

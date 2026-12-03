@@ -4,7 +4,7 @@ import (
 	"context"
 	"crypto/subtle"
 	"encoding/json"
-	"github.com/proyecto-g7/transporte/internal/ml"
+	"github.com/proyecto-g7/transporte/internal/training"
 	"io"
 	"net/http"
 	"strings"
@@ -27,10 +27,10 @@ func (s *Server) Handler() http.Handler {
 		s.mu.Lock()
 		active := s.active
 		s.mu.Unlock()
-		reply(w, 200, map[string]any{"workers": s.Workers(), "active_run": active, "master": s.Monitor.Sample(), "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"})
+		reply(w, 200, map[string]any{"workers": s.Workers(), "active_run": active, "master": s.Monitor.Sample(), "training_topologies": s.Topologies(), "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"})
 	})
 	mux.HandleFunc("POST /runs", func(w http.ResponseWriter, r *http.Request) {
-		var c ml.Config
+		var c training.Request
 		d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192))
 		d.DisallowUnknownFields()
 		if err := d.Decode(&c); err != nil {
@@ -45,7 +45,7 @@ func (s *Server) Handler() http.Handler {
 			reply(w, 400, map[string]string{"error": err.Error()})
 			return
 		}
-		run, err := s.Start(c)
+		run, err := s.StartRequest(c)
 		if err != nil {
 			reply(w, 409, map[string]string{"error": err.Error()})
 			return

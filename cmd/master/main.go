@@ -58,6 +58,7 @@ func run() error {
 	}
 	defer listener.Close()
 	s := master.New(ctx, repo)
+	s.ComparisonEnabled = os.Getenv("DEMO_COMPARISON") == "true"
 	s.Secret = os.Getenv("MASTER_API_TOKEN")
 	if len(s.Secret) < 32 {
 		return fmt.Errorf("MASTER_API_TOKEN required")

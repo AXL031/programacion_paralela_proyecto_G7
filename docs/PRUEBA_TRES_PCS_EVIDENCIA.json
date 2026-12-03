@@ -1,0 +1,5509 @@
+{"tres_pcs_distribuido":{
+  "topology": {
+    "master": "100.125.34.85",
+    "pc2": "100.72.96.68",
+    "pc3": "100.108.89.62"
+  },
+  "dataset": {
+    "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+    "name": "tlc-yellow-2024-01-demo",
+    "period_start": "2024-01-01T05:00:00Z",
+    "period_end_exclusive": "2024-01-04T05:00:00Z",
+    "stats": {
+      "read": 2964624,
+      "accepted": 235761,
+      "rejected": 3198,
+      "outside_period": 2725665,
+      "persisted": 235761,
+      "rejection_reasons": {
+        "duration_over_24h": 2,
+        "nonpositive_duration": 13,
+        "unknown_zone": 3183
+      },
+      "elapsed_seconds": 21.889429887,
+      "rows_per_second": 135436.32773006448,
+      "accepted_per_second": 10770.540905682383
+    },
+    "snapshot": {
+      "version": "raw-counts-v1",
+      "path": "data/processed/ds-c1eb3326f0344d814705ba2c39bd8d23/51e9604ccf648578d2d7dfec/features.ndjson",
+      "sha256": "00888161998451f355370bc688b380b216ce85f6869404066aab9576d672758c",
+      "windows": 75744,
+      "examples": 75481,
+      "splits": {
+        "test": 11572,
+        "train": 52600,
+        "validation": 11309
+      },
+      "feature_names": [
+        "zone_id:categorical",
+        "hour_sin",
+        "hour_cos",
+        "day_of_week:categorical",
+        "weekend",
+        "lag1_count"
+      ],
+      "train_end": "2024-01-03T07:15:00Z",
+      "validation_end": "2024-01-03T18:00:00Z",
+      "normalization": "raw; fit normalizer on train only in step 4"
+    }
+  },
+  "cluster_before": {
+    "active_run": "",
+    "master": {
+      "sampled_at": "2026-12-03T03:56:22.126039612Z",
+      "cpu_percent": 0.086200084562297,
+      "rss_bytes": 14991360,
+      "heap_bytes": 910832,
+      "available": true
+    },
+    "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set",
+    "workers": [
+      {
+        "worker_id": "pc2",
+        "last_seen": "2026-12-03T03:56:22.50292409Z",
+        "accepted_tasks": 0,
+        "busy": false,
+        "telemetry": {
+          "sampled_at": "2026-12-03T03:56:21.364498983Z",
+          "cpu_percent": 0.04370011733481434,
+          "rss_bytes": 9592832,
+          "heap_bytes": 1760936,
+          "available": true
+        }
+      },
+      {
+        "worker_id": "pc3",
+        "last_seen": "2026-12-03T03:56:21.366038423Z",
+        "accepted_tasks": 0,
+        "busy": false,
+        "telemetry": {
+          "sampled_at": "2026-12-03T03:56:17.325618652Z",
+          "cpu_percent": 0.08180045243830097,
+          "rss_bytes": 9306112,
+          "heap_bytes": 2215336,
+          "available": true
+        }
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "captured_at": "2026-12-03T03:56:23.2754549Z",
+      "status": "preparing",
+      "progress": {
+        "epoch": 0,
+        "step": 0,
+        "total_steps": 0,
+        "objective_loss": 0
+      },
+      "tasks_by_worker": {},
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:22.50292409Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:21.364498983Z",
+            "cpu_percent": 0.04370011733481434,
+            "rss_bytes": 9592832,
+            "heap_bytes": 1760936,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:21.366038423Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:17.325618652Z",
+            "cpu_percent": 0.08180045243830097,
+            "rss_bytes": 9306112,
+            "heap_bytes": 2215336,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:23.126508079Z",
+        "cpu_percent": 0.4830000536130171,
+        "rss_bytes": 14999552,
+        "heap_bytes": 934544,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:24.3367921Z",
+      "status": "preparing",
+      "progress": {
+        "epoch": 0,
+        "step": 0,
+        "total_steps": 0,
+        "objective_loss": 0
+      },
+      "tasks_by_worker": {},
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:22.50292409Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:21.364498983Z",
+            "cpu_percent": 0.04370011733481434,
+            "rss_bytes": 9592832,
+            "heap_bytes": 1760936,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:23.351220589Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:19.325336107Z",
+            "cpu_percent": 0.06209999931690105,
+            "rss_bytes": 9306112,
+            "heap_bytes": 2235064,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:24.125875647Z",
+        "cpu_percent": 60.68642245397629,
+        "rss_bytes": 15548416,
+        "heap_bytes": 10573720,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:25.3680957Z",
+      "status": "preparing",
+      "progress": {
+        "epoch": 0,
+        "step": 0,
+        "total_steps": 0,
+        "objective_loss": 0
+      },
+      "tasks_by_worker": {},
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:24.499829223Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:23.364516139Z",
+            "cpu_percent": 0.053000144955396726,
+            "rss_bytes": 9617408,
+            "heap_bytes": 1780664,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:25.353031251Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:21.325902052Z",
+            "cpu_percent": 0.055600216674044474,
+            "rss_bytes": 9306112,
+            "heap_bytes": 2254808,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:25.126290256Z",
+        "cpu_percent": 68.98502857220402,
+        "rss_bytes": 18776064,
+        "heap_bytes": 12821368,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:26.3883344Z",
+      "status": "preparing",
+      "progress": {
+        "epoch": 0,
+        "step": 0,
+        "total_steps": 0,
+        "objective_loss": 0
+      },
+      "tasks_by_worker": {},
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:24.499829223Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:23.364516139Z",
+            "cpu_percent": 0.053000144955396726,
+            "rss_bytes": 9617408,
+            "heap_bytes": 1780664,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:25.353031251Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:21.325902052Z",
+            "cpu_percent": 0.055600216674044474,
+            "rss_bytes": 9306112,
+            "heap_bytes": 2254808,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:26.126083365Z",
+        "cpu_percent": 73.06884350720861,
+        "rss_bytes": 23752704,
+        "heap_bytes": 15341032,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:27.4161373Z",
+      "status": "preparing",
+      "progress": {
+        "epoch": 0,
+        "step": 0,
+        "total_steps": 0,
+        "objective_loss": 0
+      },
+      "tasks_by_worker": {},
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:26.498969484Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:25.364031717Z",
+            "cpu_percent": 0.046200213906989404,
+            "rss_bytes": 9641984,
+            "heap_bytes": 1800568,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:27.353433075Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:23.325569314Z",
+            "cpu_percent": 0.07070000000000132,
+            "rss_bytes": 9306112,
+            "heap_bytes": 2274536,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:27.126490329Z",
+        "cpu_percent": 73.44206771358644,
+        "rss_bytes": 28688384,
+        "heap_bytes": 10921176,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:28.4485944Z",
+      "status": "preparing",
+      "progress": {
+        "epoch": 0,
+        "step": 0,
+        "total_steps": 0,
+        "objective_loss": 0
+      },
+      "tasks_by_worker": {},
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:26.498969484Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:25.364031717Z",
+            "cpu_percent": 0.046200213906989404,
+            "rss_bytes": 9641984,
+            "heap_bytes": 1800568,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:27.353433075Z",
+          "accepted_tasks": 0,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:23.325569314Z",
+            "cpu_percent": 0.07070000000000132,
+            "rss_bytes": 9306112,
+            "heap_bytes": 2274536,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:28.126043087Z",
+        "cpu_percent": 59.53576818780925,
+        "rss_bytes": 54906880,
+        "heap_bytes": 41006304,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:29.4730104Z",
+      "status": "running",
+      "progress": {
+        "epoch": 1,
+        "step": 2,
+        "total_steps": 840,
+        "objective_loss": 0.07046519365994267
+      },
+      "tasks_by_worker": {
+        "pc2": 2,
+        "pc3": 2
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:29.398751354Z",
+          "accepted_tasks": 2,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:27.363883919Z",
+            "cpu_percent": 15.588414668698205,
+            "rss_bytes": 15896576,
+            "heap_bytes": 13500520,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:29.398536549Z",
+          "accepted_tasks": 2,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:25.324381319Z",
+            "cpu_percent": 34.06889181566344,
+            "rss_bytes": 25952256,
+            "heap_bytes": 18940120,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:29.125826413Z",
+        "cpu_percent": 0.4724999003024857,
+        "rss_bytes": 54906880,
+        "heap_bytes": 41058960,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:30.5274294Z",
+      "status": "running",
+      "progress": {
+        "epoch": 2,
+        "step": 12,
+        "total_steps": 840,
+        "objective_loss": 0.0579477970208888
+      },
+      "tasks_by_worker": {
+        "pc2": 12,
+        "pc3": 12
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:30.489382841Z",
+          "accepted_tasks": 12,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:27.363883919Z",
+            "cpu_percent": 15.588414668698205,
+            "rss_bytes": 15896576,
+            "heap_bytes": 13500520,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:30.474900634Z",
+          "accepted_tasks": 12,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:25.324381319Z",
+            "cpu_percent": 34.06889181566344,
+            "rss_bytes": 25952256,
+            "heap_bytes": 18940120,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:30.126378317Z",
+        "cpu_percent": 4.218903003858986,
+        "rss_bytes": 56311808,
+        "heap_bytes": 42907632,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:31.5503203Z",
+      "status": "running",
+      "progress": {
+        "epoch": 5,
+        "step": 30,
+        "total_steps": 840,
+        "objective_loss": 0.051411578216280174
+      },
+      "tasks_by_worker": {
+        "pc2": 30,
+        "pc3": 30
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:31.459504278Z",
+          "accepted_tasks": 30,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:29.364370688Z",
+            "cpu_percent": 1.9031992006563407,
+            "rss_bytes": 51818496,
+            "heap_bytes": 36849304,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:31.46057736Z",
+          "accepted_tasks": 30,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:27.324785961Z",
+            "cpu_percent": 4.135099545139042,
+            "rss_bytes": 50069504,
+            "heap_bytes": 39252312,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:31.126245846Z",
+        "cpu_percent": 4.5946607771838,
+        "rss_bytes": 58134528,
+        "heap_bytes": 45064624,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:32.6059938Z",
+      "status": "running",
+      "progress": {
+        "epoch": 7,
+        "step": 45,
+        "total_steps": 840,
+        "objective_loss": 0.047342403992200494
+      },
+      "tasks_by_worker": {
+        "pc2": 45,
+        "pc3": 45
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:32.557056028Z",
+          "accepted_tasks": 45,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:31.363701404Z",
+            "cpu_percent": 3.479901465038519,
+            "rss_bytes": 53907456,
+            "heap_bytes": 43022808,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:32.55411466Z",
+          "accepted_tasks": 45,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:27.324785961Z",
+            "cpu_percent": 4.135099545139042,
+            "rss_bytes": 50069504,
+            "heap_bytes": 39252312,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:32.126369715Z",
+        "cpu_percent": 5.080559290775384,
+        "rss_bytes": 60309504,
+        "heap_bytes": 47444768,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:33.6321786Z",
+      "status": "running",
+      "progress": {
+        "epoch": 9,
+        "step": 61,
+        "total_steps": 840,
+        "objective_loss": 0.04942784744059958
+      },
+      "tasks_by_worker": {
+        "pc2": 61,
+        "pc3": 61
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:33.607745224Z",
+          "accepted_tasks": 61,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:31.363701404Z",
+            "cpu_percent": 3.479901465038519,
+            "rss_bytes": 53907456,
+            "heap_bytes": 43022808,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:33.615101408Z",
+          "accepted_tasks": 61,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:29.323942167Z",
+            "cpu_percent": 3.4359974539258813,
+            "rss_bytes": 54132736,
+            "heap_bytes": 44477528,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:33.12634535Z",
+        "cpu_percent": 4.138999333621089,
+        "rss_bytes": 61857792,
+        "heap_bytes": 48986048,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:34.6637497Z",
+      "status": "running",
+      "progress": {
+        "epoch": 11,
+        "step": 77,
+        "total_steps": 840,
+        "objective_loss": 0.053718307143988446
+      },
+      "tasks_by_worker": {
+        "pc2": 77,
+        "pc3": 77
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:34.648766631Z",
+          "accepted_tasks": 78,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:33.364718308Z",
+            "cpu_percent": 3.6033980865956172,
+            "rss_bytes": 58994688,
+            "heap_bytes": 48693848,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:34.654910134Z",
+          "accepted_tasks": 78,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:29.323942167Z",
+            "cpu_percent": 3.4359974539258813,
+            "rss_bytes": 54132736,
+            "heap_bytes": 44477528,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:34.126420418Z",
+        "cpu_percent": 5.8044020953892215,
+        "rss_bytes": 64708608,
+        "heap_bytes": 51804376,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:35.6815827Z",
+      "status": "running",
+      "progress": {
+        "epoch": 14,
+        "step": 92,
+        "total_steps": 840,
+        "objective_loss": 0.05260417080502465
+      },
+      "tasks_by_worker": {
+        "pc2": 92,
+        "pc3": 92
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:35.665745588Z",
+          "accepted_tasks": 92,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:33.364718308Z",
+            "cpu_percent": 3.6033980865956172,
+            "rss_bytes": 58994688,
+            "heap_bytes": 48693848,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:35.670290383Z",
+          "accepted_tasks": 92,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:31.32395273Z",
+            "cpu_percent": 4.1308948652976865,
+            "rss_bytes": 59637760,
+            "heap_bytes": 50651016,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:35.126210627Z",
+        "cpu_percent": 3.5184974279784043,
+        "rss_bytes": 66392064,
+        "heap_bytes": 53490168,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:36.6989021Z",
+      "status": "running",
+      "progress": {
+        "epoch": 16,
+        "step": 108,
+        "total_steps": 840,
+        "objective_loss": 0.061602784360464166
+      },
+      "tasks_by_worker": {
+        "pc2": 108,
+        "pc3": 108
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:36.671071838Z",
+          "accepted_tasks": 108,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:35.364108576Z",
+            "cpu_percent": 3.891300544782074,
+            "rss_bytes": 64151552,
+            "heap_bytes": 54503880,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:36.670816341Z",
+          "accepted_tasks": 108,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:31.32395273Z",
+            "cpu_percent": 4.1308948652976865,
+            "rss_bytes": 59637760,
+            "heap_bytes": 50651016,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:36.126260963Z",
+        "cpu_percent": 5.449199945507977,
+        "rss_bytes": 68681728,
+        "heap_bytes": 55753944,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:37.7172519Z",
+      "status": "running",
+      "progress": {
+        "epoch": 18,
+        "step": 123,
+        "total_steps": 840,
+        "objective_loss": 0.05620179732613712
+      },
+      "tasks_by_worker": {
+        "pc2": 123,
+        "pc3": 123
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:37.679131122Z",
+          "accepted_tasks": 123,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:35.364108576Z",
+            "cpu_percent": 3.891300544782074,
+            "rss_bytes": 64151552,
+            "heap_bytes": 54503880,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:37.678933662Z",
+          "accepted_tasks": 123,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:33.324146587Z",
+            "cpu_percent": 4.681805206167391,
+            "rss_bytes": 65011712,
+            "heap_bytes": 56576992,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:37.126738193Z",
+        "cpu_percent": 6.15667908576116,
+        "rss_bytes": 69935104,
+        "heap_bytes": 34446144,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:38.7496190Z",
+      "status": "running",
+      "progress": {
+        "epoch": 20,
+        "step": 140,
+        "total_steps": 840,
+        "objective_loss": 0.055433666862074696
+      },
+      "tasks_by_worker": {
+        "pc2": 140,
+        "pc3": 140
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:38.630624809Z",
+          "accepted_tasks": 140,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:37.364325441Z",
+            "cpu_percent": 4.651008292747781,
+            "rss_bytes": 69509120,
+            "heap_bytes": 60388896,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:38.63005189Z",
+          "accepted_tasks": 140,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:33.324146587Z",
+            "cpu_percent": 4.681805206167391,
+            "rss_bytes": 65011712,
+            "heap_bytes": 56576992,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:38.126298359Z",
+        "cpu_percent": 4.549815091736597,
+        "rss_bytes": 69967872,
+        "heap_bytes": 36709920,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:39.7897766Z",
+      "status": "running",
+      "progress": {
+        "epoch": 24,
+        "step": 163,
+        "total_steps": 840,
+        "objective_loss": 0.051624716197275766
+      },
+      "tasks_by_worker": {
+        "pc2": 163,
+        "pc3": 163
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:39.777506033Z",
+          "accepted_tasks": 164,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:37.364325441Z",
+            "cpu_percent": 4.651008292747781,
+            "rss_bytes": 69509120,
+            "heap_bytes": 60388896,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:39.777037374Z",
+          "accepted_tasks": 164,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:35.324256939Z",
+            "cpu_percent": 5.193198909428215,
+            "rss_bytes": 69074944,
+            "heap_bytes": 28258176,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:39.122322807Z",
+        "cpu_percent": 5.152302787395851,
+        "rss_bytes": 70008832,
+        "heap_bytes": 38958032,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:40.8104274Z",
+      "status": "running",
+      "progress": {
+        "epoch": 27,
+        "step": 188,
+        "total_steps": 840,
+        "objective_loss": 0.04996691883811347
+      },
+      "tasks_by_worker": {
+        "pc2": 188,
+        "pc3": 188
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:40.785154263Z",
+          "accepted_tasks": 188,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:39.364497297Z",
+            "cpu_percent": 5.442798258304561,
+            "rss_bytes": 70762496,
+            "heap_bytes": 33135496,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:40.797576944Z",
+          "accepted_tasks": 188,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:35.324256939Z",
+            "cpu_percent": 5.193198909428215,
+            "rss_bytes": 69074944,
+            "heap_bytes": 28258176,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:40.12231472Z",
+        "cpu_percent": 7.355491894247915,
+        "rss_bytes": 70017024,
+        "heap_bytes": 42344960,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:41.8317746Z",
+      "status": "running",
+      "progress": {
+        "epoch": 31,
+        "step": 211,
+        "total_steps": 840,
+        "objective_loss": 0.05117917814039573
+      },
+      "tasks_by_worker": {
+        "pc2": 211,
+        "pc3": 211
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:41.800416813Z",
+          "accepted_tasks": 211,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:39.364497297Z",
+            "cpu_percent": 5.442798258304561,
+            "rss_bytes": 70762496,
+            "heap_bytes": 33135496,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:41.805453204Z",
+          "accepted_tasks": 211,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:37.323892999Z",
+            "cpu_percent": 6.773295048721323,
+            "rss_bytes": 69206016,
+            "heap_bytes": 37459968,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:41.122179074Z",
+        "cpu_percent": 7.8146089242834185,
+        "rss_bytes": 70017024,
+        "heap_bytes": 45843568,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:42.8557310Z",
+      "status": "running",
+      "progress": {
+        "epoch": 34,
+        "step": 235,
+        "total_steps": 840,
+        "objective_loss": 0.0508104404488508
+      },
+      "tasks_by_worker": {
+        "pc2": 235,
+        "pc3": 235
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:42.833258152Z",
+          "accepted_tasks": 235,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:41.36402982Z",
+            "cpu_percent": 5.073099792002917,
+            "rss_bytes": 70979584,
+            "heap_bytes": 41688648,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:42.83120645Z",
+          "accepted_tasks": 235,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:37.323892999Z",
+            "cpu_percent": 6.773295048721323,
+            "rss_bytes": 69206016,
+            "heap_bytes": 37459968,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:42.122270874Z",
+        "cpu_percent": 7.335997645144766,
+        "rss_bytes": 70037504,
+        "heap_bytes": 49230480,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:43.8715957Z",
+      "status": "running",
+      "progress": {
+        "epoch": 37,
+        "step": 255,
+        "total_steps": 840,
+        "objective_loss": 0.04731410787531934
+      },
+      "tasks_by_worker": {
+        "pc2": 255,
+        "pc3": 255
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:43.853437029Z",
+          "accepted_tasks": 255,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:41.36402982Z",
+            "cpu_percent": 5.073099792002917,
+            "rss_bytes": 70979584,
+            "heap_bytes": 41688648,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:43.852609216Z",
+          "accepted_tasks": 255,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:39.324727879Z",
+            "cpu_percent": 5.7185963286611745,
+            "rss_bytes": 69468160,
+            "heap_bytes": 45795712,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:43.121910252Z",
+        "cpu_percent": 5.711094511638166,
+        "rss_bytes": 70049792,
+        "heap_bytes": 52039456,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:44.8936585Z",
+      "status": "running",
+      "progress": {
+        "epoch": 40,
+        "step": 279,
+        "total_steps": 840,
+        "objective_loss": 0.04962818446966909
+      },
+      "tasks_by_worker": {
+        "pc2": 279,
+        "pc3": 279
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:44.878798755Z",
+          "accepted_tasks": 279,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:43.364471452Z",
+            "cpu_percent": 4.398391585876898,
+            "rss_bytes": 71606272,
+            "heap_bytes": 49522040,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:44.878083337Z",
+          "accepted_tasks": 279,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:39.324727879Z",
+            "cpu_percent": 5.7185963286611745,
+            "rss_bytes": 69468160,
+            "heap_bytes": 45795712,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:44.122200731Z",
+        "cpu_percent": 6.281105414312862,
+        "rss_bytes": 70057984,
+        "heap_bytes": 55002264,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:45.9151572Z",
+      "status": "running",
+      "progress": {
+        "epoch": 42,
+        "step": 290,
+        "total_steps": 840,
+        "objective_loss": 0.058240571659721845
+      },
+      "tasks_by_worker": {
+        "pc2": 290,
+        "pc3": 290
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:45.790352119Z",
+          "accepted_tasks": 290,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:43.364471452Z",
+            "cpu_percent": 4.398391585876898,
+            "rss_bytes": 71606272,
+            "heap_bytes": 49522040,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:45.796201159Z",
+          "accepted_tasks": 290,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:41.324305829Z",
+            "cpu_percent": 7.076277730953972,
+            "rss_bytes": 64622592,
+            "heap_bytes": 29455248,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:45.122889423Z",
+        "cpu_percent": 6.551873405945856,
+        "rss_bytes": 70057984,
+        "heap_bytes": 34558976,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:46.9553165Z",
+      "status": "running",
+      "progress": {
+        "epoch": 45,
+        "step": 310,
+        "total_steps": 840,
+        "objective_loss": 0.055490846203205525
+      },
+      "tasks_by_worker": {
+        "pc2": 310,
+        "pc3": 310
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:46.914502401Z",
+          "accepted_tasks": 310,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:45.363989618Z",
+            "cpu_percent": 3.324310754145281,
+            "rss_bytes": 64835584,
+            "heap_bytes": 31817048,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:46.946038113Z",
+          "accepted_tasks": 310,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:41.324305829Z",
+            "cpu_percent": 7.076277730953972,
+            "rss_bytes": 64622592,
+            "heap_bytes": 29455248,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:46.122417567Z",
+        "cpu_percent": 3.9882091489517406,
+        "rss_bytes": 70057984,
+        "heap_bytes": 36244752,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:47.9773682Z",
+      "status": "running",
+      "progress": {
+        "epoch": 47,
+        "step": 327,
+        "total_steps": 840,
+        "objective_loss": 0.054809186234024095
+      },
+      "tasks_by_worker": {
+        "pc2": 327,
+        "pc3": 327
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:47.903511029Z",
+          "accepted_tasks": 327,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:45.363989618Z",
+            "cpu_percent": 3.324310754145281,
+            "rss_bytes": 64835584,
+            "heap_bytes": 31817048,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:47.908902447Z",
+          "accepted_tasks": 327,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:43.324777198Z",
+            "cpu_percent": 5.585594794225664,
+            "rss_bytes": 64196608,
+            "heap_bytes": 35686208,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:47.122263702Z",
+        "cpu_percent": 5.465014897630664,
+        "rss_bytes": 70057984,
+        "heap_bytes": 39200832,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:48.9931460Z",
+      "status": "running",
+      "progress": {
+        "epoch": 49,
+        "step": 340,
+        "total_steps": 840,
+        "objective_loss": 0.05109585012138689
+      },
+      "tasks_by_worker": {
+        "pc2": 340,
+        "pc3": 340
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:48.976881209Z",
+          "accepted_tasks": 340,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:47.364169059Z",
+            "cpu_percent": 2.533496772325123,
+            "rss_bytes": 64856064,
+            "heap_bytes": 37494056,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:48.981328947Z",
+          "accepted_tasks": 340,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:43.324777198Z",
+            "cpu_percent": 5.585594794225664,
+            "rss_bytes": 64196608,
+            "heap_bytes": 35686208,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:48.121978195Z",
+        "cpu_percent": 2.398795840487936,
+        "rss_bytes": 70057984,
+        "heap_bytes": 40919408,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:50.0195382Z",
+      "status": "running",
+      "progress": {
+        "epoch": 52,
+        "step": 358,
+        "total_steps": 840,
+        "objective_loss": 0.04744313171067828
+      },
+      "tasks_by_worker": {
+        "pc2": 358,
+        "pc3": 358
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:49.979694053Z",
+          "accepted_tasks": 358,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:47.364169059Z",
+            "cpu_percent": 2.533496772325123,
+            "rss_bytes": 64856064,
+            "heap_bytes": 37494056,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:49.985162508Z",
+          "accepted_tasks": 358,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:45.324363609Z",
+            "cpu_percent": 4.337393654393086,
+            "rss_bytes": 64196608,
+            "heap_bytes": 40952800,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:49.122015134Z",
+        "cpu_percent": 4.2734000042734275,
+        "rss_bytes": 70057984,
+        "heap_bytes": 43167568,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:51.0348839Z",
+      "status": "running",
+      "progress": {
+        "epoch": 54,
+        "step": 378,
+        "total_steps": 840,
+        "objective_loss": 0.0474367990013136
+      },
+      "tasks_by_worker": {
+        "pc2": 378,
+        "pc3": 378
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:51.015321226Z",
+          "accepted_tasks": 378,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:49.364537921Z",
+            "cpu_percent": 3.537101665974889,
+            "rss_bytes": 64864256,
+            "heap_bytes": 43869944,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:51.006590993Z",
+          "accepted_tasks": 378,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:45.324363609Z",
+            "cpu_percent": 4.337393654393086,
+            "rss_bytes": 64196608,
+            "heap_bytes": 40952800,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:50.122918951Z",
+        "cpu_percent": 5.011706224539149,
+        "rss_bytes": 70057984,
+        "heap_bytes": 45443600,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:52.0506350Z",
+      "status": "running",
+      "progress": {
+        "epoch": 58,
+        "step": 400,
+        "total_steps": 840,
+        "objective_loss": 0.05242990713395984
+      },
+      "tasks_by_worker": {
+        "pc2": 400,
+        "pc3": 400
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:52.022434149Z",
+          "accepted_tasks": 400,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:49.364537921Z",
+            "cpu_percent": 3.537101665974889,
+            "rss_bytes": 64864256,
+            "heap_bytes": 43869944,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:52.024177681Z",
+          "accepted_tasks": 400,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:47.324516572Z",
+            "cpu_percent": 5.50530204246706,
+            "rss_bytes": 64196608,
+            "heap_bytes": 47935888,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:51.122018951Z",
+        "cpu_percent": 5.6028926490048105,
+        "rss_bytes": 70057984,
+        "heap_bytes": 48384752,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:53.0670727Z",
+      "status": "running",
+      "progress": {
+        "epoch": 60,
+        "step": 418,
+        "total_steps": 840,
+        "objective_loss": 0.046706551019015
+      },
+      "tasks_by_worker": {
+        "pc2": 418,
+        "pc3": 418
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:52.952217852Z",
+          "accepted_tasks": 418,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:51.364313278Z",
+            "cpu_percent": 5.443405617594607,
+            "rss_bytes": 64905216,
+            "heap_bytes": 27448032,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:52.952013307Z",
+          "accepted_tasks": 418,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:47.324516572Z",
+            "cpu_percent": 5.50530204246706,
+            "rss_bytes": 64196608,
+            "heap_bytes": 47935888,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:52.123141969Z",
+        "cpu_percent": 6.350409474810937,
+        "rss_bytes": 70057984,
+        "heap_bytes": 51393824,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:54.0896251Z",
+      "status": "running",
+      "progress": {
+        "epoch": 63,
+        "step": 436,
+        "total_steps": 840,
+        "objective_loss": 0.04936038764655915
+      },
+      "tasks_by_worker": {
+        "pc2": 436,
+        "pc3": 436
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:54.078224809Z",
+          "accepted_tasks": 437,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:51.364313278Z",
+            "cpu_percent": 5.443405617594607,
+            "rss_bytes": 64905216,
+            "heap_bytes": 27448032,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:54.078775565Z",
+          "accepted_tasks": 437,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:49.323941544Z",
+            "cpu_percent": 4.759679828476876,
+            "rss_bytes": 64196608,
+            "heap_bytes": 30952912,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:53.122399859Z",
+        "cpu_percent": 4.810285978016397,
+        "rss_bytes": 70057984,
+        "heap_bytes": 53746448,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:55.1025096Z",
+      "status": "running",
+      "progress": {
+        "epoch": 66,
+        "step": 458,
+        "total_steps": 840,
+        "objective_loss": 0.04804952719256386
+      },
+      "tasks_by_worker": {
+        "pc2": 458,
+        "pc3": 458
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:55.072368204Z",
+          "accepted_tasks": 458,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:53.364212196Z",
+            "cpu_percent": 4.473700715792117,
+            "rss_bytes": 64909312,
+            "heap_bytes": 34026704,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:55.071195097Z",
+          "accepted_tasks": 458,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:49.323941544Z",
+            "cpu_percent": 4.759679828476876,
+            "rss_bytes": 64196608,
+            "heap_bytes": 30952912,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:54.122285986Z",
+        "cpu_percent": 6.775109640981053,
+        "rss_bytes": 70057984,
+        "heap_bytes": 33319168,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:56.1284911Z",
+      "status": "running",
+      "progress": {
+        "epoch": 68,
+        "step": 474,
+        "total_steps": 840,
+        "objective_loss": 0.057561440902838205
+      },
+      "tasks_by_worker": {
+        "pc2": 474,
+        "pc3": 474
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:56.106372301Z",
+          "accepted_tasks": 474,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:53.364212196Z",
+            "cpu_percent": 4.473700715792117,
+            "rss_bytes": 64909312,
+            "heap_bytes": 34026704,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:56.108601691Z",
+          "accepted_tasks": 474,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:51.324807219Z",
+            "cpu_percent": 5.367797149699725,
+            "rss_bytes": 64196608,
+            "heap_bytes": 38277088,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:56.122363412Z",
+        "cpu_percent": 3.809685492717604,
+        "rss_bytes": 70057984,
+        "heap_bytes": 38532584,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:57.1558784Z",
+      "status": "running",
+      "progress": {
+        "epoch": 70,
+        "step": 489,
+        "total_steps": 840,
+        "objective_loss": 0.05464929472893679
+      },
+      "tasks_by_worker": {
+        "pc2": 489,
+        "pc3": 489
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:57.103311401Z",
+          "accepted_tasks": 490,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:55.364496003Z",
+            "cpu_percent": 3.9239012595723066,
+            "rss_bytes": 64909312,
+            "heap_bytes": 41009392,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:57.079961613Z",
+          "accepted_tasks": 489,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:51.324807219Z",
+            "cpu_percent": 5.367797149699725,
+            "rss_bytes": 64196608,
+            "heap_bytes": 38277088,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:57.122327229Z",
+        "cpu_percent": 4.483104940381673,
+        "rss_bytes": 70062080,
+        "heap_bytes": 40646608,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:58.1895392Z",
+      "status": "running",
+      "progress": {
+        "epoch": 72,
+        "step": 503,
+        "total_steps": 840,
+        "objective_loss": 0.04947793467438816
+      },
+      "tasks_by_worker": {
+        "pc2": 503,
+        "pc3": 503
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:58.166920404Z",
+          "accepted_tasks": 504,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:55.364496003Z",
+            "cpu_percent": 3.9239012595723066,
+            "rss_bytes": 64909312,
+            "heap_bytes": 41009392,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:58.182981013Z",
+          "accepted_tasks": 504,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:53.324811872Z",
+            "cpu_percent": 4.0548990673732535,
+            "rss_bytes": 64196608,
+            "heap_bytes": 44233640,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:58.1226533Z",
+        "cpu_percent": 3.9907998802760534,
+        "rss_bytes": 70062080,
+        "heap_bytes": 42481552,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:56:59.2218161Z",
+      "status": "running",
+      "progress": {
+        "epoch": 76,
+        "step": 527,
+        "total_steps": 840,
+        "objective_loss": 0.04626842748759733
+      },
+      "tasks_by_worker": {
+        "pc2": 527,
+        "pc3": 527
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:56:59.096288181Z",
+          "accepted_tasks": 527,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:57.364462225Z",
+            "cpu_percent": 3.505300774671471,
+            "rss_bytes": 64909312,
+            "heap_bytes": 46778064,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:56:59.082732656Z",
+          "accepted_tasks": 527,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:53.324811872Z",
+            "cpu_percent": 4.0548990673732535,
+            "rss_bytes": 64196608,
+            "heap_bytes": 44233640,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:56:59.122930712Z",
+        "cpu_percent": 7.542219798326936,
+        "rss_bytes": 70062080,
+        "heap_bytes": 46004272,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:00.2479434Z",
+      "status": "running",
+      "progress": {
+        "epoch": 78,
+        "step": 541,
+        "total_steps": 840,
+        "objective_loss": 0.05257452393332125
+      },
+      "tasks_by_worker": {
+        "pc2": 541,
+        "pc3": 541
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:00.240029901Z",
+          "accepted_tasks": 542,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:57.364462225Z",
+            "cpu_percent": 3.505300774671471,
+            "rss_bytes": 64909312,
+            "heap_bytes": 46778064,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:00.243017012Z",
+          "accepted_tasks": 542,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:55.322680031Z",
+            "cpu_percent": 7.152598927110203,
+            "rss_bytes": 64196608,
+            "heap_bytes": 26836232,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:00.12241066Z",
+        "cpu_percent": 4.465192440429212,
+        "rss_bytes": 70074368,
+        "heap_bytes": 47851136,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:01.2666478Z",
+      "status": "running",
+      "progress": {
+        "epoch": 81,
+        "step": 563,
+        "total_steps": 840,
+        "objective_loss": 0.05069120527809124
+      },
+      "tasks_by_worker": {
+        "pc2": 563,
+        "pc3": 563
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:01.25602282Z",
+          "accepted_tasks": 563,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:59.364467186Z",
+            "cpu_percent": 3.9676561264635697,
+            "rss_bytes": 64921600,
+            "heap_bytes": 28999824,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:01.226431418Z",
+          "accepted_tasks": 563,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:55.322680031Z",
+            "cpu_percent": 7.152598927110203,
+            "rss_bytes": 64196608,
+            "heap_bytes": 26836232,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:01.12189876Z",
+        "cpu_percent": 7.0862990716948335,
+        "rss_bytes": 70074368,
+        "heap_bytes": 50811504,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:02.2829679Z",
+      "status": "running",
+      "progress": {
+        "epoch": 84,
+        "step": 583,
+        "total_steps": 840,
+        "objective_loss": 0.05855398497047633
+      },
+      "tasks_by_worker": {
+        "pc2": 583,
+        "pc3": 583
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:02.244260279Z",
+          "accepted_tasks": 583,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:59.364467186Z",
+            "cpu_percent": 3.9676561264635697,
+            "rss_bytes": 64921600,
+            "heap_bytes": 28999824,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:02.24728689Z",
+          "accepted_tasks": 583,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:57.322700928Z",
+            "cpu_percent": 5.659497673946473,
+            "rss_bytes": 64196608,
+            "heap_bytes": 33009336,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:02.122514134Z",
+        "cpu_percent": 5.53449756482098,
+        "rss_bytes": 70074368,
+        "heap_bytes": 53515664,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:03.3008217Z",
+      "status": "running",
+      "progress": {
+        "epoch": 86,
+        "step": 602,
+        "total_steps": 840,
+        "objective_loss": 0.06155305421930402
+      },
+      "tasks_by_worker": {
+        "pc2": 602,
+        "pc3": 602
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:03.103176417Z",
+          "accepted_tasks": 602,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:01.363828743Z",
+            "cpu_percent": 5.355331928488954,
+            "rss_bytes": 64921600,
+            "heap_bytes": 36780600,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:03.268139301Z",
+          "accepted_tasks": 602,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:57.322700928Z",
+            "cpu_percent": 5.659497673946473,
+            "rss_bytes": 64196608,
+            "heap_bytes": 33009336,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:03.122282572Z",
+        "cpu_percent": 7.302502855278651,
+        "rss_bytes": 70078464,
+        "heap_bytes": 33332688,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:04.3281617Z",
+      "status": "running",
+      "progress": {
+        "epoch": 89,
+        "step": 621,
+        "total_steps": 840,
+        "objective_loss": 0.047104383844479465
+      },
+      "tasks_by_worker": {
+        "pc2": 621,
+        "pc3": 621
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:04.295174923Z",
+          "accepted_tasks": 621,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:01.363828743Z",
+            "cpu_percent": 5.355331928488954,
+            "rss_bytes": 64921600,
+            "heap_bytes": 36780600,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:04.292231914Z",
+          "accepted_tasks": 621,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:59.323098776Z",
+            "cpu_percent": 5.942295359067347,
+            "rss_bytes": 64196608,
+            "heap_bytes": 40899336,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:04.122802572Z",
+        "cpu_percent": 4.339307476626784,
+        "rss_bytes": 70078464,
+        "heap_bytes": 35623000,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:05.3513685Z",
+      "status": "running",
+      "progress": {
+        "epoch": 92,
+        "step": 638,
+        "total_steps": 840,
+        "objective_loss": 0.04721703634275225
+      },
+      "tasks_by_worker": {
+        "pc2": 638,
+        "pc3": 638
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:05.310715812Z",
+          "accepted_tasks": 638,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:03.364356822Z",
+            "cpu_percent": 4.282604933560864,
+            "rss_bytes": 64921600,
+            "heap_bytes": 43317544,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:05.328527854Z",
+          "accepted_tasks": 638,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:56:59.323098776Z",
+            "cpu_percent": 5.942295359067347,
+            "rss_bytes": 64196608,
+            "heap_bytes": 40899336,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:05.122258627Z",
+        "cpu_percent": 4.926387265288916,
+        "rss_bytes": 70078464,
+        "heap_bytes": 38182664,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:06.3778568Z",
+      "status": "running",
+      "progress": {
+        "epoch": 93,
+        "step": 651,
+        "total_steps": 840,
+        "objective_loss": 0.045042744219988454
+      },
+      "tasks_by_worker": {
+        "pc2": 651,
+        "pc3": 651
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:06.349850536Z",
+          "accepted_tasks": 651,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:03.364356822Z",
+            "cpu_percent": 4.282604933560864,
+            "rss_bytes": 64921600,
+            "heap_bytes": 43317544,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:06.349481544Z",
+          "accepted_tasks": 651,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:01.323303213Z",
+            "cpu_percent": 4.821201885089974,
+            "rss_bytes": 64196608,
+            "heap_bytes": 47177896,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:06.122402756Z",
+        "cpu_percent": 3.829307440344392,
+        "rss_bytes": 70078464,
+        "heap_bytes": 40029464,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:07.4113385Z",
+      "status": "running",
+      "progress": {
+        "epoch": 95,
+        "step": 662,
+        "total_steps": 840,
+        "objective_loss": 0.04491111705560006
+      },
+      "tasks_by_worker": {
+        "pc2": 662,
+        "pc3": 662
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:07.396818498Z",
+          "accepted_tasks": 663,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:05.364182596Z",
+            "cpu_percent": 3.423500311538552,
+            "rss_bytes": 64921600,
+            "heap_bytes": 49030264,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:07.398495501Z",
+          "accepted_tasks": 663,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:03.322396116Z",
+            "cpu_percent": 4.013896174756938,
+            "rss_bytes": 64196608,
+            "heap_bytes": 27396480,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:07.122716548Z",
+        "cpu_percent": 4.286296480950554,
+        "rss_bytes": 70078464,
+        "heap_bytes": 41869160,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:08.4331764Z",
+      "status": "running",
+      "progress": {
+        "epoch": 97,
+        "step": 676,
+        "total_steps": 840,
+        "objective_loss": 0.04688420368367689
+      },
+      "tasks_by_worker": {
+        "pc2": 676,
+        "pc3": 676
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:08.426436652Z",
+          "accepted_tasks": 677,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:05.364182596Z",
+            "cpu_percent": 3.423500311538552,
+            "rss_bytes": 64921600,
+            "heap_bytes": 49030264,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:08.427023764Z",
+          "accepted_tasks": 677,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:03.322396116Z",
+            "cpu_percent": 4.013896174756938,
+            "rss_bytes": 64196608,
+            "heap_bytes": 27396480,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:08.122376659Z",
+        "cpu_percent": 4.314894636585932,
+        "rss_bytes": 70078464,
+        "heap_bytes": 43706376,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:09.4493261Z",
+      "status": "running",
+      "progress": {
+        "epoch": 99,
+        "step": 687,
+        "total_steps": 840,
+        "objective_loss": 0.04971469033360741
+      },
+      "tasks_by_worker": {
+        "pc2": 687,
+        "pc3": 687
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:09.36651563Z",
+          "accepted_tasks": 687,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:07.363879208Z",
+            "cpu_percent": 3.017602510645287,
+            "rss_bytes": 62787584,
+            "heap_bytes": 29179864,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:09.361700919Z",
+          "accepted_tasks": 687,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:05.322637031Z",
+            "cpu_percent": 2.7920974563992256,
+            "rss_bytes": 64196608,
+            "heap_bytes": 31714800,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:09.12327595Z",
+        "cpu_percent": 4.920603257439431,
+        "rss_bytes": 70090752,
+        "heap_bytes": 45313528,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:10.4820704Z",
+      "status": "running",
+      "progress": {
+        "epoch": 100,
+        "step": 700,
+        "total_steps": 840,
+        "objective_loss": 0.04113774819950595
+      },
+      "tasks_by_worker": {
+        "pc2": 700,
+        "pc3": 700
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:10.443651552Z",
+          "accepted_tasks": 700,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:07.363879208Z",
+            "cpu_percent": 3.017602510645287,
+            "rss_bytes": 62787584,
+            "heap_bytes": 29179864,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:10.4394375Z",
+          "accepted_tasks": 700,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:05.322637031Z",
+            "cpu_percent": 2.7920974563992256,
+            "rss_bytes": 64196608,
+            "heap_bytes": 31714800,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:10.119255669Z",
+        "cpu_percent": 4.3822991191578495,
+        "rss_bytes": 70098944,
+        "heap_bytes": 47147928,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:11.5223332Z",
+      "status": "running",
+      "progress": {
+        "epoch": 102,
+        "step": 708,
+        "total_steps": 840,
+        "objective_loss": 0.055649052899885726
+      },
+      "tasks_by_worker": {
+        "pc2": 708,
+        "pc3": 708
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:11.481301862Z",
+          "accepted_tasks": 709,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:09.364219296Z",
+            "cpu_percent": 2.5571006904171654,
+            "rss_bytes": 62791680,
+            "heap_bytes": 33472984,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:11.39076433Z",
+          "accepted_tasks": 708,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:07.323206174Z",
+            "cpu_percent": 2.7275013664781786,
+            "rss_bytes": 64196608,
+            "heap_bytes": 36071648,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:11.119392748Z",
+        "cpu_percent": 3.343803350490987,
+        "rss_bytes": 70111232,
+        "heap_bytes": 48618760,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:12.5487495Z",
+      "status": "running",
+      "progress": {
+        "epoch": 104,
+        "step": 724,
+        "total_steps": 840,
+        "objective_loss": 0.056394111504856716
+      },
+      "tasks_by_worker": {
+        "pc2": 724,
+        "pc3": 724
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:12.502313494Z",
+          "accepted_tasks": 724,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:11.364162719Z",
+            "cpu_percent": 3.3622978783900788,
+            "rss_bytes": 62791680,
+            "heap_bytes": 38029432,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:12.415896555Z",
+          "accepted_tasks": 724,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:07.323206174Z",
+            "cpu_percent": 2.7275013664781786,
+            "rss_bytes": 64196608,
+            "heap_bytes": 36071648,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:12.119148729Z",
+        "cpu_percent": 3.695000299295028,
+        "rss_bytes": 70115328,
+        "heap_bytes": 50158536,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:13.5636953Z",
+      "status": "running",
+      "progress": {
+        "epoch": 105,
+        "step": 731,
+        "total_steps": 840,
+        "objective_loss": 0.05755345291570413
+      },
+      "tasks_by_worker": {
+        "pc2": 731,
+        "pc3": 731
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:13.430506413Z",
+          "accepted_tasks": 731,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:11.364162719Z",
+            "cpu_percent": 3.3622978783900788,
+            "rss_bytes": 62791680,
+            "heap_bytes": 38029432,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:13.366099783Z",
+          "accepted_tasks": 731,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:09.322349447Z",
+            "cpu_percent": 3.214798161135436,
+            "rss_bytes": 64196608,
+            "heap_bytes": 40320576,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:13.118879349Z",
+        "cpu_percent": 3.6058023113192514,
+        "rss_bytes": 70139904,
+        "heap_bytes": 51999752,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:14.5823257Z",
+      "status": "running",
+      "progress": {
+        "epoch": 106,
+        "step": 741,
+        "total_steps": 840,
+        "objective_loss": 0.04975916721523209
+      },
+      "tasks_by_worker": {
+        "pc2": 741,
+        "pc3": 741
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:14.474016792Z",
+          "accepted_tasks": 741,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:11.364162719Z",
+            "cpu_percent": 3.3622978783900788,
+            "rss_bytes": 62791680,
+            "heap_bytes": 38029432,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:14.473833842Z",
+          "accepted_tasks": 741,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:09.322349447Z",
+            "cpu_percent": 3.214798161135436,
+            "rss_bytes": 64196608,
+            "heap_bytes": 40320576,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:14.118603457Z",
+        "cpu_percent": 2.9508992917841703,
+        "rss_bytes": 70139904,
+        "heap_bytes": 53258616,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:15.5974165Z",
+      "status": "running",
+      "progress": {
+        "epoch": 108,
+        "step": 753,
+        "total_steps": 840,
+        "objective_loss": 0.05216647906296601
+      },
+      "tasks_by_worker": {
+        "pc2": 753,
+        "pc3": 753
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:15.59172684Z",
+          "accepted_tasks": 754,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:13.364126154Z",
+            "cpu_percent": 1.8080017031375473,
+            "rss_bytes": 62791680,
+            "heap_bytes": 41031016,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:15.552716226Z",
+          "accepted_tasks": 753,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:11.322420975Z",
+            "cpu_percent": 2.164996572810442,
+            "rss_bytes": 64196608,
+            "heap_bytes": 43565696,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:15.119964353Z",
+        "cpu_percent": 2.7660991397431833,
+        "rss_bytes": 70144000,
+        "heap_bytes": 54711296,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:16.6227930Z",
+      "status": "running",
+      "progress": {
+        "epoch": 110,
+        "step": 769,
+        "total_steps": 840,
+        "objective_loss": 0.05332324356823785
+      },
+      "tasks_by_worker": {
+        "pc2": 769,
+        "pc3": 769
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:16.503685369Z",
+          "accepted_tasks": 769,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:15.364725589Z",
+            "cpu_percent": 3.348199966518024,
+            "rss_bytes": 62791680,
+            "heap_bytes": 46092360,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:16.499075113Z",
+          "accepted_tasks": 769,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:11.322420975Z",
+            "cpu_percent": 2.164996572810442,
+            "rss_bytes": 64196608,
+            "heap_bytes": 43565696,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:16.119493513Z",
+        "cpu_percent": 5.536392010986326,
+        "rss_bytes": 70152192,
+        "heap_bytes": 33859104,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:17.6520083Z",
+      "status": "running",
+      "progress": {
+        "epoch": 113,
+        "step": 787,
+        "total_steps": 840,
+        "objective_loss": 0.05246966820041368
+      },
+      "tasks_by_worker": {
+        "pc2": 787,
+        "pc3": 787
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:17.532353138Z",
+          "accepted_tasks": 787,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:15.364725589Z",
+            "cpu_percent": 3.348199966518024,
+            "rss_bytes": 62791680,
+            "heap_bytes": 46092360,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:17.537447963Z",
+          "accepted_tasks": 787,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:13.322801044Z",
+            "cpu_percent": 5.342105245947323,
+            "rss_bytes": 64196608,
+            "heap_bytes": 25711320,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:17.118922613Z",
+        "cpu_percent": 6.9785078996708965,
+        "rss_bytes": 70156288,
+        "heap_bytes": 36265632,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:18.6783354Z",
+      "status": "running",
+      "progress": {
+        "epoch": 115,
+        "step": 801,
+        "total_steps": 840,
+        "objective_loss": 0.04919221875915039
+      },
+      "tasks_by_worker": {
+        "pc2": 801,
+        "pc3": 801
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:18.651549107Z",
+          "accepted_tasks": 801,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:17.364312837Z",
+            "cpu_percent": 2.2794995418205377,
+            "rss_bytes": 62795776,
+            "heap_bytes": 27808184,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:18.651925167Z",
+          "accepted_tasks": 801,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:13.322801044Z",
+            "cpu_percent": 5.342105245947323,
+            "rss_bytes": 64196608,
+            "heap_bytes": 25711320,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:18.119142794Z",
+        "cpu_percent": 4.0927061963572635,
+        "rss_bytes": 70156288,
+        "heap_bytes": 38236064,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:19.6999243Z",
+      "status": "running",
+      "progress": {
+        "epoch": 118,
+        "step": 822,
+        "total_steps": 840,
+        "objective_loss": 0.049001001162630134
+      },
+      "tasks_by_worker": {
+        "pc2": 822,
+        "pc3": 822
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:19.674424483Z",
+          "accepted_tasks": 822,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:17.364312837Z",
+            "cpu_percent": 2.2794995418205377,
+            "rss_bytes": 62795776,
+            "heap_bytes": 27808184,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:19.686104658Z",
+          "accepted_tasks": 822,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:15.322296152Z",
+            "cpu_percent": 4.10857953927389,
+            "rss_bytes": 64196608,
+            "heap_bytes": 31174648,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:19.119052335Z",
+        "cpu_percent": 4.109291884148534,
+        "rss_bytes": 70156288,
+        "heap_bytes": 40357232,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:20.7132440Z",
+      "status": "running",
+      "progress": {
+        "epoch": 120,
+        "step": 836,
+        "total_steps": 840,
+        "objective_loss": 0.05680673123997883
+      },
+      "tasks_by_worker": {
+        "pc2": 836,
+        "pc3": 836
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:20.567772065Z",
+          "accepted_tasks": 836,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:19.364192249Z",
+            "cpu_percent": 3.950999407350127,
+            "rss_bytes": 62795776,
+            "heap_bytes": 34672504,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:20.582461867Z",
+          "accepted_tasks": 836,
+          "busy": true,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:15.322296152Z",
+            "cpu_percent": 4.10857953927389,
+            "rss_bytes": 64196608,
+            "heap_bytes": 31174648,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:20.118436404Z",
+        "cpu_percent": 7.257606691513345,
+        "rss_bytes": 70160384,
+        "heap_bytes": 43317248,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    },
+    {
+      "captured_at": "2026-12-03T03:57:21.7273244Z",
+      "status": "completed",
+      "progress": {
+        "epoch": 120,
+        "step": 840,
+        "total_steps": 840,
+        "objective_loss": 0.049658343911304734
+      },
+      "tasks_by_worker": {
+        "pc2": 840,
+        "pc3": 840
+      },
+      "workers": [
+        {
+          "worker_id": "pc2",
+          "last_seen": "2026-12-03T03:57:20.873426622Z",
+          "accepted_tasks": 840,
+          "busy": false,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:19.364192249Z",
+            "cpu_percent": 3.950999407350127,
+            "rss_bytes": 62795776,
+            "heap_bytes": 34672504,
+            "available": true
+          }
+        },
+        {
+          "worker_id": "pc3",
+          "last_seen": "2026-12-03T03:57:21.349905905Z",
+          "accepted_tasks": 840,
+          "busy": false,
+          "telemetry": {
+            "sampled_at": "2026-12-03T03:57:17.322798551Z",
+            "cpu_percent": 2.9064828197800643,
+            "rss_bytes": 64196608,
+            "heap_bytes": 37182184,
+            "available": true
+          }
+        }
+      ],
+      "master": {
+        "sampled_at": "2026-12-03T03:57:21.118973508Z",
+        "cpu_percent": 6.421703281490307,
+        "rss_bytes": 70172672,
+        "heap_bytes": 44980888,
+        "available": true
+      },
+      "measurement_scope": "Go process; CPU 100 percent = one CPU core; RAM = resident set"
+    }
+  ],
+  "run": {
+    "run_id": "run-0001fb2f4bc142c66e8ca822",
+    "mode": "distributed",
+    "status": "completed",
+    "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+    "config": {
+      "epochs": 120,
+      "batch_size": 8192,
+      "learning_rate": 0.2,
+      "l2": 1E-05,
+      "seed": 42,
+      "workers": 2,
+      "task_timeout_seconds": 10
+    },
+    "progress": {
+      "epoch": 120,
+      "step": 840,
+      "total_steps": 840,
+      "objective_loss": 0.049658343911304734
+    },
+    "started_at": "2026-12-03T03:56:23.233824077Z",
+    "completed_at": "2026-12-03T03:57:20.976082427Z",
+    "preparation_seconds": 6.021877844,
+    "training_seconds": 51.642248193,
+    "evaluation_seconds": 0.023573309,
+    "publication_seconds": 0.061683635,
+    "total_seconds": 57.749448131,
+    "workers": [
+      "pc2",
+      "pc3"
+    ],
+    "tasks_by_worker": {
+      "pc2": 840,
+      "pc3": 840
+    },
+    "artifact_version": "run-0001fb2f4bc142c66e8ca822"
+  },
+  "model": {
+    "created_at": "2026-12-03T03:57:20.914Z",
+    "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+    "evaluation": {
+      "test": {
+        "model": {
+          "examples": 11572,
+          "mae": 1.229381659271517,
+          "rmse": 3.6236246105705496,
+          "log_loss": 0.05319025937927643,
+          "objective_loss": 0.07054756298318637
+        },
+        "persistence_baseline": {
+          "examples": 11572,
+          "mae": 1.238420324922226,
+          "rmse": 3.6951893690128434,
+          "log_loss": 0.055311945213342636,
+          "objective_loss": 0.07335323462505383
+        }
+      },
+      "train": {
+        "model": {
+          "examples": 52600,
+          "mae": 1.0466878700255189,
+          "rmse": 3.137352327163318,
+          "log_loss": 0.06567045859990384,
+          "objective_loss": 0.05287955609163363
+        },
+        "persistence_baseline": {
+          "examples": 52600,
+          "mae": 1.0187072243346007,
+          "rmse": 3.196635588779627,
+          "log_loss": 0.0680115179761145,
+          "objective_loss": 0.05489491669917507
+        }
+      },
+      "validation": {
+        "model": {
+          "examples": 11309,
+          "mae": 0.8205773289048403,
+          "rmse": 2.472267971414713,
+          "log_loss": 0.06549649020343301,
+          "objective_loss": 0.03285804433131133
+        },
+        "persistence_baseline": {
+          "examples": 11309,
+          "mae": 0.821823326554072,
+          "rmse": 2.495340072967908,
+          "log_loss": 0.06887487689532641,
+          "objective_loss": 0.03345071090834041
+        }
+      }
+    },
+    "first_origin": "2024-01-01T05:15:00Z",
+    "horizon_minutes": 15,
+    "last_origin": "2024-01-04T04:45:00Z",
+    "method": "validated_sgd",
+    "ready": true,
+    "refresh_degraded": false,
+    "selection": {
+      "method": "validated_sgd",
+      "candidate_blend": 0.5,
+      "candidate_validation": {
+        "examples": 11309,
+        "mae": 0.8239905834841139,
+        "rmse": 2.473959480287925,
+        "log_loss": 0.06351668142888237,
+        "objective_loss": 0.032942998121856505
+      },
+      "selected_validation": {
+        "examples": 11309,
+        "mae": 0.8205773289048403,
+        "rmse": 2.472267971414713,
+        "log_loss": 0.06549649020343301,
+        "objective_loss": 0.03285804433131133
+      },
+      "baseline_validation": {
+        "examples": 11309,
+        "mae": 0.821823326554072,
+        "rmse": 2.495340072967908,
+        "log_loss": 0.06887487689532641,
+        "objective_loss": 0.03345071090834041
+      }
+    },
+    "timezone": "America/New_York",
+    "train_end": "2024-01-03T07:15:00Z",
+    "validation_end": "2024-01-03T18:00:00Z",
+    "version": "run-0001fb2f4bc142c66e8ca822"
+  }
+},"una_pc_secuencial":{
+  "artifact": {
+    "version": "run-bd8f0adae64ed5b471848431",
+    "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+    "snapshot_sha256": "00888161998451f355370bc688b380b216ce85f6869404066aab9576d672758c",
+    "encoder": {
+      "zones": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ],
+      "mean": [
+        0.011481251382280252,
+        0.03784861349314095,
+        2.9651140684410433
+      ],
+      "scale": [
+        0.6956845103425703,
+        0.7172577816885359,
+        9.667141815475985
+      ],
+      "version": "linear-count-v2",
+      "target_mean": 2.9490684410646444,
+      "target_scale": 9.647439576745256
+    },
+    "weights": [
+      -0.004496649167695894,
+      -0.00473763027208769,
+      -0.004708786124510889,
+      -0.0031188254050386684,
+      -0.004750546091671119,
+      -0.004725111201134128,
+      -0.003071883418814996,
+      -0.004739679777495645,
+      -0.004714152561411718,
+      -0.004235343486945556,
+      -0.00471356679807221,
+      -0.0038846195675009006,
+      0.001790915544310854,
+      -0.004514418966949671,
+      -0.004704419378334694,
+      -0.0046842973690983825,
+      -0.004222321218930549,
+      -0.004768119041452101,
+      -0.004661563507004589,
+      -0.0046893974615156665,
+      -0.0046633592955318635,
+      -0.004667510459192285,
+      -0.004712549771336656,
+      -0.0018563704584774704,
+      -0.004060025906411025,
+      -0.00465755996065839,
+      -0.004742196341899146,
+      -0.004533759267278123,
+      -0.004607100655305078,
+      -0.00473590783476591,
+      -0.0047396151105852675,
+      -0.004671919199845361,
+      -0.004143580476548605,
+      -0.004705044544584445,
+      -0.004488564249390574,
+      -0.004269182504756902,
+      -0.0040344331823729245,
+      -0.0046767415847560325,
+      -0.004488824192817254,
+      -0.004526651960181491,
+      -0.0012789095058299159,
+      -0.0027430537766864045,
+      0.016771727861772244,
+      -0.004739562298589404,
+      -0.0024266658558210873,
+      -0.004731922093208338,
+      -0.004651828151594114,
+      0.026486071341634065,
+      -0.004337334094396107,
+      0.00736705583130903,
+      -0.004583108702744709,
+      -0.0046090655780150706,
+      -0.004685077177265829,
+      -0.004753356879528358,
+      -0.00455283826615135,
+      -0.004575199763022227,
+      -0.004739020564387316,
+      -0.00473026397615747,
+      -0.004749844457363703,
+      -0.004693447358127953,
+      -0.004200484155060725,
+      -0.004589583881116025,
+      -0.004807517486320751,
+      -0.004676580480658796,
+      -0.003655786288100255,
+      -0.004140583180729985,
+      -0.004703920194169557,
+      0.033911875592974774,
+      -0.004549591006199029,
+      0.0028964011247709343,
+      -0.004582949010417386,
+      -0.004504745249510232,
+      -0.004702039345368299,
+      -0.001146183965950757,
+      0.0038984914879765316,
+      -0.004357559506375578,
+      -0.0046152352501782,
+      -0.004591505600752747,
+      0.010635967961723378,
+      -0.003675139561813559,
+      -0.004678586557104967,
+      -0.004343738226344336,
+      -0.004619621203904451,
+      -0.004742269260767089,
+      -0.004648344710548055,
+      -0.004650972826251845,
+      0.0017240183852289428,
+      -0.0006470310359166306,
+      -0.00438025283470147,
+      0.014953527311527498,
+      -0.004501468619969151,
+      -0.004596812058997627,
+      -0.004519167277447714,
+      -0.004645579013103861,
+      -0.004430739188812006,
+      -0.004711868626289994,
+      -0.004102763633455822,
+      -0.004685017871966271,
+      -0.004730787312186796,
+      0.020751918400392866,
+      -0.004705606124921369,
+      -0.00472461806985297,
+      -0.004730994101782462,
+      -0.004729096859344926,
+      -0.004733141837738504,
+      -0.004655222703387385,
+      0.017783124842303766,
+      -0.004698568000260041,
+      -0.00474238645237199,
+      -0.004738362398239414,
+      -0.004736585251981041,
+      -0.003881786543073479,
+      0.011951888639887137,
+      0.009193159934193288,
+      -0.004745764457708811,
+      -0.0031582326748054476,
+      -0.0046178248049069115,
+      -0.0047119973798746195,
+      -0.004561834408484377,
+      -0.004735987077884572,
+      -0.0046655402318160144,
+      -0.004702668124611658,
+      -0.004664032031586889,
+      -0.004676335873939631,
+      -0.0002058646439785814,
+      -0.004680768854553157,
+      -0.004419364871535583,
+      -0.0047111717732548795,
+      -0.004042417841860773,
+      -0.00416202592036012,
+      -0.004692550677374134,
+      0.057692060282979477,
+      -0.004669906837983667,
+      -0.0046003338076120994,
+      -0.004665631420398431,
+      -0.004739275129304473,
+      0.012968937437572312,
+      0.06269155069051593,
+      -0.004693676446944619,
+      0.016567555716983148,
+      0.021580891406092526,
+      0.049429869301968334,
+      0.009956228562740995,
+      0.00846690266728781,
+      -0.003183944190968608,
+      -0.004055296905367576,
+      -0.004692801842876715,
+      0.006527907450163352,
+      -0.004691054801233066,
+      -0.00470153792091525,
+      0.005911440497499629,
+      -0.0038773894711202923,
+      -0.004715479398102351,
+      -0.0046949739457163575,
+      -0.00461459935014691,
+      -0.00474056004826191,
+      -0.004483989803795405,
+      0.0022162607959029254,
+      -0.004591169682043978,
+      -0.004716907036327101,
+      0.02623358471348891,
+      0.04240793975267064,
+      0.027268466591022836,
+      0.028101460195992613,
+      -0.004615886598282369,
+      0.0002666130857635368,
+      -0.004553596588347027,
+      -0.00432543071106396,
+      -0.004516296200807583,
+      0.030289532954157965,
+      -0.004731260944141495,
+      -0.004741844806226355,
+      -0.004632070839647512,
+      -0.00470601670636339,
+      -0.004711837192589025,
+      -0.004743811210134726,
+      -0.004544278933134182,
+      -0.004655932829828074,
+      -0.0042461368894092045,
+      -0.004686376523918889,
+      -0.004247265467857241,
+      -0.004599198452991158,
+      -0.00472269262962267,
+      -0.004748974116936935,
+      -0.004714429644700053,
+      0.10306801685425845,
+      -0.0047347143416868855,
+      -0.004597980417392705,
+      -0.004512955987525844,
+      -0.0048247164210615465,
+      -0.004661184425547994,
+      -0.004711862587061521,
+      -0.003658371914885761,
+      -0.0047197673198572316,
+      -0.004643739741026004,
+      -0.004526730191879223,
+      -0.004411249427606308,
+      -0.004397797229277587,
+      -0.004746325446626108,
+      -0.0047299742456863286,
+      -0.004729436988493572,
+      -0.004630493219650311,
+      -0.0046679933758014,
+      -0.004724948400266021,
+      -0.00460249097575181,
+      -0.0047262371464218585,
+      -0.004686933362941977,
+      -0.004669149732423545,
+      -0.002687028541910581,
+      -0.00459799359285614,
+      0.005117153688026374,
+      -0.0046915216652459795,
+      -0.004598789590162182,
+      -0.004755473550899644,
+      -0.004394736443987949,
+      -0.004311003201712924,
+      -0.004525013449296533,
+      -0.004562373428151628,
+      -0.004530118250741504,
+      -0.004679893027376518,
+      -0.0047208458188479074,
+      -0.004637754627260915,
+      -0.00425418767811,
+      -0.0029868222183268398,
+      -0.004234912207683893,
+      -0.0033767333226514596,
+      -0.00469355039089715,
+      -0.004622976009167516,
+      0.0169998648550366,
+      0.03318118487408012,
+      0.01049134168799306,
+      -0.0016950490581367852,
+      0.01225097835167252,
+      0.01849332982028467,
+      -0.004572304460817301,
+      0.021127716843287153,
+      0.020791845708496716,
+      0.01981488495372327,
+      0.02532254208041494,
+      -0.004715776057679042,
+      -0.004658414786211457,
+      -0.004648932132501652,
+      -0.004118853057871764,
+      -0.0032646546903498585,
+      -0.0047410575909237395,
+      0.017700957851953594,
+      -0.004529378769077517,
+      -0.00461208684711055,
+      0.015478837417096387,
+      -0.004650892816008201,
+      -0.0047366832029807765,
+      -0.004705012309221779,
+      -0.004748121989033736,
+      -0.004667583268161671,
+      -0.0038066757402483845,
+      -0.0038212136931690542,
+      -0.004698168509181676,
+      -0.004572814034681783,
+      -0.004697090936835506,
+      -0.004081606031996608,
+      0.004136303559242542,
+      0.013896804221713018,
+      0.02153976815862736,
+      0,
+      0.0020329409411354795,
+      0.002153005868518602,
+      -0.006639985425646107,
+      0,
+      0,
+      0,
+      -0.002471740831224203,
+      -0.0041511949772300456,
+      0,
+      0.9629216073047269,
+      -0.0007945159235632027,
+      0.00046906094080974184,
+      0.001453130039775642,
+      0.00137124450823162,
+      -0.0024608295306094976,
+      0.0014570915910886645,
+      0.0013965233297728267,
+      -0.002497626534503935,
+      0.0014132251868666202,
+      0.0013754427690719927,
+      -0.0011971048937478215,
+      0.0013798788095191327,
+      -0.0015579353429792393,
+      -0.007920316688850527,
+      0.0008347887776069973,
+      0.001393972298363827,
+      0.0013314665201509912,
+      0.00012333575169510357,
+      0.0012546771811870654,
+      0.0011560447630509433,
+      0.0012945297250034943,
+      0.0011394654137731003,
+      0.0011492726208901687,
+      0.0014265959067305781,
+      -0.005379792429278495,
+      -0.0007025410255691602,
+      0.001212857487860559,
+      0.0014545305486430866,
+      0.0007530068630952723,
+      0.0011596360752574673,
+      0.0014526017323159683,
+      0.0014537388311500839,
+      0.001226154491564628,
+      -0.0009374232059407461,
+      0.0013267931012215799,
+      0.000572500497421973,
+      -0.00038644844759727116,
+      -0.0002535476846769602,
+      0.0012816907572123187,
+      0.0004204867652615387,
+      0.0008606379686416887,
+      -0.005498522793100457,
+      -0.004302662989092583,
+      -0.0027141217645225485,
+      0.0014537226326092013,
+      -0.003932760426472185,
+      0.001451379222230661,
+      0.001122783126565866,
+      0.009833869909269332,
+      0.0005578907710663232,
+      -0.008800530410799173,
+      0.0010941017700479858,
+      0.0007577066667372965,
+      0.0013337907415556084,
+      0.0014579537183624736,
+      0.0009332262715927005,
+      0.001022184162990245,
+      0.0014362769077748835,
+      0.001450870643139915,
+      0.0014568763852092492,
+      0.0013493570522405583,
+      -0.0006031954173495811,
+      0.0010499094138738674,
+      0.0010641672323305153,
+      0.001333740755129085,
+      -0.0013970478543083786,
+      -0.000275397899708672,
+      0.0012927960092506473,
+      -0.005160554965892955,
+      0.0007612554620200724,
+      -0.014128357659473127,
+      0.0009681539148841396,
+      0.000996469317957664,
+      0.0013575809980559245,
+      -0.008436142918315265,
+      -0.014055099584933561,
+      0.000057407462737850236,
+      0.0008756840927206432,
+      0.0009688174187744044,
+      0.02328088137687865,
+      -0.0011020626145003946,
+      0.0013198411266300797,
+      -0.00020157694067778092,
+      0.001167060010004577,
+      0.0014545529143811008,
+      0.0009445002770156003,
+      0.0011290723556006588,
+      -0.009236179055913818,
+      -0.008949374657898851,
+      0.00032649020036819954,
+      -0.00857698295959703,
+      0.0010131627558569113,
+      0.0011336562535148832,
+      0.0008600860632922183,
+      0.0012660241976833492,
+      0.0002799339008736059,
+      0.0014271782812020973,
+      -0.0010207577684411746,
+      0.0013195540461463655,
+      0.0014510311612178173,
+      -0.010175984645525655,
+      0.001393669423371829,
+      0.0013954242654099303,
+      0.0014510945879008046,
+      0.0014505126640653896,
+      0.001451753343324086,
+      0.0012974099513536864,
+      0.007625783181304639,
+      0.0013201785338364108,
+      0.0014545888594911479,
+      0.00145335459813982,
+      0.0014358455808613265,
+      0.00018401920016481224,
+      -0.00945875997688198,
+      -0.012189267578467467,
+      0.0014556249641990999,
+      -0.0025603098496196222,
+      0.001199522938829733,
+      0.0014287190060448506,
+      0.0010625493463521608,
+      0.0014343483274450787,
+      0.001183134645227222,
+      0.0013719615469840083,
+      0.0011208515191668054,
+      0.001185820434233746,
+      -0.006818080474137382,
+      0.0012236138526130686,
+      0.0006574048423017919,
+      0.0013897073017748334,
+      -0.0012096523417447754,
+      0.00015919778715408334,
+      0.001331204628458487,
+      0.01734808924190942,
+      0.001271290261369555,
+      0.0008156786128005235,
+      0.0012585329581257015,
+      0.001174821973431692,
+      -0.014459585619775275,
+      -0.013696877895115726,
+      0.0013248855196062424,
+      0.004187229612803442,
+      0.006243679257588438,
+      -0.024606249589376697,
+      -0.01271164526341696,
+      -0.011794653836410495,
+      -0.0035755357123284726,
+      -0.00042204161459625925,
+      0.0013495292749630152,
+      0.011376234358672245,
+      0.0012977757324676227,
+      0.0013680961233458464,
+      -0.010780280860559018,
+      -0.0007465256717927059,
+      0.001336996112209431,
+      0.0013648151195055902,
+      0.00112173005934175,
+      0.0014540286632485746,
+      0.0008442826681006472,
+      -0.010822245706459902,
+      0.0009669130870980089,
+      0.0013315099903747803,
+      0.020858543645165654,
+      -0.0049477866249145455,
+      0.0032343127253319386,
+      -0.0011879560817717601,
+      0.0011303163632692453,
+      -0.007564571716184755,
+      0.000911623458067522,
+      -0.00016784216815851727,
+      0.0010343827414086293,
+      0.002480954532876613,
+      0.0013295411909455197,
+      0.001454422725318587,
+      0.001075096642901045,
+      0.0012978417926571824,
+      0.0013886354534336678,
+      0.0014550258624199403,
+      0.000800742718404223,
+      0.0012743513923833604,
+      0.00005074428596948179,
+      0.0012700951416460015,
+      0.00027930706007067924,
+      0.0011628858567213247,
+      0.0013497233121122824,
+      0.0014566094336435226,
+      0.0013511430333737094,
+      -0.044959908112529506,
+      0.0014522356630902599,
+      0.000690570505739509,
+      0.0008546036235214264,
+      0.0014462951674155632,
+      0.001250706323075247,
+      0.0013544800192964435,
+      -0.0041352537405367285,
+      0.0013360254356052626,
+      0.0011072622384196466,
+      0.0009018606445605601,
+      0.0006363338952489351,
+      0.00061087318685068,
+      0.0014557970312032555,
+      0.0014139515714582226,
+      0.0013947046190797324,
+      0.0011211657125167196,
+      0.0013290766136848616,
+      0.0014492402451217132,
+      0.0008817559793505626,
+      0.0014135994059867093,
+      0.00122229121004245,
+      0.0012933248480280677,
+      -0.004234883288372369,
+      0.0010913346269330899,
+      -0.013682363505023387,
+      0.0012892250085712524,
+      0.0010068108514765157,
+      0.001439518985240693,
+      0.00003358412748098246,
+      -0.00043207635168379785,
+      0.000820592751731952,
+      0.0009886371429900685,
+      0.0007932284298441488,
+      0.0011930687272785965,
+      0.001447981897813693,
+      0.001161693772480256,
+      -0.00018275049934958837,
+      -0.002889433262241646,
+      0.00011357681791405204,
+      -0.0013718083799968838,
+      0.0012876162714069298,
+      0.00046795290129006395,
+      0.002146327989406752,
+      0.010091994422992105,
+      -0.0011424335197936842,
+      -0.004343770821195942,
+      -0.011454640055776904,
+      0.004168156657536046,
+      0.0008769482121708912,
+      0.02093315983421571,
+      0.02128940065273405,
+      -0.0026790295471806874,
+      0.006252376295449155,
+      0.0014258791830969247,
+      0.0010733960611375212,
+      0.0012485026001420791,
+      0.00014083630311351994,
+      -0.0015309442758129077,
+      0.001454181269962575,
+      -0.008365213947137186,
+      0.0009050719057001406,
+      0.0009293101505652605,
+      -0.0013410247492711426,
+      0.001099962582657435,
+      0.0014361035029862637,
+      0.00136966857715949,
+      0.0014389729843883683,
+      0.0012450723153908817,
+      -0.0013517590194184156,
+      -0.0013957147173168623,
+      0.0012889724105884127,
+      0.0009650150818654758,
+      0.0013627137644327521,
+      -0.00016012950689301897,
+      -0.013527744052217431,
+      -0.012438669388179826,
+      0.0014226002017568057
+    ],
+    "config": {
+      "epochs": 120,
+      "batch_size": 8192,
+      "learning_rate": 0.2,
+      "l2": 0.00001,
+      "seed": 42,
+      "workers": 1,
+      "task_timeout_seconds": 10
+    },
+    "window_minutes": 15,
+    "timezone": "America/New_York",
+    "train_end": "2024-01-03T07:15:00Z",
+    "validation_end": "2024-01-03T18:00:00Z",
+    "created_at": "2026-12-03T03:59:56.517578065Z",
+    "evaluation": {
+      "test": {
+        "model": {
+          "examples": 11572,
+          "mae": 1.229381659271517,
+          "rmse": 3.6236246105705496,
+          "log_loss": 0.05319025937927644,
+          "objective_loss": 0.07054756298318639
+        },
+        "persistence_baseline": {
+          "examples": 11572,
+          "mae": 1.238420324922226,
+          "rmse": 3.6951893690128434,
+          "log_loss": 0.055311945213342636,
+          "objective_loss": 0.07335323462505383
+        }
+      },
+      "train": {
+        "model": {
+          "examples": 52600,
+          "mae": 1.0466878700255182,
+          "rmse": 3.137352327163318,
+          "log_loss": 0.06567045859990388,
+          "objective_loss": 0.05287955609163364
+        },
+        "persistence_baseline": {
+          "examples": 52600,
+          "mae": 1.0187072243346007,
+          "rmse": 3.196635588779627,
+          "log_loss": 0.0680115179761145,
+          "objective_loss": 0.05489491669917507
+        }
+      },
+      "validation": {
+        "model": {
+          "examples": 11309,
+          "mae": 0.8205773289048399,
+          "rmse": 2.472267971414713,
+          "log_loss": 0.06549649020343302,
+          "objective_loss": 0.03285804433131133
+        },
+        "persistence_baseline": {
+          "examples": 11309,
+          "mae": 0.821823326554072,
+          "rmse": 2.495340072967908,
+          "log_loss": 0.06887487689532641,
+          "objective_loss": 0.03345071090834041
+        }
+      }
+    },
+    "loss_history": [
+      0.05399974885262158,
+      0.05334041857600947,
+      0.053172220849341666,
+      0.05309399523430663,
+      0.05305387619854342,
+      0.05304051808539106,
+      0.05299441855509451,
+      0.05297703788846475,
+      0.052933237949003786,
+      0.052908379582363496,
+      0.05288529918992824,
+      0.05288769450263221,
+      0.052856232224044945,
+      0.05284563770703536,
+      0.052824601847298,
+      0.05280990275252606,
+      0.05283043009910311,
+      0.052821828869720096,
+      0.052761659698229026,
+      0.052759164201329575,
+      0.05277358994789425,
+      0.05272751251159939,
+      0.05272716001772986,
+      0.05269478630879791,
+      0.052675052917660746,
+      0.05266824903152916,
+      0.05265520523231932,
+      0.05264286463527026,
+      0.052631278652905115,
+      0.052642838000697086,
+      0.052607150035141735,
+      0.05261445651207874,
+      0.05265202653422525,
+      0.052624338025932985,
+      0.05258704943159869,
+      0.05256213337105565,
+      0.052547268740747846,
+      0.052548471401439395,
+      0.052519468032471976,
+      0.05252667904861061,
+      0.05249995669669033,
+      0.052494728595001955,
+      0.052480873451734245,
+      0.05250307982412046,
+      0.052475255313397653,
+      0.05246260074091588,
+      0.052463884621677004,
+      0.05245405286503817,
+      0.052437300862973636,
+      0.05244510706791771,
+      0.052421064301455884,
+      0.05242094951757441,
+      0.05237747433775274,
+      0.052386313650788295,
+      0.0524098816112093,
+      0.052458079937524396,
+      0.0523567619376448,
+      0.052355829123867687,
+      0.052354381992469536,
+      0.052333524251278955,
+      0.05237212470116872,
+      0.05231974503015893,
+      0.05231812940454334,
+      0.05229277826097982,
+      0.05229074831644758,
+      0.052260565085148196,
+      0.052256178642888194,
+      0.05226743771321546,
+      0.052246459289942364,
+      0.05227532685886154,
+      0.052271291728605326,
+      0.05222457257984018,
+      0.05222892157338972,
+      0.052189963563585094,
+      0.05221376918448439,
+      0.05223262214298448,
+      0.05229722052893243,
+      0.05216202855731347,
+      0.052171506954670474,
+      0.05217135359841947,
+      0.052149442902615854,
+      0.052142783223144154,
+      0.05211124797681892,
+      0.0521561996695585,
+      0.0520878958485186,
+      0.05211321207784204,
+      0.05212802845649742,
+      0.052095521371501356,
+      0.05209530522246136,
+      0.05206519831858946,
+      0.052087488644891676,
+      0.0520481171690999,
+      0.05208225713016996,
+      0.052037093980356774,
+      0.05201900765420728,
+      0.05202907631230543,
+      0.0520199883872732,
+      0.05201731201781122,
+      0.052049320030642436,
+      0.05199505025541219,
+      0.05202296698917157,
+      0.05202007642644043,
+      0.05199890833835615,
+      0.0519971420782261,
+      0.05195135525673926,
+      0.05194724568524351,
+      0.05195467654391681,
+      0.051921776673503235,
+      0.05191789889648751,
+      0.0519170903802428,
+      0.0519206728175679,
+      0.05191212854095102,
+      0.05189227406555916,
+      0.05193429405999253,
+      0.051877070997131944,
+      0.05189863172877747,
+      0.05189453171515185,
+      0.051843649324130756,
+      0.051846661909611014,
+      0.051850038221114
+    ],
+    "selection": {
+      "method": "validated_sgd",
+      "candidate_blend": 0.5,
+      "candidate_validation": {
+        "examples": 11309,
+        "mae": 0.8239905834841141,
+        "rmse": 2.4739594802879252,
+        "log_loss": 0.06351668142888235,
+        "objective_loss": 0.032942998121856505
+      },
+      "selected_validation": {
+        "examples": 11309,
+        "mae": 0.8205773289048399,
+        "rmse": 2.472267971414713,
+        "log_loss": 0.06549649020343302,
+        "objective_loss": 0.03285804433131133
+      },
+      "baseline_validation": {
+        "examples": 11309,
+        "mae": 0.821823326554072,
+        "rmse": 2.495340072967908,
+        "log_loss": 0.06887487689532641,
+        "objective_loss": 0.03345071090834041
+      }
+    }
+  },
+  "run": {
+    "run_id": "run-bd8f0adae64ed5b471848431",
+    "mode": "sequential",
+    "status": "completed",
+    "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+    "config": {
+      "epochs": 120,
+      "batch_size": 8192,
+      "learning_rate": 0.2,
+      "l2": 0.00001,
+      "seed": 42,
+      "workers": 1,
+      "task_timeout_seconds": 10
+    },
+    "progress": {
+      "epoch": 120,
+      "step": 840,
+      "total_steps": 840,
+      "objective_loss": 0.049658343911304595
+    },
+    "started_at": "2026-12-03T03:59:50.663410261Z",
+    "completed_at": "2026-12-03T03:59:56.559691865Z",
+    "preparation_seconds": 3.884032821,
+    "training_seconds": 1.954092478,
+    "evaluation_seconds": 0.016036552,
+    "publication_seconds": 0.04210399,
+    "total_seconds": 5.896282706,
+    "workers": null,
+    "tasks_by_worker": {},
+    "artifact_version": "run-bd8f0adae64ed5b471848431"
+  }
+},"una_pc_dos_workers":{
+  "artifact": {
+    "version": "run-f7f2c2752c738a801297ce3e",
+    "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+    "snapshot_sha256": "00888161998451f355370bc688b380b216ce85f6869404066aab9576d672758c",
+    "encoder": {
+      "zones": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ],
+      "mean": [
+        0.011481251382280252,
+        0.03784861349314095,
+        2.9651140684410433
+      ],
+      "scale": [
+        0.6956845103425703,
+        0.7172577816885359,
+        9.667141815475985
+      ],
+      "version": "linear-count-v2",
+      "target_mean": 2.9490684410646444,
+      "target_scale": 9.647439576745256
+    },
+    "weights": [
+      -0.004496649167695895,
+      -0.00473763027208769,
+      -0.004708786124510889,
+      -0.003118825405038669,
+      -0.004750546091671122,
+      -0.0047251112011341264,
+      -0.0030718834188149962,
+      -0.004739679777495644,
+      -0.004714152561411716,
+      -0.004235343486945555,
+      -0.004713566798072206,
+      -0.003884619567500902,
+      0.0017909155443108522,
+      -0.004514418966949669,
+      -0.0047044193783346965,
+      -0.004684297369098382,
+      -0.0042223212189305475,
+      -0.004768119041452099,
+      -0.004661563507004588,
+      -0.0046893974615156665,
+      -0.004663359295531861,
+      -0.004667510459192285,
+      -0.004712549771336656,
+      -0.0018563704584774712,
+      -0.0040600259064110245,
+      -0.004657559960658388,
+      -0.004742196341899144,
+      -0.0045337592672781216,
+      -0.004607100655305077,
+      -0.004735907834765909,
+      -0.004739615110585268,
+      -0.004671919199845361,
+      -0.004143580476548603,
+      -0.004705044544584442,
+      -0.004488564249390573,
+      -0.004269182504756902,
+      -0.0040344331823729245,
+      -0.00467674158475603,
+      -0.004488824192817253,
+      -0.004526651960181492,
+      -0.001278909505829917,
+      -0.0027430537766864036,
+      0.01677172786177224,
+      -0.0047395622985894025,
+      -0.0024266658558210878,
+      -0.004731922093208336,
+      -0.004651828151594113,
+      0.026486071341634058,
+      -0.004337334094396106,
+      0.007367055831309026,
+      -0.00458310870274471,
+      -0.004609065578015069,
+      -0.004685077177265826,
+      -0.004753356879528358,
+      -0.00455283826615135,
+      -0.004575199763022226,
+      -0.004739020564387313,
+      -0.0047302639761574675,
+      -0.004749844457363703,
+      -0.004693447358127952,
+      -0.004200484155060726,
+      -0.004589583881116025,
+      -0.004807517486320752,
+      -0.004676580480658794,
+      -0.0036557862881002544,
+      -0.004140583180729985,
+      -0.004703920194169557,
+      0.03391187559297477,
+      -0.004549591006199026,
+      0.002896401124770934,
+      -0.004582949010417383,
+      -0.004504745249510231,
+      -0.004702039345368297,
+      -0.001146183965950757,
+      0.003898491487976529,
+      -0.0043575595063755765,
+      -0.004615235250178196,
+      -0.0045915056007527445,
+      0.010635967961723374,
+      -0.0036751395618135592,
+      -0.004678586557104969,
+      -0.004343738226344333,
+      -0.004619621203904449,
+      -0.004742269260767088,
+      -0.004648344710548055,
+      -0.004650972826251845,
+      0.0017240183852289426,
+      -0.0006470310359166304,
+      -0.004380252834701471,
+      0.014953527311527494,
+      -0.004501468619969151,
+      -0.004596812058997627,
+      -0.004519167277447713,
+      -0.00464557901310386,
+      -0.004430739188812005,
+      -0.004711868626289995,
+      -0.004102763633455822,
+      -0.004685017871966268,
+      -0.004730787312186793,
+      0.020751918400392873,
+      -0.004705606124921367,
+      -0.00472461806985297,
+      -0.004730994101782459,
+      -0.004729096859344926,
+      -0.0047331418377385024,
+      -0.0046552227033873845,
+      0.017783124842303755,
+      -0.004698568000260037,
+      -0.004742386452371988,
+      -0.004738362398239415,
+      -0.0047365852519810365,
+      -0.003881786543073477,
+      0.01195188863988713,
+      0.009193159934193286,
+      -0.0047457644577088105,
+      -0.0031582326748054463,
+      -0.004617824804906911,
+      -0.004711997379874618,
+      -0.00456183440848438,
+      -0.004735987077884571,
+      -0.004665540231816015,
+      -0.004702668124611659,
+      -0.004664032031586888,
+      -0.004676335873939632,
+      -0.00020586464397858166,
+      -0.004680768854553158,
+      -0.004419364871535583,
+      -0.004711171773254878,
+      -0.004042417841860772,
+      -0.0041620259203601195,
+      -0.004692550677374131,
+      0.057692060282979435,
+      -0.004669906837983665,
+      -0.004600333807612099,
+      -0.004665631420398431,
+      -0.004739275129304473,
+      0.012968937437572305,
+      0.06269155069051592,
+      -0.0046936764469446175,
+      0.016567555716983144,
+      0.02158089140609253,
+      0.04942986930196835,
+      0.009956228562740992,
+      0.008466902667287807,
+      -0.0031839441909686087,
+      -0.004055296905367575,
+      -0.0046928018428767145,
+      0.006527907450163356,
+      -0.004691054801233064,
+      -0.004701537920915251,
+      0.005911440497499627,
+      -0.003877389471120291,
+      -0.004715479398102351,
+      -0.004694973945716355,
+      -0.0046145993501469085,
+      -0.004740560048261906,
+      -0.0044839898037954025,
+      0.0022162607959029246,
+      -0.004591169682043977,
+      -0.0047169070363270995,
+      0.02623358471348891,
+      0.04240793975267065,
+      0.027268466591022843,
+      0.02810146019599262,
+      -0.0046158865982823686,
+      0.00026661308576353653,
+      -0.004553596588347026,
+      -0.004325430711063959,
+      -0.004516296200807581,
+      0.030289532954157972,
+      -0.004731260944141493,
+      -0.004741844806226353,
+      -0.0046320708396475115,
+      -0.004706016706363391,
+      -0.0047118371925890246,
+      -0.0047438112101347235,
+      -0.00454427893313418,
+      -0.004655932829828071,
+      -0.004246136889409204,
+      -0.004686376523918887,
+      -0.004247265467857241,
+      -0.004599198452991159,
+      -0.004722692629622669,
+      -0.004748974116936936,
+      -0.004714429644700052,
+      0.1030680168542585,
+      -0.00473471434168688,
+      -0.004597980417392704,
+      -0.004512955987525845,
+      -0.004824716421061546,
+      -0.004661184425547993,
+      -0.004711862587061523,
+      -0.0036583719148857597,
+      -0.004719767319857231,
+      -0.004643739741026003,
+      -0.004526730191879223,
+      -0.004411249427606307,
+      -0.004397797229277587,
+      -0.004746325446626105,
+      -0.004729974245686328,
+      -0.004729436988493573,
+      -0.004630493219650309,
+      -0.004667993375801398,
+      -0.00472494840026602,
+      -0.004602490975751809,
+      -0.004726237146421857,
+      -0.004686933362941975,
+      -0.004669149732423541,
+      -0.002687028541910581,
+      -0.004597993592856137,
+      0.005117153688026373,
+      -0.004691521665245982,
+      -0.004598789590162179,
+      -0.004755473550899648,
+      -0.004394736443987947,
+      -0.004311003201712924,
+      -0.004525013449296532,
+      -0.004562373428151625,
+      -0.0045301182507415045,
+      -0.004679893027376517,
+      -0.004720845818847904,
+      -0.004637754627260915,
+      -0.004254187678109997,
+      -0.0029868222183268393,
+      -0.004234912207683891,
+      -0.003376733322651458,
+      -0.004693550390897146,
+      -0.004622976009167516,
+      0.016999864855036594,
+      0.033181184874080116,
+      0.010491341687993061,
+      -0.0016950490581367837,
+      0.012250978351672515,
+      0.018493329820284666,
+      -0.0045723044608173,
+      0.021127716843287146,
+      0.02079184570849671,
+      0.01981488495372326,
+      0.025322542080414918,
+      -0.004715776057679038,
+      -0.004658414786211455,
+      -0.00464893213250165,
+      -0.004118853057871763,
+      -0.003264654690349857,
+      -0.00474105759092374,
+      0.01770095785195359,
+      -0.004529378769077514,
+      -0.004612086847110547,
+      0.015478837417096387,
+      -0.0046508928160082,
+      -0.004736683202980777,
+      -0.004705012309221777,
+      -0.004748121989033734,
+      -0.004667583268161671,
+      -0.003806675740248383,
+      -0.0038212136931690534,
+      -0.004698168509181673,
+      -0.004572814034681783,
+      -0.004697090936835504,
+      -0.004081606031996607,
+      0.004136303559242541,
+      0.013896804221713015,
+      0.02153976815862736,
+      0,
+      0.00203294094113547,
+      0.0021530058685185925,
+      -0.00663998542564611,
+      0,
+      0,
+      0,
+      -0.0024717408312242006,
+      -0.004151194977230044,
+      0,
+      0.9629216073047269,
+      -0.0007945159235631884,
+      0.0004690609408097411,
+      0.0014531300397756413,
+      0.0013712445082316195,
+      -0.002460829530609498,
+      0.0014570915910886645,
+      0.0013965233297728267,
+      -0.0024976265345039365,
+      0.0014132251868666196,
+      0.0013754427690719922,
+      -0.0011971048937478225,
+      0.0013798788095191331,
+      -0.0015579353429792393,
+      -0.007920316688850529,
+      0.0008347887776069971,
+      0.001393972298363827,
+      0.001331466520150992,
+      0.00012333575169510316,
+      0.0012546771811870658,
+      0.001156044763050943,
+      0.0012945297250034936,
+      0.0011394654137731,
+      0.0011492726208901687,
+      0.0014265959067305783,
+      -0.005379792429278496,
+      -0.0007025410255691601,
+      0.001212857487860559,
+      0.001454530548643086,
+      0.0007530068630952724,
+      0.0011596360752574668,
+      0.0014526017323159685,
+      0.0014537388311500839,
+      0.0012261544915646266,
+      -0.000937423205940746,
+      0.0013267931012215797,
+      0.0005725004974219725,
+      -0.0003864484475972715,
+      -0.0002535476846769607,
+      0.0012816907572123183,
+      0.0004204867652615388,
+      0.0008606379686416885,
+      -0.005498522793100458,
+      -0.004302662989092582,
+      -0.002714121764522564,
+      0.0014537226326092007,
+      -0.003932760426472185,
+      0.001451379222230661,
+      0.0011227831265658659,
+      0.009833869909269323,
+      0.0005578907710663229,
+      -0.008800530410799179,
+      0.0010941017700479858,
+      0.0007577066667372967,
+      0.0013337907415556078,
+      0.0014579537183624738,
+      0.0009332262715927006,
+      0.0010221841629902445,
+      0.001436276907774884,
+      0.0014508706431399143,
+      0.0014568763852092486,
+      0.0013493570522405576,
+      -0.0006031954173495812,
+      0.0010499094138738667,
+      0.0010641672323305155,
+      0.0013337407551290846,
+      -0.0013970478543083786,
+      -0.00027539789970867223,
+      0.0012927960092506473,
+      -0.00516055496589297,
+      0.0007612554620200722,
+      -0.01412835765947313,
+      0.0009681539148841395,
+      0.0009964693179576633,
+      0.0013575809980559237,
+      -0.008436142918315263,
+      -0.014055099584933563,
+      0.00005740746273785018,
+      0.0008756840927206431,
+      0.0009688174187744051,
+      0.023280881376878622,
+      -0.001102062614500395,
+      0.00131984112663008,
+      -0.00020157694067778105,
+      0.001167060010004577,
+      0.0014545529143811008,
+      0.0009445002770155995,
+      0.0011290723556006581,
+      -0.009236179055913816,
+      -0.008949374657898853,
+      0.00032649020036819954,
+      -0.008576982959597036,
+      0.0010131627558569109,
+      0.0011336562535148832,
+      0.0008600860632922184,
+      0.0012660241976833492,
+      0.0002799339008736058,
+      0.0014271782812020968,
+      -0.0010207577684411748,
+      0.0013195540461463664,
+      0.0014510311612178164,
+      -0.010175984645525658,
+      0.0013936694233718295,
+      0.0013954242654099299,
+      0.0014510945879008038,
+      0.0014505126640653899,
+      0.001451753343324087,
+      0.0012974099513536857,
+      0.007625783181304632,
+      0.0013201785338364104,
+      0.0014545888594911475,
+      0.0014533545981398198,
+      0.0014358455808613257,
+      0.00018401920016481214,
+      -0.009458759976881984,
+      -0.012189267578467475,
+      0.0014556249641990999,
+      -0.0025603098496196222,
+      0.001199522938829733,
+      0.0014287190060448495,
+      0.0010625493463521604,
+      0.0014343483274450782,
+      0.0011831346452272219,
+      0.0013719615469840079,
+      0.0011208515191668043,
+      0.001185820434233746,
+      -0.006818080474137383,
+      0.0012236138526130669,
+      0.0006574048423017922,
+      0.0013897073017748336,
+      -0.0012096523417447751,
+      0.00015919778715408307,
+      0.001331204628458486,
+      0.017348089241909385,
+      0.0012712902613695547,
+      0.0008156786128005233,
+      0.001258532958125702,
+      0.0011748219734316917,
+      -0.014459585619775277,
+      -0.013696877895115752,
+      0.0013248855196062415,
+      0.004187229612803434,
+      0.006243679257588427,
+      -0.02460624958937672,
+      -0.012711645263416962,
+      -0.011794653836410497,
+      -0.0035755357123284735,
+      -0.00042204161459625974,
+      0.0013495292749630134,
+      0.01137623435867224,
+      0.001297775732467623,
+      0.0013680961233458458,
+      -0.010780280860559016,
+      -0.0007465256717927058,
+      0.0013369961122094308,
+      0.0013648151195055904,
+      0.0011217300593417507,
+      0.0014540286632485743,
+      0.0008442826681006472,
+      -0.010822245706459904,
+      0.0009669130870980083,
+      0.0013315099903747816,
+      0.020858543645165626,
+      -0.004947786624914569,
+      0.0032343127253319183,
+      -0.0011879560817717758,
+      0.001130316363269245,
+      -0.007564571716184755,
+      0.0009116234580675208,
+      -0.00016784216815851738,
+      0.0010343827414086293,
+      0.002480954532876592,
+      0.0013295411909455192,
+      0.0014544227253185864,
+      0.0010750966429010455,
+      0.0012978417926571813,
+      0.0013886354534336674,
+      0.0014550258624199395,
+      0.0008007427184042233,
+      0.0012743513923833595,
+      0.000050744285969481663,
+      0.0012700951416460009,
+      0.00027930706007067924,
+      0.0011628858567213245,
+      0.0013497233121122832,
+      0.0014566094336435221,
+      0.0013511430333737094,
+      -0.044959908112529534,
+      0.00145223566309026,
+      0.0006905705057395089,
+      0.0008546036235214262,
+      0.0014462951674155628,
+      0.0012507063230752463,
+      0.0013544800192964433,
+      -0.004135253740536729,
+      0.0013360254356052628,
+      0.0011072622384196466,
+      0.0009018606445605599,
+      0.0006363338952489351,
+      0.0006108731868506796,
+      0.0014557970312032553,
+      0.0014139515714582229,
+      0.0013947046190797318,
+      0.001121165712516719,
+      0.0013290766136848625,
+      0.0014492402451217134,
+      0.0008817559793505627,
+      0.0014135994059867089,
+      0.0012222912100424495,
+      0.001293324848028068,
+      -0.004234883288372369,
+      0.0010913346269330897,
+      -0.013682363505023389,
+      0.0012892250085712507,
+      0.0010068108514765157,
+      0.0014395189852406919,
+      0.000033584127480982336,
+      -0.0004320763516837981,
+      0.0008205927517319517,
+      0.0009886371429900682,
+      0.0007932284298441485,
+      0.0011930687272785968,
+      0.0014479818978136933,
+      0.0011616937724802559,
+      -0.00018275049934958845,
+      -0.0028894332622416453,
+      0.0001135768179140518,
+      -0.0013718083799968835,
+      0.0012876162714069302,
+      0.00046795290129006433,
+      0.002146327989406747,
+      0.01009199442299209,
+      -0.0011424335197936892,
+      -0.004343770821195943,
+      -0.011454640055776908,
+      0.004168156657536029,
+      0.0008769482121708913,
+      0.020933159834215682,
+      0.021289400652734023,
+      -0.002679029547180692,
+      0.006252376295449142,
+      0.0014258791830969247,
+      0.0010733960611375218,
+      0.0012485026001420796,
+      0.00014083630311351972,
+      -0.0015309442758129081,
+      0.0014541812699625757,
+      -0.0083652139471372,
+      0.0009050719057001401,
+      0.0009293101505652605,
+      -0.0013410247492711524,
+      0.0010999625826574352,
+      0.0014361035029862635,
+      0.00136966857715949,
+      0.0014389729843883679,
+      0.0012450723153908812,
+      -0.0013517590194184156,
+      -0.0013957147173168632,
+      0.0012889724105884122,
+      0.0009650150818654757,
+      0.0013627137644327512,
+      -0.00016012950689301908,
+      -0.013527744052217435,
+      -0.012438669388179826,
+      0.0014226002017567916
+    ],
+    "config": {
+      "epochs": 120,
+      "batch_size": 8192,
+      "learning_rate": 0.2,
+      "l2": 0.00001,
+      "seed": 42,
+      "workers": 2,
+      "task_timeout_seconds": 10
+    },
+    "window_minutes": 15,
+    "timezone": "America/New_York",
+    "train_end": "2024-01-03T07:15:00Z",
+    "validation_end": "2024-01-03T18:00:00Z",
+    "created_at": "2026-12-03T04:00:23.818Z",
+    "evaluation": {
+      "test": {
+        "model": {
+          "examples": 11572,
+          "mae": 1.229381659271517,
+          "rmse": 3.6236246105705496,
+          "log_loss": 0.05319025937927643,
+          "objective_loss": 0.07054756298318637
+        },
+        "persistence_baseline": {
+          "examples": 11572,
+          "mae": 1.238420324922226,
+          "rmse": 3.6951893690128434,
+          "log_loss": 0.055311945213342636,
+          "objective_loss": 0.07335323462505383
+        }
+      },
+      "train": {
+        "model": {
+          "examples": 52600,
+          "mae": 1.0466878700255189,
+          "rmse": 3.137352327163318,
+          "log_loss": 0.06567045859990384,
+          "objective_loss": 0.05287955609163363
+        },
+        "persistence_baseline": {
+          "examples": 52600,
+          "mae": 1.0187072243346007,
+          "rmse": 3.196635588779627,
+          "log_loss": 0.0680115179761145,
+          "objective_loss": 0.05489491669917507
+        }
+      },
+      "validation": {
+        "model": {
+          "examples": 11309,
+          "mae": 0.8205773289048403,
+          "rmse": 2.472267971414713,
+          "log_loss": 0.06549649020343301,
+          "objective_loss": 0.03285804433131133
+        },
+        "persistence_baseline": {
+          "examples": 11309,
+          "mae": 0.821823326554072,
+          "rmse": 2.495340072967908,
+          "log_loss": 0.06887487689532641,
+          "objective_loss": 0.03345071090834041
+        }
+      }
+    },
+    "loss_history": [
+      0.053999748852621855,
+      0.05334041857600946,
+      0.05317222084934163,
+      0.05309399523430665,
+      0.05305387619854338,
+      0.053040518085390995,
+      0.05299441855509448,
+      0.0529770378884647,
+      0.05293323794900369,
+      0.05290837958236352,
+      0.052885299189928174,
+      0.05288769450263227,
+      0.052856232224044945,
+      0.05284563770703533,
+      0.052824601847297974,
+      0.052809902752526054,
+      0.05283043009910312,
+      0.052821828869720124,
+      0.052761659698229046,
+      0.05275916420132949,
+      0.05277358994789432,
+      0.05272751251159933,
+      0.05272716001772981,
+      0.05269478630879792,
+      0.05267505291766074,
+      0.05266824903152918,
+      0.052655205232319355,
+      0.052642864635270306,
+      0.05263127865290506,
+      0.05264283800069718,
+      0.05260715003514171,
+      0.052614456512078765,
+      0.052652026534225196,
+      0.05262433802593298,
+      0.052587049431598726,
+      0.05256213337105571,
+      0.052547268740747874,
+      0.05254847140143934,
+      0.052519468032472094,
+      0.05252667904861055,
+      0.05249995669669032,
+      0.052494728595001976,
+      0.052480873451734175,
+      0.05250307982412044,
+      0.05247525531339773,
+      0.05246260074091584,
+      0.052463884621677004,
+      0.05245405286503828,
+      0.052437300862973726,
+      0.052445107067917704,
+      0.05242106430145588,
+      0.052420949517574485,
+      0.05237747433775277,
+      0.05238631365078833,
+      0.05240988161120936,
+      0.05245807993752439,
+      0.052356761937644804,
+      0.05235582912386774,
+      0.05235438199246949,
+      0.052333524251279046,
+      0.052372124701168754,
+      0.05231974503015893,
+      0.05231812940454338,
+      0.05229277826097977,
+      0.05229074831644751,
+      0.0522605650851482,
+      0.05225617864288823,
+      0.052267437713215514,
+      0.052246459289942364,
+      0.052275326858861486,
+      0.0522712917286054,
+      0.05222457257984022,
+      0.052228921573389736,
+      0.052189963563585066,
+      0.05221376918448425,
+      0.05223262214298452,
+      0.0522972205289324,
+      0.052162028557313535,
+      0.05217150695467051,
+      0.05217135359841946,
+      0.052149442902615806,
+      0.052142783223144196,
+      0.052111247976818986,
+      0.052156199669558374,
+      0.05208789584851861,
+      0.052113212077842065,
+      0.05212802845649744,
+      0.052095521371501356,
+      0.05209530522246137,
+      0.05206519831858941,
+      0.05208748864489184,
+      0.052048117169099746,
+      0.052082257130170034,
+      0.0520370939803568,
+      0.052019007654207305,
+      0.052029076312305515,
+      0.05201998838727328,
+      0.05201731201781124,
+      0.05204932003064246,
+      0.051995050255412234,
+      0.052022966989171554,
+      0.05202007642644042,
+      0.05199890833835614,
+      0.05199714207822608,
+      0.05195135525673924,
+      0.051947245685243455,
+      0.05195467654391681,
+      0.05192177667350325,
+      0.05191789889648753,
+      0.051917090380242864,
+      0.05192067281756784,
+      0.05191212854095107,
+      0.05189227406555916,
+      0.05193429405999245,
+      0.051877070997131944,
+      0.0518986317287774,
+      0.05189453171515189,
+      0.05184364932413084,
+      0.051846661909611035,
+      0.05185003822111406
+    ],
+    "selection": {
+      "method": "validated_sgd",
+      "candidate_blend": 0.5,
+      "candidate_validation": {
+        "examples": 11309,
+        "mae": 0.8239905834841139,
+        "rmse": 2.473959480287925,
+        "log_loss": 0.06351668142888237,
+        "objective_loss": 0.032942998121856505
+      },
+      "selected_validation": {
+        "examples": 11309,
+        "mae": 0.8205773289048403,
+        "rmse": 2.472267971414713,
+        "log_loss": 0.06549649020343301,
+        "objective_loss": 0.03285804433131133
+      },
+      "baseline_validation": {
+        "examples": 11309,
+        "mae": 0.821823326554072,
+        "rmse": 2.495340072967908,
+        "log_loss": 0.06887487689532641,
+        "objective_loss": 0.03345071090834041
+      }
+    }
+  },
+  "run": {
+    "run_id": "run-f7f2c2752c738a801297ce3e",
+    "mode": "distributed",
+    "status": "completed",
+    "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+    "config": {
+      "epochs": 120,
+      "batch_size": 8192,
+      "learning_rate": 0.2,
+      "l2": 0.00001,
+      "seed": 42,
+      "workers": 2,
+      "task_timeout_seconds": 10
+    },
+    "progress": {
+      "epoch": 120,
+      "step": 840,
+      "total_steps": 840,
+      "objective_loss": 0.049658343911304734
+    },
+    "started_at": "2026-12-03T04:00:12.165769162Z",
+    "completed_at": "2026-12-03T04:00:23.84165162Z",
+    "preparation_seconds": 8.455193618,
+    "training_seconds": 3.18260405,
+    "evaluation_seconds": 0.015147851,
+    "publication_seconds": 0.022903431,
+    "total_seconds": 11.675884221,
+    "workers": [
+      "543fbe55b36b",
+      "c0a134579aae"
+    ],
+    "tasks_by_worker": {
+      "543fbe55b36b": 840,
+      "c0a134579aae": 840
+    },
+    "artifact_version": "run-f7f2c2752c738a801297ce3e"
+  }
+},"comparacion_en_vivo_lote_32768":{
+  "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+  "snapshot_sha256": "00888161998451f355370bc688b380b216ce85f6869404066aab9576d672758c",
+  "runs": {
+    "secuencial": {
+      "run_id": "run-a549a88e833a91fce1bceda7",
+      "mode": "sequential",
+      "topology": "sequential",
+      "status": "completed",
+      "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+      "config": {
+        "epochs": 120,
+        "batch_size": 32768,
+        "learning_rate": 0.2,
+        "l2": 1E-05,
+        "seed": 42,
+        "workers": 1,
+        "task_timeout_seconds": 10
+      },
+      "progress": {
+        "epoch": 120,
+        "step": 240,
+        "total_steps": 240,
+        "objective_loss": 0.04687136867435524
+      },
+      "started_at": "2026-12-03T04:11:57.581629042Z",
+      "completed_at": "2026-12-03T04:12:04.191833624Z",
+      "preparation_seconds": 4.259889725,
+      "training_seconds": 2.305568474,
+      "evaluation_seconds": 0.014910917,
+      "publication_seconds": 0.029792991,
+      "total_seconds": 6.610206396,
+      "workers": null,
+      "tasks_by_worker": {},
+      "test_metrics": {
+        "examples": 11572,
+        "mae": 1.238420324922226,
+        "rmse": 3.6951893690128434,
+        "log_loss": 0.055311945213342636,
+        "objective_loss": 0.0733532346250538
+      },
+      "artifact_version": "run-a549a88e833a91fce1bceda7"
+    },
+    "local": {
+      "run_id": "run-199ce79bbc913bf8364c6069",
+      "mode": "distributed",
+      "topology": "local",
+      "status": "completed",
+      "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+      "config": {
+        "epochs": 120,
+        "batch_size": 32768,
+        "learning_rate": 0.2,
+        "l2": 1E-05,
+        "seed": 42,
+        "workers": 3,
+        "task_timeout_seconds": 10
+      },
+      "progress": {
+        "epoch": 120,
+        "step": 240,
+        "total_steps": 240,
+        "objective_loss": 0.04687136867435544
+      },
+      "started_at": "2026-12-03T04:12:04.757945292Z",
+      "completed_at": "2026-12-03T04:12:10.698725626Z",
+      "preparation_seconds": 3.9938613739999997,
+      "training_seconds": 1.882595941,
+      "evaluation_seconds": 0.020727322,
+      "publication_seconds": 0.046916758,
+      "total_seconds": 5.9441494200000005,
+      "workers": [
+        "local-1",
+        "local-2",
+        "local-3"
+      ],
+      "tasks_by_worker": {
+        "local-1": 240,
+        "local-2": 240,
+        "local-3": 240
+      },
+      "test_metrics": {
+        "examples": 11572,
+        "mae": 1.238420324922226,
+        "rmse": 3.6951893690128434,
+        "log_loss": 0.055311945213342636,
+        "objective_loss": 0.0733532346250538
+      },
+      "artifact_version": "run-199ce79bbc913bf8364c6069"
+    },
+    "remoto_interrumpido": {
+      "run_id": "run-fabb5d6b99d80ed15da4f959",
+      "mode": "distributed",
+      "topology": "remote",
+      "status": "failed",
+      "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+      "config": {
+        "epochs": 120,
+        "batch_size": 32768,
+        "learning_rate": 0.2,
+        "l2": 1E-05,
+        "seed": 42,
+        "workers": 2,
+        "task_timeout_seconds": 10
+      },
+      "progress": {
+        "epoch": 0,
+        "step": 0,
+        "total_steps": 0,
+        "objective_loss": 0
+      },
+      "started_at": "2026-12-03T04:12:22.872706827Z",
+      "completed_at": "2026-12-03T04:12:30.522893923Z",
+      "preparation_seconds": 0,
+      "training_seconds": 0,
+      "evaluation_seconds": 0,
+      "publication_seconds": 0,
+      "total_seconds": 7.650189611,
+      "workers": null,
+      "tasks_by_worker": {
+        "pc2": 0,
+        "pc3": 0
+      },
+      "error": "worker pc3 disconnected"
+    },
+    "remoto": {
+      "run_id": "run-1bf08439d4bd2e9dd9d489e8",
+      "mode": "distributed",
+      "topology": "remote",
+      "status": "completed",
+      "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+      "config": {
+        "epochs": 120,
+        "batch_size": 32768,
+        "learning_rate": 0.2,
+        "l2": 1E-05,
+        "seed": 42,
+        "workers": 2,
+        "task_timeout_seconds": 10
+      },
+      "progress": {
+        "epoch": 120,
+        "step": 240,
+        "total_steps": 240,
+        "objective_loss": 0.046871368674355304
+      },
+      "started_at": "2026-12-03T04:14:31.704279047Z",
+      "completed_at": "2026-12-03T04:15:00.256670124Z",
+      "preparation_seconds": 1.27566271,
+      "training_seconds": 27.21069536,
+      "evaluation_seconds": 0.030045934,
+      "publication_seconds": 0.038725564,
+      "total_seconds": 28.555179208,
+      "workers": [
+        "pc2",
+        "pc3"
+      ],
+      "tasks_by_worker": {
+        "pc2": 240,
+        "pc3": 240
+      },
+      "test_metrics": {
+        "examples": 11572,
+        "mae": 1.238420324922226,
+        "rmse": 3.6951893690128434,
+        "log_loss": 0.055311945213342636,
+        "objective_loss": 0.0733532346250538
+      },
+      "artifact_version": "run-1bf08439d4bd2e9dd9d489e8"
+    }
+  },
+  "current_model": {
+    "created_at": "2026-12-03T04:15:00.217Z",
+    "dataset_id": "ds-c1eb3326f0344d814705ba2c39bd8d23",
+    "evaluation": {
+      "test": {
+        "model": {
+          "examples": 11572,
+          "mae": 1.238420324922226,
+          "rmse": 3.6951893690128434,
+          "log_loss": 0.055311945213342636,
+          "objective_loss": 0.0733532346250538
+        },
+        "persistence_baseline": {
+          "examples": 11572,
+          "mae": 1.238420324922226,
+          "rmse": 3.6951893690128434,
+          "log_loss": 0.055311945213342636,
+          "objective_loss": 0.07335323462505383
+        }
+      },
+      "train": {
+        "model": {
+          "examples": 52600,
+          "mae": 1.0187072243346007,
+          "rmse": 3.196635588779627,
+          "log_loss": 0.0680115179761145,
+          "objective_loss": 0.05489491669917513
+        },
+        "persistence_baseline": {
+          "examples": 52600,
+          "mae": 1.0187072243346007,
+          "rmse": 3.196635588779627,
+          "log_loss": 0.0680115179761145,
+          "objective_loss": 0.05489491669917507
+        }
+      },
+      "validation": {
+        "model": {
+          "examples": 11309,
+          "mae": 0.821823326554072,
+          "rmse": 2.495340072967908,
+          "log_loss": 0.06887487689532641,
+          "objective_loss": 0.03345071090834041
+        },
+        "persistence_baseline": {
+          "examples": 11309,
+          "mae": 0.821823326554072,
+          "rmse": 2.495340072967908,
+          "log_loss": 0.06887487689532641,
+          "objective_loss": 0.03345071090834041
+        }
+      }
+    },
+    "first_origin": "2024-01-01T05:15:00Z",
+    "horizon_minutes": 15,
+    "last_origin": "2024-01-04T04:45:00Z",
+    "method": "persistence",
+    "ready": true,
+    "refresh_degraded": false,
+    "selection": {
+      "method": "persistence",
+      "candidate_blend": 0,
+      "candidate_validation": {
+        "examples": 11309,
+        "mae": 0.8539184048323885,
+        "rmse": 2.4986960112752374,
+        "log_loss": 0.06569784292667537,
+        "objective_loss": 0.03355302245490011
+      },
+      "selected_validation": {
+        "examples": 11309,
+        "mae": 0.821823326554072,
+        "rmse": 2.495340072967908,
+        "log_loss": 0.06887487689532641,
+        "objective_loss": 0.03345071090834041
+      },
+      "baseline_validation": {
+        "examples": 11309,
+        "mae": 0.821823326554072,
+        "rmse": 2.495340072967908,
+        "log_loss": 0.06887487689532641,
+        "objective_loss": 0.03345071090834041
+      }
+    },
+    "timezone": "America/New_York",
+    "train_end": "2024-01-03T07:15:00Z",
+    "validation_end": "2024-01-03T18:00:00Z",
+    "version": "run-1bf08439d4bd2e9dd9d489e8"
+  },
+  "registered_workers": [
+    "local-1",
+    "local-2",
+    "local-3",
+    "pc2",
+    "pc3"
+  ]
+}}

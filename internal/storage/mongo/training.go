@@ -62,6 +62,10 @@ func (s *Store) TrainingRun(ctx context.Context, id string) (training.Run, error
 
 // This deployment has one master. Finalize its interrupted runs on restart.
 func (s *Store) RecoverInterrupted(ctx context.Context) error {
-	_, err := s.DB.Collection("training_runs").UpdateMany(ctx, bson.M{"mode": "distributed", "status": bson.M{"$in": bson.A{"queued", "preparing", "running"}}}, bson.M{"$set": bson.M{"status": "failed", "error": "El coordinador se reinició. El modelo anterior se conserva.", "completedat": time.Now().UTC()}})
+	filter := bson.M{
+		"$or":    bson.A{bson.M{"mode": "distributed"}, bson.M{"topology": training.SequentialTopology}},
+		"status": bson.M{"$in": bson.A{"queued", "preparing", "running"}},
+	}
+	_, err := s.DB.Collection("training_runs").UpdateMany(ctx, filter, bson.M{"$set": bson.M{"status": "failed", "error": "El coordinador se reinició. El modelo anterior se conserva.", "completedat": time.Now().UTC()}})
 	return err
 }

@@ -70,7 +70,7 @@ Fuente: [cronograma original en Excel](docs/Cronograma_Proyecto9_Go_BigData.xlsx
 - [ ] Incorporar el mapa de zonas solicitado por el contexto general, sin fila específica en el Excel.
 - [ ] Completar el informe final. Checkpoints y reasignación de tareas continúan como ampliaciones del [plan de desarrollo](docs/PLAN_DESARROLLO.md), sin semana propia en el Excel.
 
-**Límite del avance:** los componentes técnicos hasta semana 10 están verificados, pero la pregunta social mantiene una brecha. La validación seleccionó persistencia y todavía no se ha demostrado mejora predictiva ni aceleración. Por eso no se declara 100% del proyecto completo ni del contexto general.
+**Límite del avance hasta la semana 10:** los componentes técnicos están verificados y la pregunta social mantiene una brecha de validación. En esa etapa, el modelo seleccionado fue persistencia. Las mediciones posteriores con tres PCs se describen en la [sección de pruebas distribuidas](#pruebas-con-tres-pcs).
 
 Detalle de respaldo: [auditoría y brechas](docs/AUDITORIA_SEMANA_10.md), [matriz técnica de semanas 7–10](docs/SEMANA_7_10.md) y [evidencia local](docs/VERIFICACION_LOCAL_SEMANA_10.json). Al cerrar una actividad, actualizar su estado y enlazar su evidencia con fecha; no marcarla como terminada solo por tener código.
 
@@ -108,6 +108,10 @@ docker compose up -d --scale worker=2 --wait
 Puertos publicados: web 3000 y API 8080, solo en `127.0.0.1`. MongoDB, Redis, maestro HTTP/TCP y workers quedan dentro de la red de Compose. El control interno del maestro requiere un token separado. Configura `WEB_PORT` y `API_PORT` en `.env`; las comprobaciones resuelven los puertos de Compose.
 
 Hay siete contenedores persistentes: MongoDB, Redis, API, web, maestro y dos trabajadores. Loader y trainer son trabajos separados. Un reinicio de API invalida las sesiones y exige iniciar sesión nuevamente.
+
+## Pruebas con tres PCs
+
+La [guía de presentación](docs/GUIA_PRESENTACION_TRES_PCS.md) cubre la conexión por Tailscale, la preparación de los paquetes y los comandos desde un clon. Incluye la demo web de SGD en tres modalidades y el benchmark de 36 entrenamientos independientes. El benchmark observó un speedup de **2,57×** al pasar de una PC a tres, con el mismo dataset y las mismas métricas por configuración. [Informe de SGD en vivo](docs/PRUEBA_TRES_PCS.md) · [Informe del benchmark](docs/BENCHMARK_TRES_PCS.md)
 
 ## Datos y pregunta de impacto
 

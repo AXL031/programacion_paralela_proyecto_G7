@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/proyecto-g7/transporte/internal/ml"
+	"github.com/proyecto-g7/transporte/internal/training"
 	"io"
 	"net/http"
 	"regexp"
@@ -77,7 +78,7 @@ func attach(mux *http.ServeMux, o Options) {
 	}
 	mux.HandleFunc("GET /api/v1/cluster", func(w http.ResponseWriter, r *http.Request) { proxy(w, r, "GET", "/cluster", nil) })
 	mux.HandleFunc("POST /api/v1/training-runs", func(w http.ResponseWriter, r *http.Request) {
-		var c ml.Config
+		var c training.Request
 		if err := decode(w, r, &c); err != nil {
 			send(w, 400, map[string]string{"error": "Configuración de entrenamiento inválida."})
 			return

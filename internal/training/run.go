@@ -56,6 +56,7 @@ func (a Artifact) Validate() error {
 type Run struct {
 	ID                 string         `json:"run_id" bson:"_id"`
 	Mode               string         `json:"mode"`
+	Topology           string         `json:"topology,omitempty" bson:"topology,omitempty"`
 	Status             string         `json:"status"`
 	DatasetID          string         `json:"dataset_id"`
 	Config             ml.Config      `json:"config"`
@@ -69,6 +70,7 @@ type Run struct {
 	TotalSeconds       float64        `json:"total_seconds"`
 	Workers            []string       `json:"workers"`
 	Tasks              map[string]int `json:"tasks_by_worker"`
+	TestMetrics        *ml.Metrics    `json:"test_metrics,omitempty" bson:"testmetrics,omitempty"`
 	ArtifactVersion    string         `json:"artifact_version,omitempty"`
 	Error              string         `json:"error,omitempty"`
 }
@@ -77,6 +79,43 @@ type Repo interface {
 	Publish(context.Context, Artifact) error
 }
 type Factory func(context.Context, domain.Manifest, ml.Encoder, ml.Dataset) (ml.Computer, []string, error)
+
+const (
+	SequentialTopology = "sequential"
+	LocalTopology      = "local"
+	RemoteTopology     = "remote"
+)
+
+type Request struct {
+	ml.Config
+	Topology string `json:"topology,omitempty"`
+}
+
+func (r Request) Validate() error {
+	var workers int
+	switch r.Topology {
+	case "":
+		return r.Config.Validate()
+	case SequentialTopology:
+		workers = 1
+	case LocalTopology:
+		workers = 3
+	case RemoteTopology:
+		workers = 2
+	default:
+		return fmt.Errorf("unknown training topology")
+	}
+	if r.Workers != workers {
+		return fmt.Errorf("%s topology requires workers=%d", r.Topology, workers)
+	}
+	return r.Config.Validate()
+}
+
+func SequentialComputer(_ context.Context, _ domain.Manifest, _ ml.Encoder, d ml.Dataset) (ml.Computer, []string, error) {
+	return func(ctx context.Context, _ int, w []float64, indices []int) (ml.Gradient, error) {
+		return ml.Compute(ctx, d.Train, w, indices)
+	}, nil, nil
+}
 
 func NewID() string {
 	var b [12]byte
@@ -190,11 +229,7 @@ func SequentialWithDiagnostics(ctx context.Context, m domain.Manifest, c ml.Conf
 		return Artifact{}, Run{}, Candidate{}, err
 	}
 	execStarted := time.Now()
-	a, r, candidate, err := Execute(ctx, m, c, id, "sequential", func(_ context.Context, _ domain.Manifest, _ ml.Encoder, d ml.Dataset) (ml.Computer, []string, error) {
-		return func(ctx context.Context, _ int, w []float64, indices []int) (ml.Gradient, error) {
-			return ml.Compute(ctx, d.Train, w, indices)
-		}, nil, nil
-	}, nil)
+	a, r, candidate, err := Execute(ctx, m, c, id, "sequential", SequentialComputer, nil)
 	if candidate.RunID != "" {
 		candidate.Workers = append([]string{}, r.Workers...)
 		candidate.TasksByWorker = copyTrainingTasks(r.Tasks)

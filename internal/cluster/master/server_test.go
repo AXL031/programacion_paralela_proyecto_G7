@@ -133,25 +133,84 @@ func startServer(t *testing.T) (*Server, *fakeRepo, string, string, context.Cont
 func startWorkers(t *testing.T, ctx context.Context, address, root string, n int) {
 	t.Helper()
 	for i := 0; i < n; i++ {
-		child, stop := context.WithCancel(ctx)
-		c := &worker.Client{ID: fmt.Sprintf("worker-%d", i), Address: address, DataRoot: root}
-		done := make(chan struct{})
-		go func() { c.Run(child); close(done) }()
-		t.Cleanup(func() {
-			stop()
-			select {
-			case <-done:
-			case <-time.After(12 * time.Second):
-				t.Error("worker did not shut down")
-			}
-		})
+		startNamedWorker(t, ctx, address, root, fmt.Sprintf("worker-%d", i))
 	}
+}
+
+func startNamedWorker(t *testing.T, ctx context.Context, address, root, id string) {
+	t.Helper()
+	child, stop := context.WithCancel(ctx)
+	c := &worker.Client{ID: id, Address: address, DataRoot: root}
+	done := make(chan struct{})
+	go func() { c.Run(child); close(done) }()
+	t.Cleanup(func() {
+		stop()
+		select {
+		case <-done:
+		case <-time.After(12 * time.Second):
+			t.Error("worker did not shut down")
+		}
+	})
 }
 func awaitRun(t *testing.T, s *Server, id string) training.Run {
 	t.Helper()
 	var r training.Run
 	eventually(t, func() bool { r, _ = s.Run(id); return r.Status == "completed" || r.Status == "failed" })
 	return r
+}
+
+func TestComparisonSelectsExactTopology(t *testing.T) {
+	s, repo, address, root, ctx := startServer(t)
+	s.ComparisonEnabled = true
+	c := ml.Config{Epochs: 2, BatchSize: 256, LearningRate: 0.04, Seed: 42, Workers: 1, TaskTimeoutSeconds: 2}
+	start := func(topology string, workers int) training.Run {
+		t.Helper()
+		c.Workers = workers
+		queued, err := s.StartRequest(training.Request{Config: c, Topology: topology})
+		if err != nil {
+			t.Fatal(err)
+		}
+		result := awaitRun(t, s, queued.ID)
+		if result.Status != "completed" || result.Topology != topology || result.TestMetrics == nil {
+			t.Fatalf("unexpected result: %+v", result)
+		}
+		persisted, err := repo.TrainingRun(ctx, result.ID)
+		if err != nil || persisted.Topology != result.Topology {
+			t.Fatalf("topology not persisted: %+v, %v", persisted, err)
+		}
+		return result
+	}
+	sequential := start(training.SequentialTopology, 1)
+	if sequential.Mode != "sequential" || len(sequential.Tasks) != 0 {
+		t.Fatalf("unexpected sequential run: %+v", sequential)
+	}
+	for _, id := range []string{"local-1", "local-2", "local-3", "pc2"} {
+		startNamedWorker(t, ctx, address, root, id)
+	}
+	eventually(t, func() bool { return len(s.Workers()) == 4 })
+	if s.Topologies()[2].Available {
+		t.Fatal("remote topology should require pc3")
+	}
+	c.Workers = 2
+	if _, err := s.StartRequest(training.Request{Config: c, Topology: training.RemoteTopology}); err == nil {
+		t.Fatal("remote topology must not substitute a local worker")
+	}
+	startNamedWorker(t, ctx, address, root, "pc3")
+	eventually(t, func() bool { return s.Topologies()[2].Available })
+	for _, topology := range comparisonTopologies[1:] {
+		result := start(topology.ID, len(topology.WorkerIDs))
+		if result.Mode != "distributed" || len(result.Tasks) != len(topology.WorkerIDs) {
+			t.Fatalf("unexpected distributed run: %+v", result)
+		}
+		for _, id := range topology.WorkerIDs {
+			if result.Tasks[id] != result.Progress.TotalSteps {
+				t.Fatalf("%s received %d tasks for %s", id, result.Tasks[id], topology.ID)
+			}
+		}
+		if math.Abs(result.TestMetrics.MAE-sequential.TestMetrics.MAE) > 1e-10 {
+			t.Fatalf("evaluation changed with %s: %v", topology.ID, result.TestMetrics.MAE)
+		}
+	}
 }
 func TestTCPTrainingEquivalentOneTwoFourAndArtifact(t *testing.T) {
 	s, repo, address, root, ctx := startServer(t)

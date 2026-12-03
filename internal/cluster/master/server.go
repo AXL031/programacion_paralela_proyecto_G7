@@ -41,17 +41,31 @@ type WorkerInfo struct {
 	Busy      bool             `json:"busy"`
 	Telemetry telemetry.Sample `json:"telemetry"`
 }
+
+type TopologyInfo struct {
+	ID        string   `json:"id"`
+	WorkerIDs []string `json:"worker_ids"`
+	Available bool     `json:"available"`
+}
+
+var comparisonTopologies = []TopologyInfo{
+	{ID: training.SequentialTopology, WorkerIDs: []string{}},
+	{ID: training.LocalTopology, WorkerIDs: []string{"local-1", "local-2", "local-3"}},
+	{ID: training.RemoteTopology, WorkerIDs: []string{"pc2", "pc3"}},
+}
+
 type Server struct {
-	Repo       Repository
-	mu         sync.Mutex
-	peers      map[string]*Peer
-	runs       map[string]training.Run
-	candidates map[string]training.Candidate
-	active     string
-	ctx        context.Context
-	listener   net.Listener
-	Monitor    *telemetry.Monitor
-	Secret     string
+	Repo              Repository
+	mu                sync.Mutex
+	peers             map[string]*Peer
+	runs              map[string]training.Run
+	candidates        map[string]training.Candidate
+	active            string
+	ctx               context.Context
+	listener          net.Listener
+	Monitor           *telemetry.Monitor
+	Secret            string
+	ComparisonEnabled bool
 }
 
 func New(ctx context.Context, repo Repository) *Server {
@@ -172,7 +186,62 @@ func (s *Server) Candidate(id string) (training.Candidate, bool) {
 	return candidate, ok
 }
 func (s *Server) Start(c ml.Config) (training.Run, error) {
-	if err := c.Validate(); err != nil {
+	return s.StartRequest(training.Request{Config: c})
+}
+
+func (s *Server) Topologies() []TopologyInfo {
+	if !s.ComparisonEnabled {
+		return nil
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	topologies := append([]TopologyInfo(nil), comparisonTopologies...)
+	for i := range topologies {
+		topologies[i].Available = true
+		for _, id := range topologies[i].WorkerIDs {
+			if s.peers[id] == nil {
+				topologies[i].Available = false
+				break
+			}
+		}
+	}
+	return topologies
+}
+
+func (s *Server) peersFor(request training.Request) ([]*Peer, error) {
+	if request.Topology == "" {
+		if len(s.peers) < request.Workers {
+			return nil, fmt.Errorf("need %d connected workers", request.Workers)
+		}
+		peers := make([]*Peer, 0, len(s.peers))
+		for _, p := range s.peers {
+			peers = append(peers, p)
+		}
+		sort.Slice(peers, func(i, j int) bool { return peers[i].ID < peers[j].ID })
+		return peers[:request.Workers], nil
+	}
+	if !s.ComparisonEnabled {
+		return nil, fmt.Errorf("training topologies are unavailable in this deployment")
+	}
+	for _, topology := range comparisonTopologies {
+		if topology.ID != request.Topology {
+			continue
+		}
+		peers := make([]*Peer, 0, len(topology.WorkerIDs))
+		for _, id := range topology.WorkerIDs {
+			p := s.peers[id]
+			if p == nil {
+				return nil, fmt.Errorf("El worker %s debe estar conectado para este modo.", id)
+			}
+			peers = append(peers, p)
+		}
+		return peers, nil
+	}
+	return nil, fmt.Errorf("unknown training topology")
+}
+
+func (s *Server) StartRequest(request training.Request) (training.Run, error) {
+	if err := request.Validate(); err != nil {
 		return training.Run{}, err
 	}
 	s.mu.Lock()
@@ -180,18 +249,17 @@ func (s *Server) Start(c ml.Config) (training.Run, error) {
 		s.mu.Unlock()
 		return training.Run{}, fmt.Errorf("another training is active")
 	}
-	if len(s.peers) < c.Workers {
+	peers, err := s.peersFor(request)
+	if err != nil {
 		s.mu.Unlock()
-		return training.Run{}, fmt.Errorf("need %d connected workers", c.Workers)
+		return training.Run{}, err
 	}
-	peers := make([]*Peer, 0, len(s.peers))
-	for _, p := range s.peers {
-		peers = append(peers, p)
+	mode := "distributed"
+	if request.Topology == training.SequentialTopology {
+		mode = "sequential"
 	}
-	sort.Slice(peers, func(i, j int) bool { return peers[i].ID < peers[j].ID })
-	peers = peers[:c.Workers]
 	id := training.NewID()
-	r := training.Run{ID: id, Mode: "distributed", Status: "queued", Config: c, StartedAt: time.Now().UTC(), Tasks: map[string]int{}}
+	r := training.Run{ID: id, Mode: mode, Topology: request.Topology, Status: "queued", Config: request.Config, StartedAt: time.Now().UTC(), Tasks: map[string]int{}}
 	s.active = id
 	s.runs[id] = r
 	for _, p := range peers {
@@ -199,7 +267,7 @@ func (s *Server) Start(c ml.Config) (training.Run, error) {
 	}
 	s.mu.Unlock()
 	ctx, cancel := context.WithTimeout(s.ctx, 5*time.Second)
-	err := s.Repo.SaveRun(ctx, r)
+	err = s.Repo.SaveRun(ctx, r)
 	cancel()
 	if err != nil {
 		s.mu.Lock()
@@ -211,12 +279,13 @@ func (s *Server) Start(c ml.Config) (training.Run, error) {
 		s.mu.Unlock()
 		return r, err
 	}
-	go s.execute(c, id, peers)
+	go s.execute(r, peers)
 	return r, nil
 }
-func (s *Server) execute(c ml.Config, id string, peers []*Peer) {
+func (s *Server) execute(initial training.Run, peers []*Peer) {
 	ctx, cancel := context.WithTimeout(s.ctx, 20*time.Minute)
 	defer cancel()
+	c, id := initial.Config, initial.ID
 	var a training.Artifact
 	var r training.Run
 	var candidate training.Candidate
@@ -228,7 +297,7 @@ func (s *Server) execute(c ml.Config, id string, peers []*Peer) {
 	}
 	if err == nil {
 		execStarted = time.Now()
-		a, r, candidate, err = training.Execute(ctx, *m, c, id, "distributed", func(ctx context.Context, m domain.Manifest, e ml.Encoder, d ml.Dataset) (ml.Computer, []string, error) {
+		factory := func(ctx context.Context, m domain.Manifest, e ml.Encoder, d ml.Dataset) (ml.Computer, []string, error) {
 			ids := make([]string, len(peers))
 			for i, p := range peers {
 				ids[i] = p.ID
@@ -295,7 +364,12 @@ func (s *Server) execute(c ml.Config, id string, peers []*Peer) {
 				return total, nil
 			}
 			return compute, ids, nil
-		}, func(progress training.Run) {
+		}
+		if initial.Mode == "sequential" {
+			factory = training.SequentialComputer
+		}
+		a, r, candidate, err = training.Execute(ctx, *m, c, id, initial.Mode, factory, func(progress training.Run) {
+			progress.Topology = initial.Topology
 			progress.Tasks = copyTasks(tasks)
 			s.mu.Lock()
 			s.runs[id] = progress
@@ -311,8 +385,9 @@ func (s *Server) execute(c ml.Config, id string, peers []*Peer) {
 		}
 	}
 	if r.ID == "" {
-		r = training.Run{ID: id, Mode: "distributed", Config: c, StartedAt: time.Now().UTC()}
+		r = initial
 	}
+	r.Topology = initial.Topology
 	if err == nil {
 		publishStarted := time.Now()
 		err = s.Repo.Publish(ctx, a)
@@ -333,6 +408,9 @@ func (s *Server) execute(c ml.Config, id string, peers []*Peer) {
 			p.Stream.Conn.Close()
 		}
 	} else {
+		if test, ok := a.Evaluation["test"]; ok {
+			r.TestMetrics = &test.Model
+		}
 		for _, p := range peers {
 			s.send(p, protocol.Message{Type: "stop", RunID: id})
 		}

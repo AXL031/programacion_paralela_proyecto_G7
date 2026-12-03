@@ -5,3 +5,10 @@ input{width:100%;border:1px solid #dfe4db;padding:12px;background:#fbfcf9;border
 @media(max-width:800px){.topbar{flex-wrap:wrap;height:auto;min-height:86px;padding-top:15px;padding-bottom:15px;gap:20px}.topbar nav{order:3;flex-basis:100%;justify-content:space-between}.user-tools{gap:8px}.boroughs{grid-template-columns:1fr}.telemetry-table{min-width:540px}.login-panel{padding:28px}.login-panel h1{font-size:36px}}@media(max-width:580px){.heading{margin-bottom:28px}.telemetry-panel .chart-heading{display:block}.telemetry-panel .tag{display:inline-block;margin-top:12px}.loss-heading{font-size:11px}.borough>div:first-child{display:block}.borough strong{display:block;margin-top:5px}}
 
 .loss-axis{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--muted);margin-top:-7px;margin-bottom:15px}
+.training-controls-comparison{display:grid;grid-template-columns:minmax(165px,1.65fr) minmax(100px,1fr) auto;gap:12px;margin-top:20px;margin-bottom:12px}
+.training-controls-comparison button{min-width:0;white-space:nowrap}
+.training-plan{font-size:12px;color:var(--muted);margin:0 0 16px}
+.comparison-panel{margin-top:22px}
+.comparison-panel .muted{margin-bottom:10px}
+@media(max-width:1150px){.training-controls-comparison{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.training-controls-comparison button{grid-column:1/-1;justify-self:start}}
+@media(max-width:580px){.training-controls-comparison label{min-width:0}.training-controls-comparison button{justify-self:stretch}}
