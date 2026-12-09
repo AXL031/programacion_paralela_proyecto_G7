@@ -75,7 +75,7 @@ func run() error {
 	if len(os.Getenv("MASTER_API_TOKEN")) < 32 {
 		return fmt.Errorf("MASTER_API_TOKEN required")
 	}
-	server := &http.Server{Addr: env("HTTP_ADDR", ":8080"), Handler: api.New(data, func(ctx context.Context) error { return cache.Ping(ctx).Err() }, api.Options{Runtime: runtime, MasterURL: env("MASTER_HTTP", "http://master:8081"), MasterToken: os.Getenv("MASTER_API_TOKEN"), Auth: auth, Context: ctx, TrainingConfig: trainingConfig}), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 60 * time.Second}
+	server := &http.Server{Addr: env("HTTP_ADDR", ":8080"), Handler: api.New(data, func(ctx context.Context) error { return cache.Ping(ctx).Err() }, api.Options{Runtime: runtime, MasterURL: env("MASTER_HTTP", "http://master:8081"), BenchmarkURL: os.Getenv("BENCHMARK_HTTP"), MasterToken: os.Getenv("MASTER_API_TOKEN"), Auth: auth, Context: ctx, TrainingConfig: trainingConfig}), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 60 * time.Second}
 	go func() {
 		<-ctx.Done()
 		shutdown, done := context.WithTimeout(context.Background(), 5*time.Second)

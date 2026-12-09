@@ -1,0 +1,226 @@
+{
+  "dataset_id": "ds-f16643c248cc24d26b992f45598dd3e8",
+  "snapshot_sha256": "d968869fbb389169a9671661a2e77b42f793bc0b5d44573353ef754b124e1e7b",
+  "runs": [
+    {
+      "run_id": "run-a4bd9fa537f3050c2f08577a",
+      "mode": "sequential",
+      "topology": "sequential",
+      "status": "completed",
+      "dataset_id": "ds-f16643c248cc24d26b992f45598dd3e8",
+      "config": {
+        "epochs": 120,
+        "batch_size": 65536,
+        "learning_rate": 0.2,
+        "l2": 1E-05,
+        "seed": 42,
+        "workers": 1,
+        "task_timeout_seconds": 10
+      },
+      "progress": {
+        "epoch": 120,
+        "step": 600,
+        "total_steps": 600,
+        "objective_loss": 0.05070832133696504
+      },
+      "started_at": "2026-12-03T23:30:19.20176767Z",
+      "completed_at": "2026-12-03T23:30:39.159924119Z",
+      "preparation_seconds": 4.070973599,
+      "training_seconds": 15.761580947,
+      "evaluation_seconds": 0.088231298,
+      "publication_seconds": 0.037276505,
+      "total_seconds": 19.958157641,
+      "workers": null,
+      "tasks_by_worker": {},
+      "test_metrics": {
+        "examples": 56808,
+        "mae": 1.0863962822137727,
+        "rmse": 3.5532592526743607,
+        "log_loss": 0.05530054095981887,
+        "objective_loss": 0.050816456328064384
+      },
+      "artifact_version": "run-a4bd9fa537f3050c2f08577a"
+    },
+    {
+      "run_id": "run-9bad9f71c882e01961e35f71",
+      "mode": "distributed",
+      "topology": "local",
+      "status": "completed",
+      "dataset_id": "ds-f16643c248cc24d26b992f45598dd3e8",
+      "config": {
+        "epochs": 120,
+        "batch_size": 65536,
+        "learning_rate": 0.2,
+        "l2": 1E-05,
+        "seed": 42,
+        "workers": 3,
+        "task_timeout_seconds": 10
+      },
+      "progress": {
+        "epoch": 120,
+        "step": 600,
+        "total_steps": 600,
+        "objective_loss": 0.050708321336964936
+      },
+      "started_at": "2026-12-03T23:31:10.972435653Z",
+      "completed_at": "2026-12-03T23:31:27.300218903Z",
+      "preparation_seconds": 7.060095284,
+      "training_seconds": 9.15079304,
+      "evaluation_seconds": 0.082178812,
+      "publication_seconds": 0.034681484,
+      "total_seconds": 16.327784573,
+      "workers": [
+        "local-1",
+        "local-2",
+        "local-3"
+      ],
+      "tasks_by_worker": {
+        "local-1": 600,
+        "local-2": 600,
+        "local-3": 600
+      },
+      "test_metrics": {
+        "examples": 56808,
+        "mae": 1.0863962822137727,
+        "rmse": 3.5532592526743607,
+        "log_loss": 0.05530054095981887,
+        "objective_loss": 0.050816456328064384
+      },
+      "artifact_version": "run-9bad9f71c882e01961e35f71"
+    },
+    {
+      "run_id": "run-45d9ac1086f8af7e6ffb7714",
+      "mode": "distributed",
+      "topology": "remote",
+      "status": "completed",
+      "dataset_id": "ds-f16643c248cc24d26b992f45598dd3e8",
+      "config": {
+        "epochs": 120,
+        "batch_size": 65536,
+        "learning_rate": 0.2,
+        "l2": 1E-05,
+        "seed": 42,
+        "workers": 2,
+        "task_timeout_seconds": 10
+      },
+      "progress": {
+        "epoch": 120,
+        "step": 600,
+        "total_steps": 600,
+        "objective_loss": 0.05070832133696502
+      },
+      "started_at": "2026-12-03T23:31:34.325780197Z",
+      "completed_at": "2026-12-03T23:34:59.207116613Z",
+      "preparation_seconds": 13.992579888,
+      "training_seconds": 190.746685449,
+      "evaluation_seconds": 0.12643587,
+      "publication_seconds": 0.037694935,
+      "total_seconds": 204.903573489,
+      "workers": [
+        "pc2",
+        "pc3"
+      ],
+      "tasks_by_worker": {
+        "pc2": 600,
+        "pc3": 600
+      },
+      "test_metrics": {
+        "examples": 56808,
+        "mae": 1.0863962822137727,
+        "rmse": 3.5532592526743607,
+        "log_loss": 0.05530054095981887,
+        "objective_loss": 0.050816456328064384
+      },
+      "artifact_version": "run-45d9ac1086f8af7e6ffb7714"
+    }
+  ],
+  "models": [
+    {
+      "run_id": "run-45d9ac1086f8af7e6ffb7714",
+      "selection": {
+        "method": "persistence",
+        "blend": 0,
+        "candidatevalidation": {
+          "examples": 56808,
+          "mae": 1.2945566018413104,
+          "rmse": 3.667108167500984,
+          "logloss": 0.06721527914388976,
+          "objectiveloss": 0.05412562878028035
+        },
+        "selectedvalidation": {
+          "examples": 56808,
+          "mae": 1.1811716659625404,
+          "rmse": 3.733023819326224,
+          "logloss": 0.057768276885204,
+          "objectiveloss": 0.05608827806988563
+        },
+        "baselinevalidation": {
+          "examples": 56808,
+          "mae": 1.1811716659625404,
+          "rmse": 3.733023819326224,
+          "logloss": 0.057768276885204,
+          "objectiveloss": 0.05608827806988563
+        }
+      },
+      "same_published_weights": true
+    },
+    {
+      "run_id": "run-9bad9f71c882e01961e35f71",
+      "selection": {
+        "method": "persistence",
+        "blend": 0,
+        "candidatevalidation": {
+          "examples": 56808,
+          "mae": 1.2945566018413104,
+          "rmse": 3.667108167500984,
+          "logloss": 0.06721527914388976,
+          "objectiveloss": 0.05412562878028035
+        },
+        "selectedvalidation": {
+          "examples": 56808,
+          "mae": 1.1811716659625404,
+          "rmse": 3.733023819326224,
+          "logloss": 0.057768276885204,
+          "objectiveloss": 0.05608827806988563
+        },
+        "baselinevalidation": {
+          "examples": 56808,
+          "mae": 1.1811716659625404,
+          "rmse": 3.733023819326224,
+          "logloss": 0.057768276885204,
+          "objectiveloss": 0.05608827806988563
+        }
+      },
+      "same_published_weights": true
+    },
+    {
+      "run_id": "run-a4bd9fa537f3050c2f08577a",
+      "selection": {
+        "method": "persistence",
+        "blend": 0,
+        "candidatevalidation": {
+          "examples": 56808,
+          "mae": 1.2945566018413097,
+          "rmse": 3.667108167500984,
+          "logloss": 0.06721527914388965,
+          "objectiveloss": 0.05412562878028033
+        },
+        "selectedvalidation": {
+          "examples": 56808,
+          "mae": 1.1811716659625404,
+          "rmse": 3.733023819326224,
+          "logloss": 0.057768276885204,
+          "objectiveloss": 0.05608827806988563
+        },
+        "baselinevalidation": {
+          "examples": 56808,
+          "mae": 1.1811716659625404,
+          "rmse": 3.733023819326224,
+          "logloss": 0.057768276885204,
+          "objectiveloss": 0.05608827806988563
+        }
+      },
+      "same_published_weights": true
+    }
+  ]
+}

@@ -7,28 +7,51 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/proyecto-g7/transporte/internal/domain"
 )
 
+type InputFile struct {
+	Path       string `json:"path"`
+	SHA256File string `json:"sha256_file,omitempty"`
+}
+
 type Loader struct {
-	Name           string `json:"name"`
-	Source         string `json:"source"`
-	SourceURL      string `json:"source_url"`
-	Input          string `json:"input"`
-	Format         string `json:"format"`
-	SHA256File     string `json:"sha256_file"`
-	ZoneSHA256File string `json:"zone_sha256_file"`
-	ZoneCatalog    string `json:"zone_catalog"`
-	Timezone       string `json:"timezone"`
-	PeriodStart    string `json:"period_start"`
-	PeriodEnd      string `json:"period_end_exclusive"`
-	WindowMinutes  int    `json:"window_minutes"`
-	Workers        int    `json:"workers"`
-	BlockRows      int    `json:"block_rows"`
-	BatchRows      int    `json:"batch_rows"`
-	Storage        string `json:"storage"`
-	Output         string `json:"output"`
-	MongoURI       string `json:"mongo_uri"`
-	MongoDatabase  string `json:"mongo_database"`
+	Name           string      `json:"name"`
+	Source         string      `json:"source"`
+	SourceURL      string      `json:"source_url"`
+	Input          string      `json:"input"`
+	Inputs         []InputFile `json:"inputs,omitempty"`
+	Format         string      `json:"format"`
+	SHA256File     string      `json:"sha256_file"`
+	ZoneSHA256File string      `json:"zone_sha256_file"`
+	ZoneCatalog    string      `json:"zone_catalog"`
+	Timezone       string      `json:"timezone"`
+	PeriodStart    string      `json:"period_start"`
+	PeriodEnd      string      `json:"period_end_exclusive"`
+	WindowMinutes  int         `json:"window_minutes"`
+	MaxWindows     int         `json:"max_windows,omitempty"`
+	Workers        int         `json:"workers"`
+	BlockRows      int         `json:"block_rows"`
+	BatchRows      int         `json:"batch_rows"`
+	Storage        string      `json:"storage"`
+	Output         string      `json:"output"`
+	MongoURI       string      `json:"mongo_uri"`
+	MongoDatabase  string      `json:"mongo_database"`
+}
+
+func (c Loader) InputFiles() []InputFile {
+	if len(c.Inputs) > 0 {
+		return c.Inputs
+	}
+	return []InputFile{{Path: c.Input, SHA256File: c.SHA256File}}
+}
+
+func (c Loader) WindowLimit() int {
+	if c.MaxWindows == 0 {
+		return domain.DefaultSnapshotRows
+	}
+	return c.MaxWindows
 }
 
 func Read(path string) (Loader, error) {
@@ -72,8 +95,21 @@ func (c Loader) Period() (time.Time, time.Time, *time.Location, error) {
 }
 
 func (c Loader) Validate() error {
-	if c.Name == "" || c.Input == "" || c.Output == "" || c.ZoneCatalog == "" || c.Source == "" {
-		return fmt.Errorf("name, source, input, output and zone_catalog are required")
+	if c.Name == "" || c.Output == "" || c.ZoneCatalog == "" || c.Source == "" {
+		return fmt.Errorf("name, source, output and zone_catalog are required")
+	}
+	singleInput := c.Input != ""
+	inputList := len(c.Inputs) > 0
+	if singleInput == inputList || inputList && c.SHA256File != "" {
+		return fmt.Errorf("configure input with an optional sha256_file, or inputs with per-file checksums")
+	}
+	for i, input := range c.InputFiles() {
+		if strings.TrimSpace(input.Path) == "" {
+			return fmt.Errorf("input file %d requires a path", i+1)
+		}
+	}
+	if c.MaxWindows < 0 || c.MaxWindows > domain.MaxSnapshotRows {
+		return fmt.Errorf("max_windows must be between 1 and %d when set", domain.MaxSnapshotRows)
 	}
 	if c.Format != "csv" && c.Format != "parquet" {
 		return fmt.Errorf("format must be csv or parquet")

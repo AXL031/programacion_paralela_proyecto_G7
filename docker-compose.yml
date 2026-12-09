@@ -87,6 +87,7 @@ services:
       MONGO_DATABASE: ${MONGO_DATABASE:-transporte}
       GOMAXPROCS: '1'
       MASTER_API_TOKEN: ${MASTER_API_TOKEN:?Ejecuta scripts/init-env.ps1}
+      WORKER_PREPARE_TIMEOUT: ${WORKER_PREPARE_TIMEOUT:-30s}
     volumes:
       - ./data:/app/data
     depends_on:

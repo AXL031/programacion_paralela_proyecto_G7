@@ -45,7 +45,32 @@ services:
   api:
     ports: !reset []
     environment:
-      WEB_ORIGIN: http://127.0.0.1:3001
+      WEB_ORIGIN: http://127.0.0.1:${WEB_3PC_PORT:-3001}
+      BENCHMARK_HTTP: http://grid:9010
+  grid:
+    image: g7-benchmark-grid:local
+    build:
+      context: .
+      dockerfile: deploy/go.Dockerfile
+      args:
+        COMMAND: benchmark-grid
+    command:
+      - -mode
+      - web
+      - -manifest
+      - data/presentacion-3pc/grid-15d/manifest.json
+      - -token-file
+      - data/presentacion-3pc/grid-15d/benchmark.token
+      - -deadline
+      - 45m
+      - -out
+      - data/presentacion-3pc/resultados-web
+    environment:
+      MASTER_API_TOKEN: ${MASTER_API_TOKEN:?Ejecuta scripts/init-env.ps1}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "${MASTER_TAILSCALE_IP:?Define la IP Tailscale de la PC maestra}:9010:9010"
   web:
     ports: !override
-      - '127.0.0.1:3001:3000'
+      - '127.0.0.1:${WEB_3PC_PORT:-3001}:3000'

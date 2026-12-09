@@ -39,6 +39,8 @@ function Project({session,onLogout}){
  const [zone,setZone]=useState("161"),[origin,setOrigin]=useState(""),[workers,setWorkers]=useState(2),[prediction,setPrediction]=useState(null),[observations,setObservations]=useState([]),[losses,setLosses]=useState([]);
  const [topology,setTopology]=useState("sequential"),[batchSize,setBatchSize]=useState(null),[results,setResults]=useState(readResults);
  const [trainingError,setTrainingError]=useState("");
+ const [gridStatus,setGridStatus]=useState(null);
+ const gridBusy=gridStatus?.state==="running";
  const [error,setError]=useState(""),[predicting,setPredicting]=useState(false),[starting,setStarting]=useState(false),[connection,setConnection]=useState("Conectando");
  const socket=useRef(null),pending=useRef(new Map()),selectedRun=useRef(null),mounted=useRef(true),modelRef=useRef(null),datasetRef=useRef(null);
  const date=(value,day=true)=>new Intl.DateTimeFormat("es-PE",{timeZone:dataset?.timezone||"America/New_York",...(day?{day:"2-digit",month:"short"}:{}),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(value));
@@ -135,7 +137,7 @@ function Project({session,onLogout}){
  const quality=model?.evaluation?.test;
  const period=dataset?new Intl.DateTimeFormat("es-PE",{timeZone:dataset.timezone,day:"2-digit",month:"short",year:"numeric"}).format(new Date(dataset.period_start))+" — "+new Intl.DateTimeFormat("es-PE",{timeZone:dataset.timezone,day:"2-digit",month:"short"}).format(new Date(Date.parse(dataset.period_end_exclusive)-1)):"Cargando datos…";
  return <>
- <header className="topbar"><Brand/><nav aria-label="Navegación"><a href="#explorar">Explorar</a><a href="#entrenamiento">Entrenamiento</a><a href="#telemetria">Clúster</a><a href="#impacto">Impacto</a></nav><div className="user-tools"><span>{session.username}</span><button className="logout" onClick={logout}>Cerrar sesión</button></div></header>
+ <header className="topbar"><Brand/><nav aria-label="Navegación"><a href="#explorar">Explorar</a><a href="#entrenamiento">Entrenamiento</a>{topologies&&<a href="#benchmark">Benchmark</a>}<a href="#telemetria">Clúster</a><a href="#impacto">Impacto</a></nav><div className="user-tools"><span>{session.username}</span><button className="logout" onClick={logout}>Cerrar sesión</button></div></header>
  <main><div className="heading"><div><p className="eyebrow">MOVILIDAD URBANA / NUEVA YORK</p><h1>El próximo intervalo,<br/><span>con datos.</span></h1><p className="lead">Explora la actividad de transporte por zona y observa<br className="desktop"/> cómo un clúster aprende del histórico.</p></div><div className="period-note"><span className="tiny-label">PERÍODO DISPONIBLE</span><strong>{period}</strong><span>Hora de Nueva York · {dataset?.timezone||"America/New_York"}</span><span className="history-badge">Reproducción histórica</span><span className="connection" role="status">{connection}</span></div></div>
  {error&&<div className="alert" role="alert">{error}</div>}
  <section className="stats" aria-label="Resumen del dataset"><Stat title="Viajes válidos" value={format(dataset?.stats.persisted)} note="Datos reales · NYC TLC"/><Stat title="Zonas disponibles" value={format(dataset?.zones.length)} note="Ventanas de 15 minutos"/><Stat title="Trabajadores conectados" value={format(cluster?.workers.length)} note="Maestro y trabajadores por TCP"/><Stat title="Modelo publicado" value={ready?"Disponible":"Preparando"} note={model?.version?"Versión "+model.version.slice(-8):"Entrena una versión"}/></section>
@@ -162,7 +164,7 @@ function Project({session,onLogout}){
      <option value="1">1 trabajador</option><option value="2">2 trabajadores</option>
     </select>
    </label>}
-   <button className="secondary" disabled={!config||!dataset||!trainingReady||active||starting} onClick={train}>{starting?"Iniciando…":"Entrenar modelo →"}</button>
+   <button className="secondary" disabled={!config||!dataset||!trainingReady||active||starting||gridBusy} onClick={train}>{starting?"Iniciando…":"Entrenar modelo →"}</button>
   </div>
   {selectedTopology&&steps&&<p className="training-plan">Hasta {format(examplesPerWorker)} ejemplos por {topology==="sequential"?"lote en el maestro":"worker por lote"} · {format(steps)} pasos</p>}
   {missingWorkers.length>0&&<p className="training-plan" role="status">Falta conectar {missingWorkers.join(", ")}.</p>}
@@ -175,11 +177,126 @@ function Project({session,onLogout}){
  </section>
  <section className="panel quality-panel"><p className="eyebrow">CALIDAD DEL MODELO</p><h2>Comparar antes de publicar</h2><p className="muted">La elección usa validación. La tabla muestra el período de prueba.</p><table><thead><tr><th>Indicador</th><th>Publicado</th><th>Referencia</th></tr></thead><tbody><tr><th>MAE (viajes)</th><td>{format(quality?.model.mae,3)}</td><td>{format(quality?.persistence_baseline.mae,3)}</td></tr><tr><th>RMSE (viajes)</th><td>{format(quality?.model.rmse,3)}</td><td>{format(quality?.persistence_baseline.rmse,3)}</td></tr></tbody></table><p className="quality-note">{model?.method==="persistence"?"Validación eligió repetir el intervalo anterior. No hubo mejora válida de SGD.":"La versión se selecciona con validación. Referencia: repetir el intervalo anterior."}</p></section></div>
  {topologies&&dataset&&comparisonConfig&&<TrainingComparison topologies={topologies} dataset={dataset} config={comparisonConfig} results={results}/>}
+ {topologies&&<GridBenchmark trainingActive={active||starting} status={gridStatus} setStatus={setGridStatus}/>}
  <section className="panel telemetry-panel" id="telemetria"><div className="chart-heading"><div><p className="eyebrow">03 TELEMETRÍA</p><h2>Recursos del clúster</h2></div><span className="tag">{connection}</span></div><p className="muted">Mediciones del proceso Go. CPU: 100% equivale a un núcleo. RAM: memoria residente, en MiB.</p><div className="table-scroll"><table className="telemetry-table"><thead><tr><th>Nodo</th><th>Estado</th><th>CPU</th><th>RAM</th><th>Última muestra</th></tr></thead><tbody><ResourceRow name="Maestro" state={cluster?.active_run?(run?.mode==="sequential"?"Entrenando":"Coordinando"):"Listo"} sample={cluster?.master}/>{cluster?.workers.map(w=><ResourceRow key={w.worker_id} name={"Worker "+w.worker_id.slice(0,8)} state={w.busy?"Calculando":"Listo"} sample={w.telemetry}/>)}</tbody></table></div><div className="loss-heading"><span>Pérdida del lote · objetivo normalizado</span><strong>{format(run?.progress?.objective_loss,6)}</strong></div><LossChart points={losses}/><p className="chart-note">Se muestra la pérdida reportada por el entrenamiento, sin mezclarla con MAE/RMSE. Los eventos llegan por WebSocket; las muestras de recursos se toman cada segundo y los workers las envían cada dos segundos.</p></section>
+ {gridStatus?.resources&&<BenchmarkResources status={gridStatus}/>}
  <section className="panel impact-panel" id="impacto"><p className="eyebrow">04 IMPACTO Y ALCANCE</p><h2>Datos para planificar el transporte</h2><p>{impact?.question||"¿Cómo anticipar la actividad registrada por zona e intervalo para apoyar la planificación del transporte?"}</p><p className="muted">Comparar zonas y horarios permite explorar dónde y cuándo se concentra la actividad registrada. Los pronósticos se evalúan frente a una referencia temporal antes de usarse.</p><h3>Actividad observada por distrito</h3><div className="boroughs">{impact?.boroughs.map(b=><div className="borough" key={b.borough}><div><span>{b.borough}</span><strong>{format(b.observed_trips)} <small>viajes · {format(100*b.share,1)}%</small></strong></div><div className="borough-track"><span style={{width:100*b.share+"%"}}/></div></div>)}</div><p className="scope-note">{impact?.limitation||"Yellow Taxi registra viajes completados. No mide demanda no atendida, disponibilidad de vehículos ni desigualdad de acceso."} El impacto operativo es una propuesta de uso; requiere validación con responsables de transporte.</p></section>
  <footer><span><strong>Pulso</strong> · Programación concurrente y paralela</span><span>Fuente: NYC Taxi &amp; Limousine Commission</span></footer></main></>;
 }
 function Stat({title,value,note}){return <div className="stat"><span>{title}</span><strong className={title==="Modelo publicado"?"model-status":""}>{value}</strong><small>{note}</small></div>}
+function GridBenchmark({trainingActive,status,setStatus}){
+ const [startingMode,setStartingMode]=useState(""),[error,setError]=useState(""),[unavailable,setUnavailable]=useState(false);
+ useEffect(()=>{
+  let disposed=false,timer;
+  async function refresh(){
+   try{
+    const next=await api("/benchmark-grid");
+    if(!disposed){setStatus(next);setUnavailable(false)}
+   }catch{if(!disposed)setUnavailable(true)}
+   if(!disposed)timer=setTimeout(refresh,1000);
+  }
+  refresh();
+  return()=>{disposed=true;clearTimeout(timer)};
+ },[setStatus]);
+ async function start(mode){
+  setStartingMode(mode);setError("");
+  try{setStatus(await api("/benchmark-grid",{mode}))}
+  catch(e){setError(e.message)}finally{setStartingMode("")}
+ }
+ const running=status?.state==="running";
+ const remoteReady=!!(status?.remote_ready?.pc2&&status?.remote_ready?.pc3);
+ const phaseLabels={sequential:"Secuencial · 1 PC (-slots 1)",one_pc:"Una PC · capacidad completa (-slots 0)",three_pcs:"Tres PCs · capacidad completa (-slots 0)"};
+ const roundNum=status?.round||1;
+ const roundDesc=roundNum===1?"calentamiento":`medida ${roundNum-1} de ${Math.max(1,(status?.rounds||4)-1)}`;
+ const phasePct=running&&status?.tasks?Math.round(100*(status.done||0)/status.tasks):0;
+ const fmtSlots=result=>result?.slots_by_worker?Object.entries(result.slots_by_worker).map(([id,n])=>`${id}: ${format(n)}`).join(" · "):"—";
+ const fmtRounds=result=>result?.measured_seconds?.length?result.measured_seconds.map(v=>`${format(v,2)} s`).join(" · "):"—";
+ const fmtTasks=result=>result?.tasks?Object.entries(result.tasks).map(([id,count])=>`${id} ${format(count)}`).join(" · "):"—";
+ const rows=[
+  {
+   id:"sequential",
+   label:"1. Secuencial · 1 PC (-slots 1)",
+   state:running&&status?.phase==="sequential"?"En curso":status?.sequential?"Completado":"Pendiente",
+   result:status?.sequential,
+   speedup:status?.sequential?"Ref. local":"—"
+  },
+  {
+   id:"one_pc",
+   label:"2. Una PC · capacidad completa (-slots 0)",
+   state:running&&status?.phase==="one_pc"?"En curso":status?.one_pc?"Completado":"Pendiente",
+   result:status?.one_pc,
+   speedup:status?.local_speedup?`${format(status.local_speedup,2)}× vs. secuencial`:status?.one_pc?"Ref. 3 PCs":"—"
+  },
+  {
+   id:"three_pcs",
+   label:"3. Tres PCs · capacidad completa (-slots 0)",
+   state:running&&status?.phase==="three_pcs"?"En curso":status?.three_pcs?"Completado":remoteReady?"Lista para ejecutar":"Pendiente (conectar pc2 y pc3)",
+   result:status?.three_pcs,
+   speedup:status?.three_pcs_speedup?`${format(status.three_pcs_speedup,2)}× vs. 1 PC`:status?.three_pcs?"—":"Pendiente"
+  }
+ ];
+ const statusMessage=()=>{
+  if(unavailable)return "Coordinador del benchmark no disponible.";
+  if(running)return `${phaseLabels[status.phase]||status.phase} · ronda ${roundNum} de ${status.rounds} (${roundDesc}) · ${status.done} de ${status.tasks} configuraciones`;
+  if(trainingActive)return "Espera a que termine el entrenamiento SGD.";
+  if(status?.three_pcs&&status?.three_pcs_speedup){
+   const localPart=status.local_speedup?`Speedup local: ${format(status.local_speedup,2)}× · `:"";
+   return `Tres modalidades completadas · ${localPart}Speedup 3 PCs frente a 1 PC: ${format(status.three_pcs_speedup,2)}×`;
+  }
+  if(status?.sequential&&status?.one_pc){
+   return `Comparación local completada · Speedup local: ${format(status.local_speedup,2)}× · Modalidad de 3 PCs ${remoteReady?"lista para ejecutar.":"pendiente de conectar pc2 y pc3."}`;
+  }
+  return remoteReady
+   ?"Listo para ejecutar la comparación local o la modalidad de tres PCs."
+   :"Puedes ejecutar la comparación local ahora mismo. La modalidad de tres PCs queda pendiente hasta conectar pc2 y pc3.";
+ };
+ return <section className="panel comparison-panel" id="benchmark" aria-labelledby="benchmark-title">
+  <div className="benchmark-heading">
+   <h2 id="benchmark-title">Benchmark · 36 entrenamientos independientes</h2>
+   <div className="benchmark-actions">
+    <button className="primary benchmark-btn" disabled={unavailable||trainingActive||running||!!startingMode} onClick={()=>start("local")}>{startingMode==="local"?"Iniciando…":running&&status?.active_mode==="local"?"Ejecutando local…":"Ejecutar local (1 vs. capacidad completa) →"}</button>
+    <button className="secondary benchmark-btn" disabled={!remoteReady||unavailable||trainingActive||running||!!startingMode} onClick={()=>start("three_pcs")}>{startingMode==="three_pcs"?"Iniciando…":running&&status?.active_mode==="three_pcs"?"Ejecutando 3 PCs…":"Ejecutar 3 PCs (capacidad completa) →"}</button>
+   </div>
+  </div>
+  <p className="muted">Snapshot del 1 al 15 de enero de 2024 · 36 configuraciones (120 épocas, lotes de 32.768, semilla 42). Un calentamiento y tres rondas medidas por modalidad; plazo de {status?.deadline_per_modality_seconds?Math.round(status.deadline_per_modality_seconds/60):45} min por modalidad.</p>
+  <div className="worker-list" aria-label="Workers del benchmark">
+   <span className="worker-chip"><span className={"dot"+(unavailable?" busy":"")}/>local · {unavailable?"sin conexión":`listo (${format(status?.local_slots)} ranuras máx.)`}</span>
+   {["pc2","pc3"].map(id=><span className="worker-chip" key={id}><span className={"dot"+(status?.remote_ready?.[id]?"":" busy")}/>{id} · {status?.remote_ready?.[id]?`conectado (${format(status?.remote_slots?.[id])} ranuras)`:"pendiente"}</span>)}
+  </div>
+  <p className="training-plan benchmark-state" role="status">{statusMessage()}</p>
+  {status?.resources&&<p className="chart-note"><a href="#telemetria-benchmark">Ver CPU y RAM del benchmark</a></p>}
+  {running&&<div className="progress-track benchmark-progress" role="progressbar" aria-label="Progreso de la ronda actual" aria-valuemin="0" aria-valuemax="100" aria-valuenow={phasePct}><div style={{width:phasePct+"%"}}/></div>}
+  {(error||status?.error)&&<p className="alert" role="alert">{error||status.error}</p>}
+  <div className="table-scroll"><table className="telemetry-table">
+   <thead><tr><th scope="col">Modalidad</th><th scope="col">Estado</th><th scope="col">Ranuras efectivas</th><th scope="col">Mediana</th><th scope="col">Rondas medidas</th><th scope="col">Speedup</th><th scope="col">Tareas medidas</th></tr></thead>
+   <tbody>{rows.map(row=><tr key={row.id}>
+    <th scope="row">{row.label}</th>
+    <td>{row.state}</td>
+    <td>{fmtSlots(row.result)}</td>
+    <td>{row.result?`${format(row.result.median_seconds,2)} s`:"—"}</td>
+    <td>{fmtRounds(row.result)}</td>
+    <td>{row.speedup}</td>
+    <td>{fmtTasks(row.result)}</td>
+   </tr>)}</tbody>
+  </table></div>
+  {(status?.sequential||status?.one_pc||status?.three_pcs)&&!running&&<p className="training-plan benchmark-state">
+   {status.metrics_match?"MAE, RMSE, log loss y pérdida objetivo equivalentes por configuración en las modalidades ejecutadas.":"Las métricas difieren entre modalidades."}
+   {status.three_pcs_vs_sequential_speedup?` Speedup acumulado 3 PCs vs. secuencial: ${format(status.three_pcs_vs_sequential_speedup,2)}×.`:""}
+   {status.evidence?` Evidencia guardada en ${status.evidence}.`:""}
+  </p>}
+  <p className="scope-note">Referencia histórica a capacidad completa (docs/BENCHMARK_TRES_PCS.md): 46,77 s en 1 PC (16 ranuras) y 18,22 s en 3 PCs (2,57×). Comparación local anterior con límite de tres ranuras locales (bench/results/grid-15d-local-20261203/resumen.json): 337,20 s en secuencial frente a 122,19 s con 3 ranuras locales (2,76×).</p>
+ </section>;
+}
+function BenchmarkResources({status}){
+ return <section className="panel telemetry-panel" id="telemetria-benchmark" aria-labelledby="benchmark-resources-title">
+  <div className="chart-heading"><h2 id="benchmark-resources-title">Recursos del benchmark</h2><span className="tag">{status.state==="running"?"En curso":"En espera"}</span></div>
+  <p className="muted">CPU y RAM de cada proceso Go. CPU de 100% equivale a un núcleo. El maestro y el worker local comparten un proceso.</p>
+  <div className="table-scroll"><table className="telemetry-table">
+   <thead><tr><th scope="col">Nodo</th><th scope="col">Estado</th><th scope="col">CPU</th><th scope="col">RAM residente</th><th scope="col">Última muestra</th></tr></thead>
+   <tbody>{status.resources.map(({worker,connected,active_tasks,sample})=><ResourceRow key={worker} name={worker==="local"?"Maestro y worker local":worker} state={active_tasks?`${format(active_tasks)} en cálculo`:"Listo"} sample={connected?sample:null} emptyState={connected?"Sin muestra reciente":"Desconectado"}/>)}</tbody>
+  </table></div>
+ </section>;
+}
 function TrainingComparison({topologies,dataset,config,results}){
  return <section className="panel comparison-panel" aria-labelledby="comparison-title">
   <h2 id="comparison-title">Comparación de las tres modalidades</h2>
@@ -201,7 +318,7 @@ function TrainingComparison({topologies,dataset,config,results}){
  </section>;
 }
 function SectionHeading({number,label,title}){return <div className="panel-heading"><span className="section-number">{number}</span><div><p className="eyebrow">{label}</p><h2>{title}</h2></div></div>}
-function ResourceRow({name,state,sample}){const stale=!sample?.available||Date.now()-Date.parse(sample.sampled_at)>7000;return <tr><th>{name}</th><td>{stale?"Sin muestra reciente":state}</td><td>{stale?"—":format(sample.cpu_percent,1)+"%"}</td><td>{stale?"—":format(sample.rss_bytes/1048576,1)+" MiB"}</td><td>{sample?.sampled_at?new Intl.DateTimeFormat("es-PE",{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(new Date(sample.sampled_at)):"—"}</td></tr>}
+function ResourceRow({name,state,sample,emptyState="Sin muestra reciente"}){const stale=!sample?.available||Date.now()-Date.parse(sample.sampled_at)>7000;return <tr><th scope="row">{name}</th><td>{stale?emptyState:state}</td><td>{stale?"—":format(sample.cpu_percent,1)+"%"}</td><td>{stale?"—":format(sample.rss_bytes/1048576,1)+" MiB"}</td><td>{sample?.sampled_at?new Intl.DateTimeFormat("es-PE",{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(new Date(sample.sampled_at)):"—"}</td></tr>}
 function ActivityChart({rows,prediction,date}){
  const ref=useRef(null),[width,setWidth]=useState(600);
  useEffect(()=>{const observer=new ResizeObserver(entries=>setWidth(Math.max(300,entries[0].contentRect.width)));if(ref.current)observer.observe(ref.current);return()=>observer.disconnect()},[]);

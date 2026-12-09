@@ -37,6 +37,43 @@ func FileSHA256(path string) (string, error) {
 	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
+func inputChecksums(inputs []config.InputFile) ([]domain.SourceFile, error) {
+	sources := make([]domain.SourceFile, 0, len(inputs))
+	seen := make(map[string]string, len(inputs))
+	for _, input := range inputs {
+		checksum, err := FileSHA256(input.Path)
+		if err != nil {
+			return nil, err
+		}
+		if input.SHA256File != "" {
+			expected, err := os.ReadFile(input.SHA256File)
+			if err != nil {
+				return nil, err
+			}
+			if strings.TrimSpace(string(expected)) != checksum {
+				return nil, fmt.Errorf("source checksum mismatch: %s", input.Path)
+			}
+		}
+		if previous, ok := seen[checksum]; ok {
+			return nil, fmt.Errorf("duplicate source content: %s and %s", previous, input.Path)
+		}
+		seen[checksum] = input.Path
+		sources = append(sources, domain.SourceFile{Name: filepath.Base(input.Path), SHA256: checksum})
+	}
+	return sources, nil
+}
+
+func combinedSourceChecksum(sources []domain.SourceFile) string {
+	if len(sources) == 1 {
+		return sources[0].SHA256
+	}
+	h := sha256.New()
+	for _, source := range sources {
+		io.WriteString(h, source.SHA256+"\n")
+	}
+	return hex.EncodeToString(h.Sum(nil))
+}
+
 var ErrReuseRejected = errors.New("completed dataset cannot be reused in fresh-load mode")
 
 type RunOptions struct {
@@ -95,19 +132,12 @@ func RunWithOptions(ctx context.Context, c config.Loader, store storage.Store, o
 	if err := c.Validate(); err != nil {
 		return result, err
 	}
-	sourceHash, err := FileSHA256(c.Input)
+	inputs := c.InputFiles()
+	sources, err := inputChecksums(inputs)
 	if err != nil {
 		return result, err
 	}
-	if c.SHA256File != "" {
-		b, e := os.ReadFile(c.SHA256File)
-		if e != nil {
-			return result, e
-		}
-		if strings.TrimSpace(string(b)) != sourceHash {
-			return result, fmt.Errorf("source checksum mismatch")
-		}
-	}
+	sourceHash := combinedSourceChecksum(sources)
 	catalogHash, err := FileSHA256(c.ZoneCatalog)
 	if err != nil {
 		return result, err
@@ -129,8 +159,9 @@ func RunWithOptions(ctx context.Context, c config.Loader, store storage.Store, o
 	if err != nil {
 		return result, err
 	}
-	if int64(end.Sub(start)/(time.Duration(c.WindowMinutes)*time.Minute))*int64(len(zones)) > 2000000 {
-		return result, fmt.Errorf("snapshot exceeds 2,000,000 windows; split the period")
+	windows := int64(end.Sub(start)/(time.Duration(c.WindowMinutes)*time.Minute)) * int64(len(zones))
+	if windows > int64(c.WindowLimit()) {
+		return result, fmt.Errorf("snapshot needs %d windows, exceeding max_windows %d", windows, c.WindowLimit())
 	}
 	identity := fmt.Sprintf("%s|%s|%s|%s|%s|%d|%s|%s", sourceHash, catalogHash, start.UTC().Format(time.RFC3339), end.UTC().Format(time.RFC3339), c.Timezone, c.WindowMinutes, c.Format, ProcessingVersion)
 	h := sha256.Sum256([]byte(identity))
@@ -163,6 +194,9 @@ func RunWithOptions(ctx context.Context, c config.Loader, store storage.Store, o
 		return result, err
 	}
 	m := domain.Manifest{ID: datasetID, Name: c.Name, LoadID: hex.EncodeToString(token[:]), Status: "loading", Source: c.Source, SourceURL: c.SourceURL, SourceSHA256: sourceHash, CatalogSHA256: catalogHash, Format: c.Format, Timezone: c.Timezone, Start: start.UTC(), End: end.UTC(), WindowMinutes: c.WindowMinutes, ProcessingVersion: ProcessingVersion, CreatedAt: time.Now().UTC(), Zones: zones, Stats: domain.Stats{Rejections: map[string]int64{}}}
+	if len(inputs) > 1 {
+		m.Sources = sources
+	}
 	if err := store.Begin(ctx, m); err != nil {
 		return result, err
 	}
@@ -178,11 +212,6 @@ func RunWithOptions(ctx context.Context, c config.Loader, store storage.Store, o
 			result.Manifest = m
 		}
 	}()
-	source, err := OpenSource(c.Input, c.Format, c.BlockRows)
-	if err != nil {
-		return result, err
-	}
-	defer source.Close()
 	zoneSet := map[int]bool{}
 	for _, z := range zones {
 		zoneSet[z.ID] = true
@@ -190,7 +219,7 @@ func RunWithOptions(ctx context.Context, c config.Loader, store storage.Store, o
 	preparationEnd := time.Now()
 	computeStart := preparationEnd
 	counts := map[features.Key]int64{}
-	m.Stats, err = process(ctx, source, c, loc, start, end, zoneSet, m.ID, m.LoadID, store, counts)
+	m.Stats, err = process(ctx, inputs, c, loc, start, end, zoneSet, m.ID, m.LoadID, store, counts)
 	if err != nil {
 		return result, err
 	}
@@ -198,12 +227,14 @@ func RunWithOptions(ctx context.Context, c config.Loader, store storage.Store, o
 		return result, fmt.Errorf("no valid trips in selected period")
 	}
 	// Do not publish a checksum for a source that changed during ingestion.
-	after, err := FileSHA256(c.Input)
-	if err != nil {
-		return result, err
-	}
-	if after != sourceHash {
-		return result, fmt.Errorf("source changed during ingestion")
+	for i, input := range inputs {
+		after, err := FileSHA256(input.Path)
+		if err != nil {
+			return result, err
+		}
+		if after != sources[i].SHA256 {
+			return result, fmt.Errorf("source changed during ingestion: %s", input.Path)
+		}
 	}
 	computeEnd := time.Now()
 	publicationStart := computeEnd
@@ -239,7 +270,7 @@ type blockResult struct {
 	stats domain.Stats
 }
 
-func process(parent context.Context, source Source, c config.Loader, loc *time.Location, start, end time.Time, zones map[int]bool, datasetID, loadID string, store storage.Store, counts map[features.Key]int64) (domain.Stats, error) {
+func process(parent context.Context, inputs []config.InputFile, c config.Loader, loc *time.Location, start, end time.Time, zones map[int]bool, datasetID, loadID string, store storage.Store, counts map[features.Key]int64) (domain.Stats, error) {
 	ctx, cancel := context.WithCancel(parent)
 	defer cancel()
 	jobs := make(chan []domain.RawTrip, c.Workers*2)
@@ -247,7 +278,7 @@ func process(parent context.Context, source Source, c config.Loader, loc *time.L
 	sourceErr := make(chan error, 1)
 	go func() {
 		defer close(jobs)
-		sourceErr <- source.Read(ctx, func(rows []domain.RawTrip) error {
+		sourceErr <- readInputs(ctx, inputs, c.Format, c.BlockRows, func(rows []domain.RawTrip) error {
 			select {
 			case jobs <- rows:
 				return nil

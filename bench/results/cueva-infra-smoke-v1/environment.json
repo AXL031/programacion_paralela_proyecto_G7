@@ -1,0 +1,114 @@
+{
+  "limits": {
+    "mongo": {
+      "cpus": 2,
+      "memory_bytes": "1610612736",
+      "gomaxprocs": null
+    },
+    "redis": {
+      "cpus": 1,
+      "memory_bytes": "134217728",
+      "gomaxprocs": null
+    },
+    "master": {
+      "cpus": 1,
+      "memory_bytes": "1073741824",
+      "gomaxprocs": "1"
+    },
+    "worker": {
+      "cpus": 1,
+      "memory_bytes": "1073741824",
+      "gomaxprocs": "1"
+    },
+    "api": {
+      "cpus": 1,
+      "memory_bytes": "1073741824",
+      "gomaxprocs": "1"
+    },
+    "loader": {
+      "cpus": 4,
+      "memory_bytes": "1610612736",
+      "gomaxprocs": "4"
+    },
+    "trainer": {
+      "cpus": 1,
+      "memory_bytes": "1073741824",
+      "gomaxprocs": "1"
+    },
+    "dev": {
+      "cpus": 4,
+      "memory_bytes": "2147483648",
+      "gomaxprocs": null
+    }
+  },
+  "compose": "5.6.1",
+  "os": "linux",
+  "cpus": 16,
+  "other_running_container_count": 0,
+  "docker": "29.9.2",
+  "architecture": "x86_64",
+  "free_disk_bytes": 290301620224,
+  "images": [
+    {
+      "ID": "sha256:a829161353ff891e2c58f62fb902bbfdcc8fd54fdd92ad8fd1b83fa25dd0926d",
+      "ContainerName": "transporte-g7-bench-cueva-infra-smoke-v1-master-1",
+      "Repository": "transporte-g7-bench-cueva-infra-smoke-v1-master",
+      "Tag": "latest",
+      "Platform": "linux/amd64",
+      "Size": 138406424,
+      "Created": "2026-11-05T16:43:59.365433757Z",
+      "LastTagTime": "2026-11-05T16:44:01.456463393Z"
+    },
+    {
+      "ID": "sha256:908274f8ab4dabb03bc919d64934efba111fe02b7f5065fa6ab0e62267bd7b6f",
+      "ContainerName": "transporte-g7-bench-cueva-infra-smoke-v1-worker-2",
+      "Repository": "transporte-g7-bench-cueva-infra-smoke-v1-worker",
+      "Tag": "latest",
+      "Platform": "linux/amd64",
+      "Size": 130914697,
+      "Created": "2026-11-05T16:43:49.810307064Z",
+      "LastTagTime": "2026-11-05T16:43:52.17893967Z"
+    },
+    {
+      "ID": "sha256:980c1c79bb82059a64abd988016e29a337717a99e24c7b287a9d152ea8ac6766",
+      "ContainerName": "transporte-g7-bench-cueva-infra-smoke-v1-api-1",
+      "Repository": "transporte-g7-bench-cueva-infra-smoke-v1-api",
+      "Tag": "latest",
+      "Platform": "linux/amd64",
+      "Size": 140531046,
+      "Created": "2026-11-05T16:44:02.941378389Z",
+      "LastTagTime": "2026-11-05T16:44:04.211905785Z"
+    },
+    {
+      "ID": "sha256:908274f8ab4dabb03bc919d64934efba111fe02b7f5065fa6ab0e62267bd7b6f",
+      "ContainerName": "transporte-g7-bench-cueva-infra-smoke-v1-worker-1",
+      "Repository": "transporte-g7-bench-cueva-infra-smoke-v1-worker",
+      "Tag": "latest",
+      "Platform": "linux/amd64",
+      "Size": 130914697,
+      "Created": "2026-11-05T16:43:49.810307064Z",
+      "LastTagTime": "2026-11-05T16:43:52.17893967Z"
+    },
+    {
+      "ID": "sha256:4b58ebcb1dc7a7b4e84cd8ce9098d48764ae4478876898ff9551acf2ac4a6a6d",
+      "ContainerName": "transporte-g7-bench-cueva-infra-smoke-v1-mongo-1",
+      "Repository": "mongo",
+      "Tag": "8.0.16",
+      "Platform": "linux/amd64",
+      "Size": 1222044170,
+      "Created": "2025-11-19T23:52:45.713575377Z",
+      "LastTagTime": "2026-10-13T15:13:12.968344073Z"
+    },
+    {
+      "ID": "sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf",
+      "ContainerName": "transporte-g7-bench-cueva-infra-smoke-v1-redis-1",
+      "Repository": "redis",
+      "Tag": "7.4.7-alpine",
+      "Platform": "linux/amd64",
+      "Size": 60665875,
+      "Created": "2026-01-28T02:35:11.872689865Z",
+      "LastTagTime": "2026-10-13T15:05:21.199849102Z"
+    }
+  ],
+  "memory_bytes": 7197335552
+}

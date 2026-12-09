@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/proyecto-g7/transporte/internal/cluster/protocol"
+	"github.com/proyecto-g7/transporte/internal/domain"
 	"github.com/proyecto-g7/transporte/internal/ml"
 	"github.com/proyecto-g7/transporte/internal/telemetry"
 	"log/slog"
@@ -116,17 +117,11 @@ func (c *Client) Connect(parent context.Context) error {
 			if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
 				return fmt.Errorf("snapshot outside data root")
 			}
-			examples, err := ml.LoadSnapshot(ctx, path, m.Manifest.Snapshot.SHA256)
+			rows, err = prepareRows(ctx, path, m.Manifest.Snapshot, *m.Encoder)
 			if err != nil {
 				send(protocol.Message{Type: "error", RunID: m.RunID, Error: err.Error()})
 				return err
 			}
-			data, err := ml.Prepare(examples, *m.Encoder)
-			if err != nil {
-				send(protocol.Message{Type: "error", RunID: m.RunID, Error: err.Error()})
-				return err
-			}
-			rows = data.Train
 			runID = m.RunID
 			dimension = m.Encoder.Dimension()
 			if err := send(protocol.Message{Type: "ready", RunID: runID, Count: len(rows)}); err != nil {
@@ -161,4 +156,16 @@ func (c *Client) Connect(parent context.Context) error {
 			return fmt.Errorf("unexpected master message %q", m.Type)
 		}
 	}
+}
+
+func prepareRows(ctx context.Context, path string, snapshot domain.Snapshot, encoder ml.Encoder) ([]ml.Row, error) {
+	if snapshot.Examples > domain.DefaultSnapshotRows {
+		return ml.ReadTrainingRows(ctx, path, snapshot, encoder)
+	}
+	examples, err := ml.LoadSnapshot(ctx, path, snapshot.SHA256)
+	if err != nil {
+		return nil, err
+	}
+	data, err := ml.Prepare(examples, encoder)
+	return data.Train, err
 }

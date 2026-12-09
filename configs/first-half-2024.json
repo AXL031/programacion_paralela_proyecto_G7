@@ -1,0 +1,46 @@
+{
+  "name": "tlc-yellow-2024-first-half",
+  "source": "NYC TLC Yellow Taxi",
+  "source_url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "inputs": [
+    {
+      "path": "data/raw/yellow_tripdata_2024-01.parquet",
+      "sha256_file": "data/raw/yellow_tripdata_2024-01.parquet.sha256"
+    },
+    {
+      "path": "data/raw/yellow_tripdata_2024-02.parquet",
+      "sha256_file": "data/raw/yellow_tripdata_2024-02.parquet.sha256"
+    },
+    {
+      "path": "data/raw/yellow_tripdata_2024-03.parquet",
+      "sha256_file": "data/raw/yellow_tripdata_2024-03.parquet.sha256"
+    },
+    {
+      "path": "data/raw/yellow_tripdata_2024-04.parquet",
+      "sha256_file": "data/raw/yellow_tripdata_2024-04.parquet.sha256"
+    },
+    {
+      "path": "data/raw/yellow_tripdata_2024-05.parquet",
+      "sha256_file": "data/raw/yellow_tripdata_2024-05.parquet.sha256"
+    },
+    {
+      "path": "data/raw/yellow_tripdata_2024-06.parquet",
+      "sha256_file": "data/raw/yellow_tripdata_2024-06.parquet.sha256"
+    }
+  ],
+  "format": "parquet",
+  "zone_catalog": "data/raw/taxi_zone_lookup.csv",
+  "zone_sha256_file": "data/raw/taxi_zone_lookup.csv.sha256",
+  "timezone": "America/New_York",
+  "period_start": "2024-01-01T00:00:00-05:00",
+  "period_end_exclusive": "2024-07-01T00:00:00-04:00",
+  "window_minutes": 15,
+  "max_windows": 5000000,
+  "workers": 4,
+  "block_rows": 4096,
+  "batch_rows": 1000,
+  "storage": "files",
+  "output": "data/semestre-2024",
+  "mongo_uri": "mongodb://mongo:27017",
+  "mongo_database": "transporte_semestre"
+}

@@ -1,0 +1,58 @@
+{
+  "measurement_date_lima": "2026-12-03",
+  "dataset_id": "ds-f16643c248cc24d26b992f45598dd3e8",
+  "snapshot_sha256": "d968869fbb389169a9671661a2e77b42f793bc0b5d44573353ef754b124e1e7b",
+  "worker_binary_sha256": "1b2858972e01a51a7b36c83bd9e7fc06132b50a96fda19d4f2fe0bb3d6cac506",
+  "deployment": "Windows nativo: coordinador y worker en la misma PC, sobre HTTP en loopback",
+  "jobs_per_round": 36,
+  "epochs_per_job": 120,
+  "batch_size": 32768,
+  "seed": 42,
+  "sequential": {
+    "slots": 1,
+    "warmup_seconds": 394.0534446,
+    "measured_seconds": [
+      354.23,
+      337.1999486,
+      335.4220487
+    ],
+    "report": "secuencial.json",
+    "initial_session": {
+      "log": "secuencial-sesion-inicial.log",
+      "warmup_seconds": 402.58,
+      "measured_seconds": 354.23,
+      "per_job_metrics_available": false
+    },
+    "median_seconds": 337.1999486
+  },
+  "three_local_slots": {
+    "slots": 3,
+    "warmup_seconds": 127.2853477,
+    "measured_seconds": [
+      122.8030558,
+      121.7041838,
+      122.190667
+    ],
+    "report": "tres-locales.json",
+    "median_seconds": 122.190667
+  },
+  "local_speedup": 2.7596211468425818,
+  "max_validation_metric_difference_vs_historical": {
+    "mae": 0.0,
+    "rmse": 0.0,
+    "log_loss": 0.0,
+    "objective_loss": 0.0
+  },
+  "historical_comparison": {
+    "one_pc_slots": 16,
+    "one_pc_median_seconds": 46.770346843,
+    "three_pcs_slots": {
+      "local": 16,
+      "pc2": 12,
+      "pc3": 12
+    },
+    "three_pcs_median_seconds": 18.220489245,
+    "speedup": 2.566909494805939,
+    "report": "../../../docs/BENCHMARK_TRES_PCS_EVIDENCIA.json"
+  }
+}

@@ -126,7 +126,7 @@ func (s *Store) Observations(ctx context.Context, loadID string, zone int, start
 }
 
 func (s *Store) Windows(ctx context.Context, loadID string) ([]domain.Window, error) {
-	cursor, err := s.DB.Collection("windows").Find(ctx, bson.M{"load_id": loadID}, options.Find().SetLimit(2000001))
+	cursor, err := s.DB.Collection("windows").Find(ctx, bson.M{"load_id": loadID}, options.Find().SetLimit(domain.MaxSnapshotRows+1))
 	if err != nil {
 		return nil, err
 	}
@@ -135,7 +135,7 @@ func (s *Store) Windows(ctx context.Context, loadID string) ([]domain.Window, er
 	if err := cursor.All(ctx, &rows); err != nil {
 		return nil, err
 	}
-	if len(rows) > 2000000 {
+	if len(rows) > domain.MaxSnapshotRows {
 		return nil, fmt.Errorf("window limit exceeded")
 	}
 	return rows, nil

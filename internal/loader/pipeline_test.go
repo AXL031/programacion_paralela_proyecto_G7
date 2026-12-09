@@ -466,6 +466,58 @@ func TestChecksumsAndSnapshotIntegrity(t *testing.T) {
 	s.Close(context.Background())
 }
 
+func TestMultipleParquetInputs(t *testing.T) {
+	c := fixtureConfig(t, 2)
+	c.Input = ""
+	c.Format = "parquet"
+	zone, distance := int64(161), 1.2
+	for i, name := range []string{"first.parquet", "second.parquet"} {
+		pickup := time.Date(2024, 1, 1, 9, i*15, 0, 0, time.UTC).UnixMicro()
+		dropoff := pickup + (10 * time.Minute).Microseconds()
+		trip := yellowRow{Pickup: &pickup, Dropoff: &dropoff, PU: &zone, DO: &zone, Distance: &distance}
+		rows := []yellowRow{trip}
+		if i == 0 {
+			rows = append(rows, yellowRow{})
+		}
+		path := filepath.Join(t.TempDir(), name)
+		if err := parquet.WriteFile(path, rows); err != nil {
+			t.Fatal(err)
+		}
+		checksum, err := FileSHA256(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path+".sha256", []byte(checksum+"\n"), 0600); err != nil {
+			t.Fatal(err)
+		}
+		c.Inputs = append(c.Inputs, config.InputFile{Path: path, SHA256File: path + ".sha256"})
+	}
+	r := execute(t, c)
+	m := r.Manifest
+	if m.Stats.Read != 3 || m.Stats.Accepted != 2 || m.Stats.Persisted != 2 || m.Stats.Rejected != 1 || len(m.Sources) != 2 {
+		t.Fatalf("unexpected stats or sources: %+v, %+v", m.Stats, m.Sources)
+	}
+	trips := readTrips(t, filepath.Join(c.Output, m.ID, m.LoadID, "trips.ndjson"))
+	if len(trips) != 2 || trips[0].SourceRow != 1 || trips[1].SourceRow != 3 || trips[0].ID == trips[1].ID {
+		t.Fatalf("expected global, unique row identifiers: %+v", trips)
+	}
+	if reused := execute(t, c); !reused.Reused || reused.Manifest.Snapshot.SHA256 != m.Snapshot.SHA256 {
+		t.Fatal("expected repeat run to reuse the same snapshot")
+	}
+
+	duplicate := c
+	duplicate.Inputs = []config.InputFile{c.Inputs[0], c.Inputs[0]}
+	if _, err := runWithOptions(t, duplicate, RunOptions{}); err == nil || !strings.Contains(err.Error(), "duplicate source content") {
+		t.Fatalf("expected duplicate source error, got %v", err)
+	}
+	if err := os.WriteFile(c.Inputs[1].SHA256File, []byte("invalid"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := runWithOptions(t, c, RunOptions{}); err == nil || !strings.Contains(err.Error(), "source checksum mismatch") {
+		t.Fatalf("expected second source checksum error, got %v", err)
+	}
+}
+
 func TestDSTWallTimes(t *testing.T) {
 	loc, err := time.LoadLocation("America/New_York")
 	if err != nil {

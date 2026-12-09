@@ -2,6 +2,12 @@ package domain
 
 import "time"
 
+const (
+	DefaultSnapshotRows = 2_000_000
+	// MaxSnapshotRows bounds the observation grid and its training snapshot.
+	MaxSnapshotRows = 5_000_000
+)
+
 type RawTrip struct {
 	Ordinal                 int64
 	Pickup, Dropoff         string
@@ -64,25 +70,31 @@ type Snapshot struct {
 	Normalization string           `json:"normalization" bson:"normalization"`
 }
 
+type SourceFile struct {
+	Name   string `json:"name" bson:"name"`
+	SHA256 string `json:"sha256" bson:"sha256"`
+}
+
 type Manifest struct {
-	ID                string    `json:"dataset_id" bson:"_id"`
-	Name              string    `json:"name" bson:"name"`
-	LoadID            string    `json:"load_id" bson:"load_id"`
-	Status            string    `json:"status" bson:"status"`
-	Source            string    `json:"source" bson:"source"`
-	SourceURL         string    `json:"source_url" bson:"source_url"`
-	SourceSHA256      string    `json:"source_sha256" bson:"source_sha256"`
-	CatalogSHA256     string    `json:"catalog_sha256" bson:"catalog_sha256"`
-	Format            string    `json:"format" bson:"format"`
-	Timezone          string    `json:"timezone" bson:"timezone"`
-	Start             time.Time `json:"period_start" bson:"period_start"`
-	End               time.Time `json:"period_end_exclusive" bson:"period_end_exclusive"`
-	WindowMinutes     int       `json:"window_minutes" bson:"window_minutes"`
-	ProcessingVersion string    `json:"processing_version" bson:"processing_version"`
-	CreatedAt         time.Time `json:"created_at" bson:"created_at"`
-	CompletedAt       time.Time `json:"completed_at,omitempty" bson:"completed_at,omitempty"`
-	Stats             Stats     `json:"stats" bson:"stats"`
-	Snapshot          Snapshot  `json:"snapshot" bson:"snapshot"`
-	Zones             []Zone    `json:"zones" bson:"zones"`
-	Error             string    `json:"error,omitempty" bson:"error,omitempty"`
+	ID                string       `json:"dataset_id" bson:"_id"`
+	Name              string       `json:"name" bson:"name"`
+	LoadID            string       `json:"load_id" bson:"load_id"`
+	Status            string       `json:"status" bson:"status"`
+	Source            string       `json:"source" bson:"source"`
+	SourceURL         string       `json:"source_url" bson:"source_url"`
+	SourceSHA256      string       `json:"source_sha256" bson:"source_sha256"`
+	Sources           []SourceFile `json:"sources,omitempty" bson:"sources,omitempty"`
+	CatalogSHA256     string       `json:"catalog_sha256" bson:"catalog_sha256"`
+	Format            string       `json:"format" bson:"format"`
+	Timezone          string       `json:"timezone" bson:"timezone"`
+	Start             time.Time    `json:"period_start" bson:"period_start"`
+	End               time.Time    `json:"period_end_exclusive" bson:"period_end_exclusive"`
+	WindowMinutes     int          `json:"window_minutes" bson:"window_minutes"`
+	ProcessingVersion string       `json:"processing_version" bson:"processing_version"`
+	CreatedAt         time.Time    `json:"created_at" bson:"created_at"`
+	CompletedAt       time.Time    `json:"completed_at,omitempty" bson:"completed_at,omitempty"`
+	Stats             Stats        `json:"stats" bson:"stats"`
+	Snapshot          Snapshot     `json:"snapshot" bson:"snapshot"`
+	Zones             []Zone       `json:"zones" bson:"zones"`
+	Error             string       `json:"error,omitempty" bson:"error,omitempty"`
 }

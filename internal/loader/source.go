@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/parquet-go/parquet-go"
+	"github.com/proyecto-g7/transporte/internal/config"
 	"github.com/proyecto-g7/transporte/internal/domain"
 )
 
@@ -42,6 +43,35 @@ func OpenSource(path, format string, block int) (Source, error) {
 	f.Close()
 	return nil, fmt.Errorf("unsupported format %q", format)
 }
+
+func readInputs(ctx context.Context, inputs []config.InputFile, format string, block int, emit func([]domain.RawTrip) error) error {
+	var ordinal int64
+	for _, input := range inputs {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		source, err := OpenSource(input.Path, format, block)
+		if err != nil {
+			return err
+		}
+		readErr := source.Read(ctx, func(rows []domain.RawTrip) error {
+			for i := range rows {
+				ordinal++
+				rows[i].Ordinal = ordinal
+			}
+			return emit(rows)
+		})
+		closeErr := source.Close()
+		if readErr != nil {
+			return fmt.Errorf("read source %s: %w", input.Path, readErr)
+		}
+		if closeErr != nil {
+			return fmt.Errorf("close source %s: %w", input.Path, closeErr)
+		}
+	}
+	return nil
+}
+
 func (s *csvSource) Close() error     { return s.f.Close() }
 func (s *parquetSource) Close() error { return s.f.Close() }
 

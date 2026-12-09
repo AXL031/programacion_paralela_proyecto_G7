@@ -18,6 +18,7 @@ import (
 type Options struct {
 	Runtime        *Runtime
 	MasterURL      string
+	BenchmarkURL   string
 	TrainingConfig ml.Config
 	Auth           *Auth
 	MasterToken    string
@@ -46,14 +47,14 @@ func attach(mux *http.ServeMux, o Options) {
 		send(w, 200, prediction)
 	})
 	mux.HandleFunc("GET /api/v1/training-config", func(w http.ResponseWriter, r *http.Request) { send(w, 200, o.TrainingConfig) })
-	proxy := func(w http.ResponseWriter, r *http.Request, method, path string, body any) {
+	proxy := func(w http.ResponseWriter, r *http.Request, base, method, path string, body any) {
 		var payload []byte
 		if body != nil {
 			payload, _ = json.Marshal(body)
 		}
 		ctx, cancel := context.WithTimeout(r.Context(), 8*time.Second)
 		defer cancel()
-		req, err := http.NewRequestWithContext(ctx, method, strings.TrimRight(o.MasterURL, "/")+path, bytes.NewReader(payload))
+		req, err := http.NewRequestWithContext(ctx, method, strings.TrimRight(base, "/")+path, bytes.NewReader(payload))
 		if err != nil {
 			send(w, 503, map[string]string{"error": "Coordinador no disponible."})
 			return
@@ -76,7 +77,28 @@ func attach(mux *http.ServeMux, o Options) {
 		w.WriteHeader(response.StatusCode)
 		w.Write(raw)
 	}
-	mux.HandleFunc("GET /api/v1/cluster", func(w http.ResponseWriter, r *http.Request) { proxy(w, r, "GET", "/cluster", nil) })
+	mux.HandleFunc("GET /api/v1/cluster", func(w http.ResponseWriter, r *http.Request) { proxy(w, r, o.MasterURL, "GET", "/cluster", nil) })
+	if o.BenchmarkURL != "" {
+		mux.HandleFunc("GET /api/v1/benchmark-grid", func(w http.ResponseWriter, r *http.Request) {
+			proxy(w, r, o.BenchmarkURL, "GET", "/control", nil)
+		})
+		mux.HandleFunc("POST /api/v1/benchmark-grid", func(w http.ResponseWriter, r *http.Request) {
+			var input struct {
+				Mode string `json:"mode,omitempty"`
+			}
+			if r.Body != nil {
+				if err := decode(w, r, &input); err != nil && !errors.Is(err, io.EOF) {
+					send(w, 400, map[string]string{"error": "Configuración de benchmark inválida."})
+					return
+				}
+			}
+			if input.Mode != "" && input.Mode != "local" && input.Mode != "three_pcs" {
+				send(w, 400, map[string]string{"error": "Modalidad de benchmark no soportada."})
+				return
+			}
+			proxy(w, r, o.BenchmarkURL, "POST", "/control", input)
+		})
+	}
 	mux.HandleFunc("POST /api/v1/training-runs", func(w http.ResponseWriter, r *http.Request) {
 		var c training.Request
 		if err := decode(w, r, &c); err != nil {
@@ -87,7 +109,7 @@ func attach(mux *http.ServeMux, o Options) {
 			send(w, 400, map[string]string{"error": err.Error()})
 			return
 		}
-		proxy(w, r, "POST", "/runs", c)
+		proxy(w, r, o.MasterURL, "POST", "/runs", c)
 	})
 	pattern := regexp.MustCompile(`^run-[a-f0-9]{24}$`)
 	mux.HandleFunc("GET /api/v1/training-runs/{id}", func(w http.ResponseWriter, r *http.Request) {
@@ -96,7 +118,7 @@ func attach(mux *http.ServeMux, o Options) {
 			send(w, 400, map[string]string{"error": "Identificador de entrenamiento inválido."})
 			return
 		}
-		proxy(w, r, "GET", "/runs/"+id, nil)
+		proxy(w, r, o.MasterURL, "GET", "/runs/"+id, nil)
 	})
 }
 func decode(w http.ResponseWriter, r *http.Request, v any) error {

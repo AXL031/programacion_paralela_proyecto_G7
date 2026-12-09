@@ -10,5 +10,10 @@ input{width:100%;border:1px solid #dfe4db;padding:12px;background:#fbfcf9;border
 .training-plan{font-size:12px;color:var(--muted);margin:0 0 16px}
 .comparison-panel{margin-top:22px}
 .comparison-panel .muted{margin-bottom:10px}
+.benchmark-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.benchmark-actions{display:flex;flex-wrap:wrap;gap:10px}
+.benchmark-btn{width:auto;margin-top:0;white-space:nowrap}
+.benchmark-state{margin-top:12px}
+.benchmark-progress{margin-top:0;margin-bottom:14px}
 @media(max-width:1150px){.training-controls-comparison{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.training-controls-comparison button{grid-column:1/-1;justify-self:start}}
 @media(max-width:580px){.training-controls-comparison label{min-width:0}.training-controls-comparison button{justify-self:stretch}}

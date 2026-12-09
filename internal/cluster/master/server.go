@@ -55,21 +55,22 @@ var comparisonTopologies = []TopologyInfo{
 }
 
 type Server struct {
-	Repo              Repository
-	mu                sync.Mutex
-	peers             map[string]*Peer
-	runs              map[string]training.Run
-	candidates        map[string]training.Candidate
-	active            string
-	ctx               context.Context
-	listener          net.Listener
-	Monitor           *telemetry.Monitor
-	Secret            string
-	ComparisonEnabled bool
+	Repo                 Repository
+	mu                   sync.Mutex
+	peers                map[string]*Peer
+	runs                 map[string]training.Run
+	candidates           map[string]training.Candidate
+	active               string
+	ctx                  context.Context
+	listener             net.Listener
+	Monitor              *telemetry.Monitor
+	Secret               string
+	ComparisonEnabled    bool
+	WorkerPrepareTimeout time.Duration
 }
 
 func New(ctx context.Context, repo Repository) *Server {
-	return &Server{Repo: repo, ctx: ctx, peers: map[string]*Peer{}, runs: map[string]training.Run{}, candidates: map[string]training.Candidate{}, Monitor: telemetry.New(ctx)}
+	return &Server{Repo: repo, ctx: ctx, peers: map[string]*Peer{}, runs: map[string]training.Run{}, candidates: map[string]training.Candidate{}, Monitor: telemetry.New(ctx), WorkerPrepareTimeout: 30 * time.Second}
 }
 func (s *Server) Serve(listener net.Listener) error {
 	s.listener = listener
@@ -306,7 +307,7 @@ func (s *Server) execute(initial training.Run, peers []*Peer) {
 					return nil, nil, err
 				}
 			}
-			prep, done := context.WithTimeout(ctx, 30*time.Second)
+			prep, done := context.WithTimeout(ctx, s.WorkerPrepareTimeout)
 			defer done()
 			for _, p := range peers {
 				reply, err := await(prep, p)

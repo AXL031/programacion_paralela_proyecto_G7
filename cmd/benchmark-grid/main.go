@@ -52,9 +52,10 @@ type request struct {
 }
 
 type assignment struct {
-	Round int  `json:"round"`
-	Job   *job `json:"job,omitempty"`
-	Done  bool `json:"done,omitempty"`
+	Round      int  `json:"round"`
+	Job        *job `json:"job,omitempty"`
+	Done       bool `json:"done,omitempty"`
+	PollMillis int  `json:"poll_ms,omitempty"`
 }
 
 type benchmark struct {
@@ -88,7 +89,12 @@ func trainingGrid(epochs int) []job {
 
 func (b *benchmark) handler(token string) http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("POST /work", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST /work", workHandler(token, b.work))
+	return mux
+}
+
+func workHandler(token string, work func(request) (assignment, error)) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+token)) != 1 {
 			http.Error(w, "invalid benchmark token", http.StatusUnauthorized)
 			return
@@ -100,15 +106,14 @@ func (b *benchmark) handler(token string) http.Handler {
 			http.Error(w, "invalid work message", http.StatusBadRequest)
 			return
 		}
-		a, err := b.work(q)
+		a, err := work(q)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(a)
-	})
-	return mux
+	}
 }
 
 func (b *benchmark) work(q request) (assignment, error) {
@@ -272,7 +277,7 @@ func requestWork(ctx context.Context, client *http.Client, address, token string
 	return a, err
 }
 
-func train(ctx context.Context, manifest domain.Manifest, path, address, token, id string, slots int) error {
+func train(ctx context.Context, manifest domain.Manifest, path, address, token, id string, slots int, reportResources bool) error {
 	rows, err := ml.LoadSnapshot(ctx, filepath.Join(filepath.Dir(path), manifest.Snapshot.Path), manifest.Snapshot.SHA256)
 	if err != nil {
 		return err
@@ -296,6 +301,9 @@ func train(ctx context.Context, manifest domain.Manifest, path, address, token, 
 	fmt.Printf("%s listo · %d ranuras, %d ejemplos de entrenamiento\n", id, slots, len(data.Train))
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
+	if reportResources {
+		go reportWorkerResources(ctx, client, address, token, id)
+	}
 	errs := make(chan error, slots)
 	var wg sync.WaitGroup
 	for range slots {
@@ -325,7 +333,15 @@ func trainSlot(ctx context.Context, client *http.Client, address, token, id stri
 			return err
 		}
 		if a.Job == nil {
-			time.Sleep(80 * time.Millisecond)
+			delay := 80
+			if a.PollMillis > 0 {
+				delay = min(a.PollMillis, 2000)
+			}
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(time.Duration(delay) * time.Millisecond):
+			}
 			continue
 		}
 		start := time.Now()
@@ -349,20 +365,38 @@ func trainSlot(ctx context.Context, client *http.Client, address, token, id stri
 	}
 }
 
+func resolveSlots(requested, jobCount int) (int, error) {
+	if requested == 0 {
+		requested = min(runtime.GOMAXPROCS(0), jobCount)
+	}
+	if requested < 1 || requested > jobCount {
+		return 0, fmt.Errorf("slots must be 0 or 1..%d", jobCount)
+	}
+	return requested, nil
+}
+
 func run() error {
-	mode := flag.String("mode", "worker", "master or worker")
+	mode := flag.String("mode", "worker", "master, web, or worker")
 	manifestPath := flag.String("manifest", "manifest.json", "path to dataset manifest")
 	address := flag.String("address", "http://127.0.0.1:9010", "HTTP address of the master (worker mode)")
 	listen := flag.String("listen", ":9010", "master listen address")
 	id := flag.String("id", "local", "worker ID")
 	nodes := flag.String("nodes", "local", "comma-separated worker IDs expected by the master")
-	slots := flag.Int("slots", 0, "concurrent trainings on this PC (default: all logical CPUs, up to 36)")
+	slots := flag.Int("slots", 0, "concurrent trainings on this PC (0: all logical CPUs, up to 36)")
 	epochs := flag.Int("epochs", 120, "epochs per training")
 	repeats := flag.Int("repeat", 3, "measured rounds following one warmup")
-	output := flag.String("out", "grid-results.json", "master output file")
-	deadline := flag.Duration("deadline", 25*time.Minute, "total time allowed to finish")
+	output := flag.String("out", "grid-results.json", "master output file or web results directory")
+	tokenFile := flag.String("token-file", "", "worker token file for web mode")
+	deadline := flag.Duration("deadline", 45*time.Minute, "time allowed per modality (web/master) or worker session (0 disables worker timeout)")
 	flag.Parse()
 	token := os.Getenv("G7_GRID_TOKEN")
+	if *tokenFile != "" {
+		data, err := os.ReadFile(*tokenFile)
+		if err != nil {
+			return err
+		}
+		token = strings.TrimSpace(string(data))
+	}
 	if len(token) < 24 {
 		return fmt.Errorf("G7_GRID_TOKEN needs at least 24 characters")
 	}
@@ -377,24 +411,31 @@ func run() error {
 	if manifest.ID == "" || manifest.Status != "complete" || len(manifest.Snapshot.SHA256) != 64 {
 		return fmt.Errorf("completed dataset manifest required")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), *deadline)
-	defer cancel()
 	switch *mode {
+	case "web":
+		if *deadline <= 0 {
+			return fmt.Errorf("deadline must be positive in web mode")
+		}
+		return serveComparison(*listen, token, os.Getenv("MASTER_API_TOKEN"), *manifestPath, *output, manifest, *epochs, *repeats, *deadline)
 	case "master":
-		if *epochs < 1 || *epochs > 200 {
-			return fmt.Errorf("epochs must be 1..200")
+		if *epochs < 1 || *epochs > 200 || *deadline <= 0 {
+			return fmt.Errorf("epochs must be 1..200 and deadline positive")
 		}
 		return coordinate(*listen, token, *output, manifest, strings.Split(*nodes, ","), *epochs, *repeats, *deadline)
 	case "worker":
-		if *slots == 0 {
-			*slots = min(runtime.NumCPU(), 36)
+		resolvedSlots, err := resolveSlots(*slots, len(trainingGrid(1)))
+		if err != nil {
+			return err
 		}
-		if *slots < 1 || *slots > 36 {
-			return fmt.Errorf("slots must be 1..36")
+		ctx := context.Background()
+		cancel := func() {}
+		if *deadline > 0 {
+			ctx, cancel = context.WithTimeout(ctx, *deadline)
 		}
-		return train(ctx, manifest, *manifestPath, strings.TrimRight(*address, "/"), token, *id, *slots)
+		defer cancel()
+		return train(ctx, manifest, *manifestPath, strings.TrimRight(*address, "/"), token, *id, resolvedSlots, true)
 	default:
-		return fmt.Errorf("mode must be master or worker")
+		return fmt.Errorf("mode must be master, web, or worker")
 	}
 }
 

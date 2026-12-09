@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$MasterIP
 )
@@ -31,27 +31,25 @@ try {
     $sgd = Join-Path $output 'sgd-workers'
     New-Item -ItemType Directory -Force -Path $grid, $sgd | Out-Null
 
-    $quick = (Invoke-CheckedProgram docker ($compose + @('run', '--rm', '--no-deps', '-T', 'loader', '-config', 'configs/quick.json'))) -join [Environment]::NewLine
-    $snapshot = ($quick | ConvertFrom-Json).manifest.snapshot
+    $load = (Invoke-CheckedProgram docker ($compose + @('run', '--rm', '--no-deps', '-T', 'loader', '-config', 'configs/demo.json'))) -join [Environment]::NewLine
+    $manifest = ($load | ConvertFrom-Json).manifest
+    $snapshot = $manifest.snapshot
     $snapshotFile = Join-Path $repo $snapshot.path
     if ((Get-FileHash -LiteralPath $snapshotFile -Algorithm SHA256).Hash -ne $snapshot.sha256) {
-        throw 'El snapshot de tres días difiere del manifiesto.'
+        throw 'El snapshot de 15 días difiere del manifiesto.'
     }
-    [IO.File]::WriteAllText((Join-Path $output 'carga-sgd.json'), $quick)
+    [IO.File]::WriteAllText((Join-Path $output 'carga-sgd.json'), $load)
     $packageSnapshot = Join-Path $sgd $snapshot.path
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $packageSnapshot) | Out-Null
     Copy-Item -LiteralPath $snapshotFile -Destination $packageSnapshot
     Invoke-CheckedProgram docker @('image', 'save', '-o', (Join-Path $sgd 'g7-worker-3pc.tar'), 'g7-worker:3pc')
     Invoke-CheckedProgram tar.exe @('-a', '-cf', (Join-Path $output 'g7-sgd-workers.zip'), '-C', $sgd, 'g7-worker-3pc.tar', $snapshot.path)
 
-    # Use a separate database so the benchmark load does not select the live demo dataset.
-    $expanded = (Invoke-CheckedProgram docker ($compose + @('run', '--rm', '--no-deps', '-T', '-e', 'MONGO_DATABASE=transporte_grid', 'loader', '-config', 'configs/demo.json'))) -join [Environment]::NewLine
-    $manifest = ($expanded | ConvertFrom-Json).manifest
-    $source = Join-Path $repo $manifest.snapshot.path
+    # Both workloads share the same verified snapshot.
     $target = Join-Path $grid 'features.ndjson'
-    Copy-Item -LiteralPath $source -Destination $target
+    Copy-Item -LiteralPath $snapshotFile -Destination $target
     if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $manifest.snapshot.sha256) {
-        throw 'El snapshot de 15 días difiere del manifiesto.'
+        throw 'La copia del benchmark difiere del snapshot original.'
     }
     $manifest.snapshot.path = 'features.ndjson'
     [IO.File]::WriteAllText((Join-Path $grid 'manifest.json'), ($manifest | ConvertTo-Json -Depth 12))
@@ -65,8 +63,10 @@ try {
     }
 
     Invoke-CheckedProgram docker ($compose + @('run', '--rm', '--no-deps', '-T', '-e', 'GOOS=windows', '-e', 'GOARCH=amd64', '-e', 'CGO_ENABLED=0', 'dev', 'go', 'build', '-trimpath', '-o', 'data/presentacion-3pc/grid-15d/g7-grid.exe', './cmd/benchmark-grid'))
-    Invoke-CheckedProgram docker @('build', '-f', 'deploy/go.Dockerfile', '--build-arg', 'COMMAND=benchmark-grid', '-t', 'g7-benchmark-grid:local', '.')
+    Invoke-CheckedProgram docker ($compose + @('build', 'grid'))
+    Invoke-CheckedProgram docker ($compose + @('up', '-d', '--no-build', '--wait', 'grid'))
     Invoke-CheckedProgram tar.exe @('-a', '-cf', (Join-Path $output 'g7-grid-15d.zip'), '-C', $grid, 'g7-grid.exe', 'features.ndjson', 'manifest.json', 'benchmark.token')
+    Copy-Item -LiteralPath (Join-Path $output 'g7-grid-15d.zip') -Destination (Join-Path $output 'g7-grid-15d-tres-pcs.zip') -Force
 
     Write-Host "Demo lista en http://127.0.0.1:3001. Paquetes de workers en $output."
 } finally {

@@ -112,3 +112,17 @@ El 2 de diciembre de 2026 se ejecutaron las tres modalidades desde la web, con 3
 La primera ejecución remota se interrumpió durante la preparación al suspenderse Kaiser (`pc3`). La demo señaló el worker ausente. Tras reactivar la PC y verificar su registro, se repitió el modo remoto y terminó los 240 pasos. El maestro publicó el modelo `run-1bf08439d4bd2e9dd9d489e8`.
 
 Con este tamaño de lote, las tres modalidades obtuvieron MAE de 1,23842 y RMSE de 3,69519. La validación eligió la persistencia. El ensayo remoto de 8 192 ejemplos por lote tardó 57,75 s y publicó un modelo con MAE de 1,22938. El lote mayor redujo la cantidad de sincronizaciones y el tiempo remoto observado, y cambió el resultado de la selección del modelo. [Evidencia de la prueba en vivo](PRUEBA_TRES_PCS_EVIDENCIA.json)
+
+## Resultados con 15 días y lotes de 65.536
+
+El 3 de diciembre de 2026 se completaron las tres modalidades en la demo con el snapshot de 15 días, 264.841 ejemplos de entrenamiento, 120 épocas y semilla 42. Cada corrida completó 600 actualizaciones de SGD. La tabla usa la última corrida completada de cada modalidad con ese mismo lote. [Corridas y modelos publicados](../bench/results/sgd-15d-3pc-20261203/entrenamiento.json)
+
+| Modalidad | Preparación | Entrenamiento | Tiempo total | Tareas por worker |
+| --- | ---: | ---: | ---: | --- |
+| Secuencial en una PC | 4,07 s | 15,76 s | **19,96 s** | Cálculo en el maestro |
+| Tres workers en una PC | 7,06 s | 9,15 s | **16,33 s** | 600 por worker local |
+| Dos workers remotos en tres PCs | 13,99 s | 190,75 s | **204,90 s** | 600 en `pc2` y 600 en `pc3` |
+
+Los workers locales lograron un speedup total de **1,22×** frente al secuencial y de **1,72×** durante la fase de entrenamiento. En tres PCs, el maestro recibió 1.200 gradientes parciales de los dos workers y completó la publicación. El total remoto fue **10,27 veces** el secuencial. La mayor diferencia se concentró en los 190,75 s de la fase que comprende el cálculo remoto, el envío de tareas y la espera de gradientes. El registro mide estas actividades juntas.
+
+Las tres corridas seleccionaron el modelo de persistencia, que usa el conteo del intervalo anterior. Los pesos publicados fueron idénticos. El MAE fue **1,08640** y el RMSE fue **3,55326** sobre 56.808 ejemplos de prueba. Estos tiempos corresponden a una ejecución seleccionada por modalidad. Otras corridas locales con el mismo lote registraron 37,56 s en secuencial y 29,31 s con tres workers locales, con la mayor variación en la preparación.

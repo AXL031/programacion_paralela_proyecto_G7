@@ -1,6 +1,7 @@
 package ml
 
 import (
+	"bufio"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
@@ -13,6 +14,7 @@ import (
 	"sort"
 	"time"
 
+	"github.com/proyecto-g7/transporte/internal/domain"
 	"github.com/proyecto-g7/transporte/internal/features"
 )
 
@@ -92,20 +94,67 @@ type Row struct {
 type Dataset struct{ Train, Validation, Test []Row }
 
 func ReadSnapshot(ctx context.Context, path, checksum string) ([]features.Example, error) {
-	f, err := os.Open(path)
+	rows := make([]features.Example, 0, 80000)
+	err := visitSnapshot(ctx, path, checksum, func(x features.Example) error {
+		rows = append(rows, x)
+		return nil
+	})
 	if err != nil {
 		return nil, err
 	}
+	return rows, nil
+}
+
+// ReadTrainingRows verifies the entire snapshot while encoding only the rows a worker uses.
+func ReadTrainingRows(ctx context.Context, path string, snapshot domain.Snapshot, encoder Encoder) ([]Row, error) {
+	if err := encoder.Validate(); err != nil {
+		return nil, err
+	}
+	expected := snapshot.Splits["train"]
+	if expected < 1 || expected > domain.MaxSnapshotRows || expected > snapshot.Examples {
+		return nil, fmt.Errorf("invalid training split size")
+	}
+	rows := make([]Row, 0, int(expected))
+	var examples int64
+	err := visitSnapshot(ctx, path, snapshot.SHA256, func(x features.Example) error {
+		examples++
+		if x.Split != "train" {
+			return nil
+		}
+		if int64(len(rows)) == expected {
+			return fmt.Errorf("training split exceeds its declared size")
+		}
+		row, err := encoder.Encode(x)
+		if err != nil {
+			return err
+		}
+		rows = append(rows, row)
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	if int64(len(rows)) != expected || examples != snapshot.Examples {
+		return nil, fmt.Errorf("snapshot row count mismatch")
+	}
+	return rows, nil
+}
+
+func visitSnapshot(ctx context.Context, path, checksum string, visit func(features.Example) error) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
 	defer f.Close()
 	h := sha256.New()
-	d := json.NewDecoder(io.TeeReader(f, h))
-	rows := make([]features.Example, 0, 80000)
+	d := json.NewDecoder(io.TeeReader(bufio.NewReaderSize(f, 256*1024), h))
+	rowCount := 0
 	var last time.Time
 	lastZone := 0
 	lastSplit := 0
 	for {
 		if err := ctx.Err(); err != nil {
-			return nil, err
+			return err
 		}
 		var x features.Example
 		err := d.Decode(&x)
@@ -113,30 +162,33 @@ func ReadSnapshot(ctx context.Context, path, checksum string) ([]features.Exampl
 			break
 		}
 		if err != nil {
-			return nil, err
+			return err
 		}
-		if len(rows) >= 2000000 {
-			return nil, fmt.Errorf("snapshot row limit exceeded")
+		if rowCount >= domain.MaxSnapshotRows {
+			return fmt.Errorf("snapshot row limit %d exceeded", domain.MaxSnapshotRows)
 		}
 		split := map[string]int{"train": 1, "validation": 2, "test": 3}[x.Split]
 		if split == 0 || split < lastSplit || x.ZoneID < 1 || x.ZoneID > 263 || x.DayOfWeek < 0 || x.DayOfWeek > 6 || x.Lag1 < 0 || x.Target < 0 || !Finite(x.HourSin) || !Finite(x.HourCos) || math.Abs(x.HourSin) > 1.000001 || math.Abs(x.HourCos) > 1.000001 || x.Origin.IsZero() || !x.TargetStart.Equal(x.Origin) {
-			return nil, fmt.Errorf("invalid feature row %d", len(rows)+1)
+			return fmt.Errorf("invalid feature row %d", rowCount+1)
 		}
 		if x.Origin.Before(last) || x.Origin.Equal(last) && x.ZoneID <= lastZone {
-			return nil, fmt.Errorf("snapshot must have unique rows ordered by time and zone")
+			return fmt.Errorf("snapshot must have unique rows ordered by time and zone")
 		}
 		last = x.Origin
 		lastZone = x.ZoneID
 		lastSplit = split
-		rows = append(rows, x)
+		if err := visit(x); err != nil {
+			return err
+		}
+		rowCount++
 	}
 	if hex.EncodeToString(h.Sum(nil)) != checksum {
-		return nil, fmt.Errorf("snapshot checksum mismatch")
+		return fmt.Errorf("snapshot checksum mismatch")
 	}
-	if len(rows) == 0 {
-		return nil, fmt.Errorf("empty snapshot")
+	if rowCount == 0 {
+		return fmt.Errorf("empty snapshot")
 	}
-	return rows, nil
+	return nil
 }
 
 // Fit uses only train rows, including its categorical vocabulary.
@@ -199,7 +251,9 @@ func (e Encoder) Encode(x features.Example) (Row, error) {
 		lag = float64(x.Lag1)
 		target = (float64(x.Target) - e.TargetMean) / e.TargetScale
 	}
-	r := Row{X: []Entry{{z, 1}, {b + x.DayOfWeek, 1}, {b + 7, (x.HourSin - e.Mean[0]) / e.Scale[0]}, {b + 8, (x.HourCos - e.Mean[1]) / e.Scale[1]}, {b + 9, weekend}, {b + 10, (lag - e.Mean[2]) / e.Scale[2]}, {b + 11, 1}}, Y: target, Count: float64(x.Target), Lag: float64(x.Lag1)}
+	entries := make([]Entry, 0, 8)
+	entries = append(entries, Entry{z, 1}, Entry{b + x.DayOfWeek, 1}, Entry{b + 7, (x.HourSin - e.Mean[0]) / e.Scale[0]}, Entry{b + 8, (x.HourCos - e.Mean[1]) / e.Scale[1]}, Entry{b + 9, weekend}, Entry{b + 10, (lag - e.Mean[2]) / e.Scale[2]}, Entry{b + 11, 1})
+	r := Row{X: entries, Y: target, Count: float64(x.Target), Lag: float64(x.Lag1)}
 	if e.Version == "linear-count-v2" {
 		r.X = append(r.X, Entry{b + 12 + z, (lag - e.Mean[2]) / e.Scale[2]})
 		r.TargetMean = e.TargetMean

@@ -58,6 +58,13 @@ func run() error {
 	}
 	defer listener.Close()
 	s := master.New(ctx, repo)
+	if value := os.Getenv("WORKER_PREPARE_TIMEOUT"); value != "" {
+		timeout, err := time.ParseDuration(value)
+		if err != nil || timeout <= 0 {
+			return fmt.Errorf("WORKER_PREPARE_TIMEOUT must be a positive duration")
+		}
+		s.WorkerPrepareTimeout = timeout
+	}
 	s.ComparisonEnabled = os.Getenv("DEMO_COMPARISON") == "true"
 	s.Secret = os.Getenv("MASTER_API_TOKEN")
 	if len(s.Secret) < 32 {

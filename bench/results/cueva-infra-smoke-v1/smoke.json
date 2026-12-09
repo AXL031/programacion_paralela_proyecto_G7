@@ -1,0 +1,30 @@
+{
+  "scope": "infrastructure_smoke_synthetic_data",
+  "cache_miss_then_hit": true,
+  "pending": [
+    "Real component adapters #2/#4/#5",
+    "Pre-selection SGD diagnostics #3",
+    "Formal resource measurements #4",
+    "Real repeated campaigns",
+    "Final audit by Vera"
+  ],
+  "workers": [
+    "251d87e2b618",
+    "7d7a7d4e062b"
+  ],
+  "campaign_id": "cueva-infra-smoke-v1",
+  "status": "passed",
+  "dataset_id": "ds-b9b2c86160a6f0a25dbc2ffc82b192d2",
+  "candidate_equivalence_verified": false,
+  "created_at": "2026-11-05T16:44:29.3743490Z",
+  "schema_version": "benchmark-v1",
+  "model_version": "run-f27a83dd269aed8cb30c6122",
+  "tasks_by_worker": {
+    "251d87e2b618": 27,
+    "7d7a7d4e062b": 27
+  },
+  "counts": {
+    "trips": 3,
+    "windows": 192
+  }
+}

@@ -1,0 +1,899 @@
+[
+  {
+    "warmup": true,
+    "parameters": {
+      "id": "L1",
+      "workers": 1
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L1-w1",
+    "schema_version": "benchmark-v1",
+    "case_id": "L1",
+    "kind": "load"
+  },
+  {
+    "warmup": true,
+    "parameters": {
+      "id": "L4",
+      "workers": 4
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L4-w1",
+    "schema_version": "benchmark-v1",
+    "case_id": "L4",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L4",
+      "workers": 4
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L4-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "L4",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L1",
+      "workers": 1
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L1-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "L1",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L1",
+      "workers": 1
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L1-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "L1",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L4",
+      "workers": 4
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L4-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "L4",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L4",
+      "workers": 4
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L4-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "L4",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L1",
+      "workers": 1
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L1-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "L1",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L1",
+      "workers": 1
+    },
+    "repetition": 4,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L1-r4",
+    "schema_version": "benchmark-v1",
+    "case_id": "L1",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L4",
+      "workers": 4
+    },
+    "repetition": 4,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L4-r4",
+    "schema_version": "benchmark-v1",
+    "case_id": "L4",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L4",
+      "workers": 4
+    },
+    "repetition": 5,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L4-r5",
+    "schema_version": "benchmark-v1",
+    "case_id": "L4",
+    "kind": "load"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "id": "L1",
+      "workers": 1
+    },
+    "repetition": 5,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "L1-r5",
+    "schema_version": "benchmark-v1",
+    "case_id": "L1",
+    "kind": "load"
+  },
+  {
+    "warmup": true,
+    "parameters": {
+      "workers": 2,
+      "mode": "distributed",
+      "id": "D2"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D2-w1",
+    "schema_version": "benchmark-v1",
+    "case_id": "D2",
+    "kind": "training"
+  },
+  {
+    "warmup": true,
+    "parameters": {
+      "workers": 4,
+      "mode": "distributed",
+      "id": "D4"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D4-w1",
+    "schema_version": "benchmark-v1",
+    "case_id": "D4",
+    "kind": "training"
+  },
+  {
+    "warmup": true,
+    "parameters": {
+      "workers": 1,
+      "mode": "sequential",
+      "id": "S"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "S-w1",
+    "schema_version": "benchmark-v1",
+    "case_id": "S",
+    "kind": "training"
+  },
+  {
+    "warmup": true,
+    "parameters": {
+      "workers": 1,
+      "mode": "distributed",
+      "id": "D1"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D1-w1",
+    "schema_version": "benchmark-v1",
+    "case_id": "D1",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 4,
+      "mode": "distributed",
+      "id": "D4"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D4-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "D4",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "sequential",
+      "id": "S"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "S-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "S",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "distributed",
+      "id": "D1"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D1-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "D1",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 2,
+      "mode": "distributed",
+      "id": "D2"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D2-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "D2",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "sequential",
+      "id": "S"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "S-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "S",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "distributed",
+      "id": "D1"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D1-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "D1",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 2,
+      "mode": "distributed",
+      "id": "D2"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D2-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "D2",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 4,
+      "mode": "distributed",
+      "id": "D4"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D4-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "D4",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "distributed",
+      "id": "D1"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D1-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "D1",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 2,
+      "mode": "distributed",
+      "id": "D2"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D2-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "D2",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 4,
+      "mode": "distributed",
+      "id": "D4"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D4-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "D4",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "sequential",
+      "id": "S"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "S-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "S",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 2,
+      "mode": "distributed",
+      "id": "D2"
+    },
+    "repetition": 4,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D2-r4",
+    "schema_version": "benchmark-v1",
+    "case_id": "D2",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 4,
+      "mode": "distributed",
+      "id": "D4"
+    },
+    "repetition": 4,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D4-r4",
+    "schema_version": "benchmark-v1",
+    "case_id": "D4",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "sequential",
+      "id": "S"
+    },
+    "repetition": 4,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "S-r4",
+    "schema_version": "benchmark-v1",
+    "case_id": "S",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "distributed",
+      "id": "D1"
+    },
+    "repetition": 4,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D1-r4",
+    "schema_version": "benchmark-v1",
+    "case_id": "D1",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 4,
+      "mode": "distributed",
+      "id": "D4"
+    },
+    "repetition": 5,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D4-r5",
+    "schema_version": "benchmark-v1",
+    "case_id": "D4",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "sequential",
+      "id": "S"
+    },
+    "repetition": 5,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "S-r5",
+    "schema_version": "benchmark-v1",
+    "case_id": "S",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 1,
+      "mode": "distributed",
+      "id": "D1"
+    },
+    "repetition": 5,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D1-r5",
+    "schema_version": "benchmark-v1",
+    "case_id": "D1",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "workers": 2,
+      "mode": "distributed",
+      "id": "D2"
+    },
+    "repetition": 5,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "D2-r5",
+    "schema_version": "benchmark-v1",
+    "case_id": "D2",
+    "kind": "training"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-unavailable-c1"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c1-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-unavailable-c10"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c10-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c10",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-unavailable-c25"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c25-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-cold-c1"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c1-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-cold-c10"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c10-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c10",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-cold-c25"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c25-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-warm-c1"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c1-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-warm-c10"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c10-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c10",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-warm-c25"
+    },
+    "repetition": 1,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c25-r1",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-unavailable-c10"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c10-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c10",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-unavailable-c25"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c25-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-cold-c1"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c1-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-cold-c10"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c10-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c10",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-cold-c25"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c25-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-warm-c1"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c1-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-warm-c10"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c10-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c10",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-warm-c25"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c25-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-unavailable-c1"
+    },
+    "repetition": 2,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c1-r2",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-unavailable-c25"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c25-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-cold-c1"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c1-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-cold-c10"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c10-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c10",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "cold",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-cold-c25"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-cold-c25-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-cold-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-warm-c1"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c1-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-warm-c10"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c10-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c10",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "warm",
+      "requests": 1000,
+      "concurrency": 25,
+      "id": "API-warm-c25"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-warm-c25-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-warm-c25",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 1,
+      "id": "API-unavailable-c1"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c1-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c1",
+    "kind": "api"
+  },
+  {
+    "warmup": false,
+    "parameters": {
+      "cache": "unavailable",
+      "requests": 1000,
+      "concurrency": 10,
+      "id": "API-unavailable-c10"
+    },
+    "repetition": 3,
+    "campaign_id": "cueva-infra-smoke-v1",
+    "sample_id": "API-unavailable-c10-r3",
+    "schema_version": "benchmark-v1",
+    "case_id": "API-unavailable-c10",
+    "kind": "api"
+  }
+]

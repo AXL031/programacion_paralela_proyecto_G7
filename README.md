@@ -136,6 +136,35 @@ La predicción estima `[origen, origen + 15 minutos)` usando el intervalo anteri
 
 El loader lee CSV/Parquet por bloques, usa goroutines/channels acotados, valida datos, conserva rechazos por causa y escribe MongoDB por lotes. La carga completa se reutiliza sin duplicar viajes y verifica el checksum del snapshot. Las cargas parciales no se publican. Fuentes/checksums: `configs/sources.json`. Una interrupción abrupta del loader todavía requiere diagnóstico manual.
 
+#### Carga de enero a junio de 2024
+
+La configuración `configs/first-half-2024.json` reúne seis archivos mensuales del [NYC TLC](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) en un solo snapshot. Incluye viajes con inicio desde el 1 de enero hasta el 1 de julio exclusivo, en hora de Nueva York. Con 263 zonas e intervalos de 15 minutos, genera 4.594.084 filas zona–intervalo y 4.593.821 ejemplos con rezago. El manifiesto registra el SHA-256 de cada Parquet y la cantidad de registros leídos, aceptados, rechazados y fuera del período.
+
+Desde la raíz del repositorio, con Docker Desktop iniciado, ejecuta en PowerShell
+
+```powershell
+.\scripts\download-data.ps1 -FirstHalf2024
+docker compose --profile jobs build loader
+docker compose --profile jobs run --rm --no-deps loader -config configs/first-half-2024.json
+```
+
+Los resultados se guardan en `data/semestre-2024`. Esta carga usa archivos locales y queda separada de los datos de la demo. Para usarla en un benchmark, apunta cada modalidad al mismo `features.ndjson` y verifica que los SHA-256 coincidan. Cada worker del clúster SGD carga su propia copia en memoria, así que el ejercicio de seis meses también exige verificar RAM por PC y por contenedor.
+
+En la carga local del 3 de diciembre de 2026 se leyeron 20.332.093 registros. Se aceptaron 20.122.196, se rechazaron 209.858 y 39 quedaron fuera del período. La carga tardó 237,5 s y el SHA-256 de `features.ndjson` fue `f7f52793e56010e0783b8d9140c83416bcc4fad71d4cccf504142fc6e7e889d8`. El snapshot contiene 3.215.438 ejemplos de entrenamiento, 689.060 de validación y 689.323 de prueba.
+
+#### Prueba del semestre con tres workers en una PC
+
+El 3 de diciembre de 2026 se comparó una época en ambos modos, con el mismo snapshot semestral, semilla 42 y lotes de 8.192 ejemplos. El maestro y los workers corrieron en procesos independientes dentro de un contenedor temporal, con el snapshot copiado al almacenamiento Linux de Docker. Se usó ese mismo almacenamiento para repetir la referencia secuencial.
+
+| Modo | Preparación | Cálculo SGD | Evaluación | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Secuencial | 40,30 s | 10,78 s | 0,84 s | 51,92 s |
+| Tres workers en una PC | 60,95 s | 19,72 s | 15,69 s | 96,36 s |
+
+Ambos modos completaron 393 actualizaciones y produjeron el mismo MAE de 1,280950 y RMSE de 3,725513 en prueba. Cada worker aportó su gradiente parcial en las 393 actualizaciones. Los 538 pesos candidatos de SGD tuvieron una diferencia absoluta máxima de `1,11 × 10⁻¹⁶` antes de que ambos modos seleccionaran el modelo de persistencia. En esta corrida, el total con workers fue 1,86 veces el secuencial. Las ejecuciones se registraron como `run-4a4400df507248d1d40275ac` y `run-63085f6b7b4977a694d87c0c`.
+
+Para esta prueba el maestro permitió hasta 12 minutos de preparación de los workers. En Compose ese plazo se configura con `WORKER_PREPARE_TIMEOUT=12m`. Para snapshots de más de dos millones de ejemplos, cada worker verifica el archivo completo y conserva en memoria los ejemplos del tramo de entrenamiento. El benchmark con tres PCs físicas queda pendiente con este volumen.
+
 ## Entrenamiento y publicación
 
 `linear-count-v2` usa conteos normalizados, zona/día categóricos, hora cíclica y lag general y por zona. SGD con mini-batch/L2 y normalización ajustada solo en train. El maestro reparte índices del batch global, cada worker calcula su gradiente parcial y el maestro agrega por número de ejemplos antes de aplicar una única actualización. Los workers montan el snapshot compartido en solo lectura y mantienen una copia de los ejemplos; la partición del trabajo es lógica por tarea.
